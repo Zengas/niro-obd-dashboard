@@ -88,6 +88,7 @@ class HeatGrid(QWidget):
         super().__init__(parent)
         self.cols, self.count, self.unit, self.decimals = cols, count, unit, decimals
         self.min_span = min_span
+        self.gap_s = 15.0          # seconds without data before the line is broken
         self.label_fmt = label_fmt
         self.values: dict[int, float] = {}
         self.tip_fmt = "{n}: {v}"
@@ -199,6 +200,7 @@ class TrendChart(QWidget):
         super().__init__(parent)
         self.unit, self.window_s, self.decimals = unit, window_s, decimals
         self.min_span = min_span
+        self.gap_s = 15.0          # seconds without data before the line is broken
         self.data: deque[tuple[float, float]] = deque(maxlen=4000)
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
@@ -247,7 +249,15 @@ class TrendChart(QWidget):
         if not pts:
             return
         xs, ys = zip(*pts)
-        self.curve.setData(xs, ys)
+        # Break the line where samples are missing (e.g. car OFF), instead of drawing a slope.
+        gx, gy = [xs[0]], [ys[0]]
+        for (x0, _y0), (x1, y1) in zip(pts, pts[1:]):
+            if x1 - x0 > self.gap_s:
+                gx.append(x0 + 0.001)
+                gy.append(float("nan"))
+            gx.append(x1)
+            gy.append(y1)
+        self.curve.setData(gx, gy, connect="finite")
         self.plot.setXRange(-self.window_s, 0, padding=0.01)
         lo, hi = min(ys), max(ys)
         if self.zero is not None:

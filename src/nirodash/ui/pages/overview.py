@@ -75,8 +75,12 @@ class OverviewPage(LivePage):
         st = s.state
         self.t_state.set(tr(f"carstate.{st}"), sub=tr(f"carstate.{st}.hint"), status=STATE_STATUS.get(st, ""))
         av = v.get("adapter_v")
-        self.t_aux.set(fmt.num(av, 1), "V", tr("ov.aux_sub", bms=fmt.num(v.get("aux_v_bms"), 1)),
-                       status("aux_v", av))
+        under_load = st in ("off", "asleep")
+        aux_sub = tr("ov.aux_sub_off") if under_load else tr("ov.aux_sub", bms=fmt.num(v.get("aux_v_bms"), 1))
+        aux_status = status("aux_v", av)
+        if under_load and aux_status == "crit" and isinstance(av, (int, float)) and av > 11.4:
+            aux_status = "warn"   # measured with ECUs awake (under load) - not a resting voltage
+        self.t_aux.set(fmt.num(av, 1), "V", aux_sub, aux_status)
         self.t_volt.set(fmt.num(v.get("hv_voltage"), 1), "V", "", verified=self.verified("hv_voltage"),
                         unverified_tip=tip)
         cur = v.get("hv_current")

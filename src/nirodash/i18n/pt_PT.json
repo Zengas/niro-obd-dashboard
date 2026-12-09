@@ -157,5 +157,6 @@
   "bat.life.eff": "Rácio descarga/carga",
   "bat.life.isolation": "Resistência de isolamento",
   "bat.life.aux": "12 V (medido pelo BMS)",
-  "conn.sim.asleep": "A dormir"
+  "conn.sim.asleep": "A dormir",
+  "ov.aux_sub_off": "sob carga (módulos acordados) — não é a tensão em repouso"
 }

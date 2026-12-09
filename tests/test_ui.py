@@ -37,6 +37,21 @@ def test_every_literal_key_used_in_code_exists():
     assert not missing, missing
 
 
+def test_number_formatting_pt_and_en():
+    from nirodash.i18n import tr
+    from nirodash.ui import fmt
+
+    tr.set_language("pt_PT")
+    assert fmt.num(399.2, 1) == "399,2"
+    assert fmt.num(14188, 0) == "14 188"
+    assert fmt.num(-7.2, 1, signed=True) == "−7,2"
+    assert fmt.num(0.0, 1, signed=True) == "0,0" and fmt.num(-0.04, 1, signed=True) == "0,0"
+    assert fmt.num(None) == "—"
+    tr.set_language("en")
+    assert fmt.num(14188, 0) == "14,188" and fmt.num(2.5, 1, signed=True) == "+2.5"
+    tr.set_language("pt_PT")
+
+
 def test_translator_fallback_and_format():
     t = Translator("pt_PT")
     assert t("nav.battery") == "Bateria"
