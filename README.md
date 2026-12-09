@@ -5,7 +5,7 @@ A Windows 11 application that connects over **Bluetooth Low Energy** to a **Vgat
 > ⚠️ **Read-only and use at your own risk.** NiroDash only *reads* data. It cannot clear fault codes, reset ECUs, write parameters or activate anything. This is enforced in code by an allow-list with automated tests (see "Safety").
 > This software is not affiliated with Kia or Vgate. Using diagnostic tools is your own responsibility and can have consequences for your warranty. **Use it only while parked or as a passenger**: never operate the dashboard while driving.
 
-**Status:** milestone 3: connection, sample read and capture, live **Overview** and **Battery** tabs with automatic polling and car-state detection. Battery data is verified on a real 2024 Niro EV (SG2). Diagnostics (all fault codes per ECU) arrives in milestone 4.
+**Status:** milestone 3: connection, sample read and capture, live **Overview** and **Battery** tabs with automatic polling and car-state detection. Battery data is verified on a real 2024 Niro EV (SG2). Milestone 4 adds **Diagnostics**: ECU discovery, fault codes from every module (UDS) and standard OBD, and a PDF/HTML/CSV report.
 
 ---
 
@@ -85,6 +85,13 @@ The instrument cluster (odometer) did not always answer in READY; the app retrie
 | Tyre pressure | ≤ 2.0 or ≥ 3.0 bar | ≤ 1.7 or ≥ 3.3 bar |
 
 A hollow circle "○" next to a value means it is decoded with a borrowed definition and not yet confirmed on your car.
+## 7c. Diagnostics (fault codes)
+- **Analisar (rápido):** probes the known Kia/Hyundai module addresses (about 30), reads each module's identification and fault codes (UDS 0x19), plus the standard OBD codes (stored/pending/permanent) and freeze frame. About 20–40 s.
+- **Varrimento completo:** probes every address 700–7F7 to find modules not on the list. About 1–2 min.
+- Read-only: nothing is cleared. There is deliberately **no "clear codes" button**; use the dealer or a separate tool if you ever need to clear codes.
+- Code descriptions: generic codes use the OBDex table (English). Kia-specific codes show "manufacturer-specific – description not available" because no reliable public source exists.
+- The report (PDF/HTML/CSV) is saved in `Documents\NiroDash\reports`. "Hide part of the VIN" is on by default.
+- Polling pauses during a scan and resumes afterwards.
 ## 8. Troubleshooting
 | Symptom | Likely cause / fix |
 |---|---|
@@ -105,5 +112,6 @@ Arrives in milestone 6: `.\scripts\build.ps1` creates `dist\NiroDash-portable-x.
 - OBDb/Kia-Niro-EV and OBDb/Kia-Niro (CC BY-SA 4.0): https://github.com/OBDb
 - JejuSoul/OBD-PIDs-for-HKMC-EVs: https://github.com/JejuSoul/OBD-PIDs-for-HKMC-EVs
 - meatpiHQ/wican-fw vehicle profiles: https://github.com/meatpiHQ/wican-fw
+- OBDex generic DTC titles (data CC0-1.0): https://github.com/foerbsnavi/OBDex. Rebuilt with `scripts/build_dtc_table.py`.
 
 Each PID in `src/nirodash/data/pids/*.yaml` records its source and whether it has been verified on a 2023–24 Niro EV.

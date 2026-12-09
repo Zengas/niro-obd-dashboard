@@ -52,6 +52,9 @@ class Backend(QObject):
     snapshot = Signal(object)                   # poller.Snapshot
     car_state = Signal(str)                     # unknown|asleep|off|ready|charging
     polling_stopped = Signal(str)               # reason key
+    diag_progress = Signal(int, int, str)       # done, total, "phase|address"
+    diag_report = Signal(object)                # obd.diagnostics.DiagReport
+    diag_running = Signal(bool)
 
     def __init__(self) -> None:
         super().__init__()
@@ -72,6 +75,8 @@ class Backend(QObject):
         self._poller: Poller | None = None
         self._poll_task: asyncio.Task | None = None
         self._tab = "overview"
+        self._diag = None
+        self.last_snapshot: Snapshot | None = None
 
     # ------------------------------------------------------------ infra
     def _run(self) -> None:
@@ -155,6 +160,13 @@ class Backend(QObject):
     def restart_polling(self) -> None:
         self._submit(self._start_polling())
 
+    def run_diagnostics(self, full: bool = False) -> None:
+        self._submit(self._run_diagnostics(full))
+
+    def cancel_diagnostics(self) -> None:
+        if self._diag is not None:
+            self._loop.call_soon_threadsafe(self._diag.cancel)
+
     def sample_sweep(self) -> None:
         self._submit(self._sample_sweep())
 
@@ -169,7 +181,7 @@ class Backend(QObject):
     async def _start_polling(self) -> None:
         await self._stop_polling()
         s = self._require()
-        p = Poller(s, self.pid_files, self.poll_config, publish=self.snapshot.emit,
+        p = Poller(s, self.pid_files, self.poll_config, publish=self._publish_snapshot,
                    on_state=self.car_state.emit, on_log=self._emit_log)
         p.set_wanted(self._wanted())
         self._poller = p
@@ -188,16 +200,48 @@ class Backend(QObject):
             log.exception("Poller crashed")
             self._emit_error("err.unexpected", f"poller: {exc}")
 
+    def _publish_snapshot(self, snap: Snapshot) -> None:
+        self.last_snapshot = snap
+        self.snapshot.emit(snap)
+
+    async def _run_diagnostics(self, full: bool) -> None:
+        from nirodash.obd.diagnostics import Diagnostics
+
+        s = self._require()
+        await self._stop_polling()
+        self.diag_running.emit(True)
+        self._emit_log("Diagnóstico iniciado (" + ("varrimento completo" if full else "rápido") + ")")
+        try:
+            vin, _src = await s.read_vin()
+            odo = self.last_snapshot.values.get("odometer_km") if self.last_snapshot else None
+            self._diag = Diagnostics(s, progress=self.diag_progress.emit)
+            rep = await self._diag.full_report(full, vin, odo)
+            n = len(rep.all_dtcs())
+            self._emit_log(f"Diagnóstico concluído: {len(rep.ecus)} ECUs, {n} código(s)")
+            if self._capture:
+                self._capture.event("diagnostics", ecus=[e.tx for e in rep.ecus], dtcs=n)
+            self.diag_report.emit(rep)
+        finally:
+            self._diag = None
+            self.diag_running.emit(False)
+            if self._session is not None:
+                await self._start_polling()
+
     async def _stop_polling(self) -> None:
         p, task = self._poller, self._poll_task
         self._poller, self._poll_task = None, None
         if p is not None:
-            p.stop()
+            p.stop()                         # graceful: the poller finishes its current request
         if task is not None and not task.done():
-            task.cancel()
             try:
-                await task
-            except (asyncio.CancelledError, Exception):  # noqa: BLE001
+                await asyncio.wait_for(asyncio.shield(task), timeout=6.0)
+            except asyncio.TimeoutError:
+                task.cancel()                # last resort; the session resyncs afterwards
+                try:
+                    await task
+                except (asyncio.CancelledError, Exception):  # noqa: BLE001
+                    pass
+            except Exception:  # noqa: BLE001 - poller errors are already reported
                 pass
 
     # ------------------------------------------------------------ coroutines

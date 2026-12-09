@@ -116,4 +116,9 @@ QScrollBar:vertical {{ background: transparent; width: 10px; margin: 2px; }}
 QScrollBar::handle:vertical {{ background: {p.border}; border-radius: 4px; min-height: 30px; }}
 QScrollBar::add-line, QScrollBar::sub-line {{ height: 0; }}
 QScrollArea {{ border: none; background: transparent; }}
+QProgressBar {{ background: {p.surface2}; border: none; border-radius: 3px; }}
+QProgressBar::chunk {{ background: {p.accent}; border-radius: 3px; }}
+QTableWidget {{ gridline-color: {p.border}; }}
+QTableWidget::item {{ padding: 4px 6px; border-bottom: 1px solid {p.border}; }}
+QTableWidget::item:selected {{ background: {rgba(p.accent, 0x33)}; color: {p.text}; }}
 """

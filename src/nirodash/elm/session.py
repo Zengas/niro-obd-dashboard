@@ -98,6 +98,7 @@ class Elm327Session:
         self._prompt = asyncio.Event()
         self._lock = asyncio.Lock()        # one command at a time
         self._txn = asyncio.Lock()         # header switch + request as one unit
+        self._dirty = False                # True after a timeout/cancel: resync before next command
         self._header: str | None = None
         self.transport.on_data = self._on_data
         self.last_latency_ms: float = 0.0
@@ -119,21 +120,28 @@ class Elm327Session:
         if authorized.text.startswith(_HEADER_AFFECTING):
             self._header = None                  # cache invalid; set_header() re-establishes it
         async with self._lock:
+            if self._dirty:
+                await self._resync()
             self._buf.clear()
             self._prompt.clear()
             t0 = time.monotonic()
-            await self.transport.write(authorized)
-            timed_out = False
-            if authorized.text == "ATMA":
-                # Monitor mode streams until any character is received. Listen for
-                # `timeout` seconds, then stop it with an allow-listed command.
-                await asyncio.sleep(timeout)
-                await self.transport.write(self.guard.authorize("ATI"))
-                timeout = 2.0
             try:
-                await asyncio.wait_for(self._prompt.wait(), timeout)
-            except asyncio.TimeoutError:
-                timed_out = True
+                await self.transport.write(authorized)
+                timed_out = False
+                if authorized.text == "ATMA":
+                    # Monitor mode streams until any character is received. Listen for
+                    # `timeout` seconds, then stop it with an allow-listed command.
+                    await asyncio.sleep(timeout)
+                    await self.transport.write(self.guard.authorize("ATI"))
+                    timeout = 2.0
+                try:
+                    await asyncio.wait_for(self._prompt.wait(), timeout)
+                except asyncio.TimeoutError:
+                    timed_out = True
+                    self._dirty = True        # a late reply may still arrive
+            except asyncio.CancelledError:
+                self._dirty = True            # the reply to this command will arrive later
+                raise
             t1 = time.monotonic()
             raw = "".join(self._buf)
             if PROMPT in raw:
@@ -147,6 +155,27 @@ class Elm327Session:
         if timed_out:
             parsed.errors.append(ElmError.TIMEOUT)
         return Exchange(authorized.text, raw, parsed, latency, timed_out)
+
+    async def _resync(self, max_wait: float = 1.5) -> None:
+        """Discard a late reply from a timed-out/cancelled command before sending a new one.
+
+        Waits for the adapter's '>' prompt (or a quiet period), then clears the buffer.
+        """
+        deadline = time.monotonic() + max_wait
+        while time.monotonic() < deadline:
+            if PROMPT in "".join(self._buf):
+                break
+            before = len("".join(self._buf))
+            await asyncio.sleep(0.15)
+            if before and len("".join(self._buf)) == before:
+                break                         # data stopped arriving
+            if not before and time.monotonic() > deadline - max_wait + 0.3:
+                break                         # nothing pending at all
+        if self._buf:
+            log.info("Discarded stale adapter data: %r", "".join(self._buf)[:120])
+        self._buf.clear()
+        self._prompt.clear()
+        self._dirty = False
 
     async def at(self, cmd: str, timeout: float = 2.0, expect_ok: bool = True) -> Exchange:
         ex = await self.send(cmd, timeout)

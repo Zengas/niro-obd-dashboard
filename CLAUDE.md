@@ -43,6 +43,9 @@ The app must **never change anything in the car or in the adapter's non-volatile
 - Formulas are declarative (bytes, signed, endian, scale, offset, bit, enum). **No `eval`.**
 - Out-of-range values (`min`/`max`) are discarded, never displayed.
 - Never invent DTC descriptions. Manufacturer-specific codes with no reliable source show "manufacturer-specific – description not available".
+- Generic titles come from `data/dtc_generic.csv` (OBDex, CC0, English). Don't machine-translate them.
+- There is no "clear DTC" feature, and there must never be one (OBD 04 and UDS 14 are forbidden).
+- Diagnostics run only reads: 22 F187/F189/F191/F197, 19 01/02, OBD 02/03/07/0A. Polling is stopped gracefully (never cancelled mid-request) during scans.
 
 ## 3. Other rules
 - **Privacy:** no network calls, no telemetry. All data stays local in Documents\NiroDash and %LOCALAPPDATA%\NiroDash. The VIN is masked in captures by default.

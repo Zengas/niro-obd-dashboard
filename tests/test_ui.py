@@ -33,6 +33,13 @@ def test_every_literal_key_used_in_code_exists():
     used |= {f"nav.{k}" for k, _ in NAV} | {f"conn.sim.{s}" for s in SIM_STATES}
     used |= {f"carstate.{s}" for s in ("unknown", "asleep", "off", "ready", "charging")}
     used |= {f"carstate.{s}.hint" for s in ("unknown", "asleep", "off", "ready", "charging")}
+    from nirodash.obd.dtc import STATUS_BITS
+
+    used |= {f"dtc.flag.{n}" for _b, n in STATUS_BITS} | {f"dtc.src.{s}" for s in ("uds", "obd03", "obd07", "obd0A")}
+    used |= {f"diag.phase.{p}" for p in ("discover", "identify", "dtc", "obd")}
+    used |= {f"rep.scan.{m}" for m in ("quick", "full")}
+    used |= {f"rep.col.{c}" for c in ("ecu", "ecu_name", "code", "ftb", "description", "status", "status_byte", "source", "part", "sw", "result")}
+    used = {k for k in used if not k.endswith(".")}   # prefixes such as tr("rep.col." + c)
     missing = sorted(k for k in used if k not in pt or k not in en)
     assert not missing, missing
 
@@ -121,6 +128,20 @@ def test_sweep_entries_all_pass_guard():
         g = SafeCommandGuard()
         g.authorize(f"ATSH{tx}")
         g.authorize(req)
+
+
+def test_diagnostics_page_quick_scan(qtbot, window):
+    win, backend = window
+    with qtbot.waitSignal(backend.state_changed, timeout=5000, check_params_cb=lambda s: s == "connected"):
+        backend.connect_simulator("ready")
+    page = win.pages["diagnostics"]
+    with qtbot.waitSignal(backend.diag_report, timeout=30000) as blocker:
+        page.btn_quick.click()
+    rep = blocker.args[0]
+    assert len(rep.ecus) >= 10 and rep.all_dtcs() == []
+    assert page.lbl_empty.isVisible() or page.lbl_empty.text()
+    assert page.tbl_ecu.rowCount() == len(rep.ecus)
+    qtbot.waitUntil(lambda: page.btn_quick.isEnabled(), timeout=5000)
 
 
 def test_language_and_theme_switch(qtbot, window):

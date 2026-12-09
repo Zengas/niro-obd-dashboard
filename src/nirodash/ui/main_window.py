@@ -12,6 +12,7 @@ from nirodash import __version__
 from nirodash.i18n import LANGUAGES, tr
 from nirodash.ui.pages.battery import BatteryPage
 from nirodash.ui.pages.connection import ConnectionPage
+from nirodash.ui.pages.diagnostics import DiagnosticsPage
 from nirodash.ui.pages.overview import OverviewPage
 from nirodash.ui.theme import PALETTES, stylesheet
 from nirodash.ui.viz import TrendChart, set_viz_palette
@@ -20,7 +21,7 @@ from nirodash.worker import Backend
 
 NAV = [
     ("connection", None), ("overview", None), ("battery", None), ("charging", "M5"), ("drive", "M5"),
-    ("tyres", "M5"), ("climate", "M5"), ("diagnostics", "M4"), ("history", "M5"), ("explorer", "M5"),
+    ("tyres", "M5"), ("climate", "M5"), ("diagnostics", None), ("history", "M5"), ("explorer", "M5"),
     ("settings", None),
 ]
 
@@ -177,6 +178,8 @@ class MainWindow(QMainWindow):
                 page = OverviewPage(backend)
             elif key == "battery":
                 page = BatteryPage(backend)
+            elif key == "diagnostics":
+                page = DiagnosticsPage(backend, settings)
             elif key == "settings":
                 page = SettingsPage(self)
             else:

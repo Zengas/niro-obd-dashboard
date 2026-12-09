@@ -1,0 +1,34 @@
+# Known HKMC diagnostic addresses (11-bit, request -> response = request + 8).
+# confirmed: answered on the user's 2024 Niro EV (sweeps of 2026-12-09).
+# Others are community-listed HKMC addresses (names indicative, may differ on SG2);
+# discovery decides which exist.
+# Sources: OBDb/Kia-Niro-EV signalsets (https://github.com/OBDb/Kia-Niro-EV),
+#          OBD 09 0A ECU names returned by the car (BECM, VCU, GSM).
+ecus:
+  - {tx: "7E4", name: "BMS — gestão da bateria (BECM)", name_en: "Battery management (BECM)", confirmed: true}
+  - {tx: "7E2", name: "VCU — controlo do veículo", name_en: "Vehicle control unit", confirmed: true}
+  - {tx: "7E3", name: "MCU — inversor/motor", name_en: "Motor control unit (inverter)", confirmed: true}
+  - {tx: "7E5", name: "OBC — carregador de bordo", name_en: "On-board charger", confirmed: true}
+  - {tx: "7E6", name: "GSM — seletor de marcha", name_en: "Gear shift module", confirmed: true}
+  - {tx: "744", name: "CCM — controlo de carregamento", name_en: "Charge control", confirmed: true}
+  - {tx: "7C6", name: "CLU — painel de instrumentos", name_en: "Instrument cluster", confirmed: true}
+  - {tx: "7A0", name: "BCM — carroçaria / TPMS", name_en: "Body control / TPMS", confirmed: true}
+  - {tx: "7B3", name: "FATC — climatização", name_en: "Climate control", confirmed: true}
+  - {tx: "7D1", name: "ESC/IEB — travões", name_en: "Brakes (ESC/IEB)", confirmed: true}
+  - {tx: "7D4", name: "MDPS — direção assistida", name_en: "Power steering", confirmed: true}
+  - {tx: "770", name: "IGPM — módulo de fusíveis", name_en: "Integrated gateway & power module", confirmed: true}
+  - {tx: "7D2", name: "ACU — airbags", name_en: "Airbag control unit", confirmed: false}
+  - {tx: "7C4", name: "Câmara frontal (MFC)", name_en: "Front camera (MFC)", confirmed: false}
+  - {tx: "7D0", name: "Radar frontal (SCC)", name_en: "Front radar (SCC)", confirmed: false}
+  - {tx: "7A5", name: "Chave inteligente (SMK)", name_en: "Smart key", confirmed: false}
+  - {tx: "7B7", name: "AVN — rádio/navegação", name_en: "Audio/navigation", confirmed: false}
+  - {tx: "7C7", name: "HUD", name_en: "Head-up display", confirmed: false}
+  - {tx: "7D6", name: "TPMS (antigo)", name_en: "TPMS (legacy)", confirmed: false}
+  - {tx: "730", name: "Módulo 730", name_en: "Module 730", confirmed: false}
+  - {tx: "740", name: "Módulo 740", name_en: "Module 740", confirmed: false}
+  - {tx: "7A1", name: "Módulo 7A1", name_en: "Module 7A1", confirmed: false}
+  - {tx: "7A6", name: "Módulo 7A6", name_en: "Module 7A6", confirmed: false}
+  - {tx: "7C5", name: "Módulo 7C5", name_en: "Module 7C5", confirmed: false}
+  - {tx: "7E0", name: "Módulo 7E0", name_en: "Module 7E0", confirmed: false}
+  - {tx: "7E1", name: "Módulo 7E1", name_en: "Module 7E1", confirmed: false}
+  - {tx: "7E7", name: "Módulo 7E7", name_en: "Module 7E7", confirmed: false}

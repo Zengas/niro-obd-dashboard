@@ -111,3 +111,36 @@ def test_mask_vin_multiframe():
         payload = msgs[hdr][0]
         assert payload[3:20] == (SimulatedCar.VIN[:11] + "000000").encode()
     assert mask_vin_in_reply("0100", reply) == reply
+
+
+async def test_late_reply_after_timeout_is_discarded():
+    """A reply that arrives after its command timed out must not be taken as the next command's reply."""
+    t, car = simulator_transport("ready", latency=0.001)
+    s = Elm327Session(t)
+    await s.connect()
+    t._latency = 0.4                      # adapter becomes slow
+    ex = await s.send("ATRV", timeout=0.1)
+    assert ex.timed_out and s._dirty
+    t._latency = 0.001
+    ex2 = await s.send("ATI", timeout=1.0)
+    assert not ex2.timed_out and "ELM327" in ex2.raw and "V\r" not in ex2.raw.replace("v1.5", "")
+    assert not s._dirty
+    await s.close()
+
+
+async def test_cancelled_request_does_not_poison_next_command():
+    import asyncio
+
+    t, car = simulator_transport("ready", latency=0.001)
+    s = Elm327Session(t)
+    await s.connect()
+    t._latency = 0.3
+    task = asyncio.create_task(s.request("7DF", "0902"))
+    await asyncio.sleep(0.05)
+    task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+    t._latency = 0.001
+    r = await s.request("7E4", "22F187")       # must not receive the late VIN frames
+    assert isinstance(r.responses.get("7EC"), Positive)
+    await s.close()

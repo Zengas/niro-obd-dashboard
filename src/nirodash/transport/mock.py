@@ -74,6 +74,9 @@ class SimulatedCar:
         self.tick = 0
         self.t0 = time.monotonic()
         self.ecus: dict[str, EcuHandler] = {}   # optional overrides: response header -> handler
+        # Demo fault codes (simulator only, off by default): tx -> [(hi, mid, ftb, status)], mode -> [(a, b)]
+        self.uds_dtcs: dict[str, list[tuple[int, int, int, int]]] = {}
+        self.obd_dtcs: dict[str, list[tuple[int, int]]] = {}
 
     # ----------------------------------------------------------- dynamics
     @property
@@ -112,6 +115,16 @@ class SimulatedCar:
                 m[7 + k] = base + self._bump(first + k)
         return bytes(m)
 
+    _PRESENT: set[str] | None = None
+
+    @classmethod
+    def _present(cls) -> set[str]:
+        """Physical addresses that answer in the real captures (plus OBC, which answers NRCs)."""
+        if cls._PRESENT is None:
+            hdrs = {k.split("|")[0] for st in cls._TEMPLATES.values() if isinstance(st, dict) for k in st}
+            cls._PRESENT = (hdrs - {"7DF"}) | {"7E5"}
+        return cls._PRESENT
+
     @staticmethod
     def _bump(n: int) -> bool:
         """Deterministic ~20 % of cells one count (20 mV) higher - like the real pack (delta 20 mV)."""
@@ -130,6 +143,16 @@ class SimulatedCar:
             if rx in self.ecus:
                 out = self.ecus[rx](req, self)
                 return [(rx, out)] if out is not None else []
+        if self.header == "7DF" and cmd in self.obd_dtcs:
+            pairs = self.obd_dtcs[cmd]
+            return [("7EC", bytes([req[0] + 0x40, len(pairs)]) + b"".join(bytes(p) for p in pairs))]
+        if req[0] == 0x19 and self.header in self.uds_dtcs:
+            rx = f"{int(self.header, 16) + 8:03X}"
+            recs = self.uds_dtcs[self.header]
+            if req[1] == 0x02:
+                return [(rx, bytes([0x59, 0x02, 0xFF]) + b"".join(bytes(r) for r in recs))]
+            if req[1] == 0x01:
+                return [(rx, bytes([0x59, 0x01, 0xFF, 0x01]) + len(recs).to_bytes(2, "big"))]
         key = f"{self.header}|{cmd}"
         table = SimulatedCar._TEMPLATES.get("ready" if self.state == "acc" else self.state, {})
         entry = table.get(key)
@@ -142,6 +165,8 @@ class SimulatedCar:
             if req[0] in (0x03, 0x07, 0x0A):
                 return [("7EC", bytes([req[0] + 0x40, 0x00]))]
             return []
+        if self.header not in self._present():
+            return []                                     # no ECU at this address
         if self.state == "off" and self.header in ("7E3", "744", "7B3", "7D4", "7C6"):
             return []                                     # these ECUs sleep when the car is off
         rx = f"{int(self.header, 16) + 8:03X}"
