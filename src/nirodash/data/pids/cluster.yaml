@@ -12,6 +12,6 @@ requests:
     group: slow
     min_length: 9
     signals:
-      - {key: odometer_km, byte: 6, length: 3, unit: km, min: 1, max: 2000000, decimals: 0, zero_is_null: true, verified: false,
+      - {key: odometer_km, byte: 6, length: 3, unit: km, min: 1, max: 2000000, decimals: 0, zero_is_null: true, verified: true,
          source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_ODO_KM, bix 48)",
-         notes: "CAP-AC 14187 km (consistent with 2721.8 kWh discharged at 19.2 kWh/100 km). Confirm on the dashboard."}
+         notes: "CAP-AC 14187 km (consistent with 2721.8 kWh discharged at 19.2 kWh/100 km). Dashboard showed 14187 km - user confirmed 2026-12-09."}

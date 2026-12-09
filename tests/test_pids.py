@@ -58,6 +58,26 @@ def test_all_files_load_and_every_signal_has_source(files):
                 assert s.source.strip(), s.key
 
 
+def test_verified_signals_cite_their_evidence(files):
+    """CLAUDE.md rule: verified: true only from the user's car, with the capture/confirmation noted."""
+    for f in files.values():
+        for r in f.requests:
+            for s in r.signals:
+                if s.verified:
+                    assert ("CAP-" in s.notes or "confirmed" in s.notes or "matches" in s.notes
+                            or "Increments" in s.notes or "Sensors" in s.notes), (f.ecu, s.key)
+
+
+def test_user_confirmed_signals_are_verified(files):
+    from nirodash.obd.pids import signal_index
+
+    idx = signal_index(files)
+    for key in ("soc_display", "soh", "odometer_km", "tp_fl", "tp_fr", "tp_rl", "tp_rr", "hv_voltage", "cell_v"):
+        assert idx[key][2].verified, key
+    for key in ("inlet_t", "avail_charge_kw", "avail_discharge_kw", "tt_fl"):
+        assert not idx[key][2].verified, key
+
+
 def test_every_defined_request_passes_the_guard(files):
     for f in files.values():
         for r in f.requests:

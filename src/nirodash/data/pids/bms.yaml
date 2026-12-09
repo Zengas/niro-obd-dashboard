@@ -4,7 +4,7 @@
 # Conversion from OBDb `bix` (bit index) used by the source: byte = bix / 8.
 #
 # Captures used for verification (VIN masked, stored in tests/fixtures):
-#   CAP-ON   = sg2_on_20261209.jsonl            car ON, not charging, 12 V 13.1 V
+#   CAP-ON   = sg2_on_20261209.jsonl            car READY (user confirmed), not charging, 12 V 13.1 V
 #   CAP-AC   = sg2_charging_ac_20261209.jsonl   AC charging ~2.9 kW
 # verified: true  = value decoded from the user's car and cross-checked physically
 #                   (e.g. pack voltage vs. sum of 96 cell voltages, counters incrementing).
@@ -26,7 +26,7 @@ requests:
          notes: "CAP-ON/CAP-AC 87.0 %. BMS (raw) SOC; differs from the dashboard SOC."}
       - {key: avail_charge_kw, byte: 5, length: 2, scale: 0.01, unit: kW, min: 0, max: 300, verified: false,
          source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_CHG_P_AVAIL, bix 40)",
-         notes: "CAP-ON 0.00, CAP-AC 42.72 - meaning on SG2 not yet clear."}
+         notes: "CAP-ON (READY, confirmed) 0.00, CAP-AC 42.72 - zero in READY rules out the DE meaning; unknown on SG2."}
       - {key: avail_discharge_kw, byte: 7, length: 2, scale: 0.01, unit: kW, min: 0, max: 300, verified: false,
          source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_DCHG_P_AVAIL, bix 56)",
          notes: "CAP-ON 0.00, CAP-AC 3.42 - implausible as a discharge limit; unverified."}
@@ -118,9 +118,9 @@ requests:
          repeat: {count: 4, stride: 1, base: 12},
          source: "observed in CAP-ON/CAP-AC (not in DE definitions)",
          notes: "Four extra temperature-like bytes at the end of 0105 (13-14 °C). Possibly sensors 13-16."}
-      - {key: soh, byte: 25, length: 2, scale: 0.1, unit: "%", min: 50, max: 110, verified: false,
+      - {key: soh, byte: 25, length: 2, scale: 0.1, unit: "%", min: 50, max: 110, verified: true,
          source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_SOH_7E4, bix 200)",
-         notes: "CAP-ON 100.0 %. Compare with Car Scanner before marking verified."}
-      - {key: soc_display, byte: 31, scale: 0.5, unit: "%", min: 0, max: 100, verified: false,
+         notes: "CAP-ON 100.0 %; user confirmed: Car Scanner 100 % and dealer battery check 100 % (2026-12-09)."}
+      - {key: soc_display, byte: 31, scale: 0.5, unit: "%", min: 0, max: 100, verified: true,
          source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_SOC_DISP_7E4, bix 248)",
-         notes: "CAP-ON 91.5 % (BMS 87.0 %). Compare with the dashboard SOC."}
+         notes: "CAP-ON 91.5 % (BMS 87.0 %); dashboard showed 91 % (integer display) - user confirmed 2026-12-09."}
