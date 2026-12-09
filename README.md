@@ -5,7 +5,7 @@ A Windows 11 application that connects over **Bluetooth Low Energy** to a **Vgat
 > ⚠️ **Read-only and use at your own risk.** NiroDash only *reads* data. It cannot clear fault codes, reset ECUs, write parameters or activate anything. This is enforced in code by an allow-list with automated tests (see "Safety").
 > This software is not affiliated with Kia or Vgate. Using diagnostic tools is your own responsibility and can have consequences for your warranty. **Use it only while parked or as a passenger**: never operate the dashboard while driving.
 
-**Status:** milestone 2 (connection, adapter, VIN, 12 V, capture). The battery tabs and the rest come in later milestones.
+**Status:** milestone 3: connection, sample read and capture, live **Overview** and **Battery** tabs with automatic polling and car-state detection. Battery data is verified on a real 2024 Niro EV (SG2). Diagnostics (all fault codes per ECU) arrives in milestone 4.
 
 ---
 
@@ -64,6 +64,27 @@ Most published PIDs are for the first-generation e-Niro (2019–2022). To confir
 - Don't leave the adapter plugged in for long periods with the car parked, because it drains the 12 V battery.
 - The application stops polling when the car falls asleep.
 
+## 7a. What the app reads in each car state (measured on a 2024 Niro EV)
+| State | 12 V at adapter | What answers | Polling |
+|---|---|---|---|
+| READY | ≈ 13.1 V | everything (BMS, motor, VCU, charger, HVAC, TPMS, ABS…) | normal rates |
+| Charging (AC) | ≈ 13.1 V, battery current negative | everything, incl. instrument cluster (odometer) | normal rates |
+| Switched off | ≈ 11.9 V, current 0 | BMS, VCU, TPMS, ABS, IGPM only | one check every 30 s, stops after 10 min |
+| Asleep | — | nothing | stopped (press "Resume polling" after switching to READY) |
+
+The instrument cluster (odometer) did not always answer in READY; the app retries with a longer timeout and keeps the last value.
+
+## 7b. Status thresholds (colours)
+| Value | Warning | Critical |
+|---|---|---|
+| SOC | ≤ 15 % | ≤ 7 % |
+| SOH | ≤ 80 % | ≤ 70 % |
+| 12 V battery | ≤ 12.2 V or ≥ 15.0 V | ≤ 11.8 V or ≥ 15.5 V |
+| Battery temperature | ≤ 0 °C or ≥ 40 °C | ≤ −10 °C or ≥ 50 °C |
+| Cell imbalance (delta) | ≥ 40 mV | ≥ 80 mV |
+| Tyre pressure | ≤ 2.0 or ≥ 3.0 bar | ≤ 1.7 or ≥ 3.3 bar |
+
+A hollow circle "○" next to a value means it is decoded with a borrowed definition and not yet confirmed on your car.
 ## 8. Troubleshooting
 | Symptom | Likely cause / fix |
 |---|---|

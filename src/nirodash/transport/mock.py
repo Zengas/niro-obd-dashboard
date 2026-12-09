@@ -97,20 +97,25 @@ class SimulatedCar:
             return msg
         m = bytearray(msg)
         i, v = self._live()
+        base = int(v / 96 * 50)                           # raw counts (0.02 V)
         if key == "7E4|220101" and len(m) >= 62:
             m[13:15] = int(i * 10).to_bytes(2, "big", signed=True)
             m[15:17] = int(v * 10).to_bytes(2, "big")
-            cell = v / 96
-            m[26] = min(255, round(cell * 50) + 1)        # max cell
-            m[28] = max(0, round(cell * 50) - 1)          # min cell
+            bumps = [n for n in range(96) if self._bump(n)]
+            m[26], m[27] = base + 1, bumps[0] + 1        # max cell value / number (1-based)
+            m[28], m[29] = base, next(n for n in range(96) if not self._bump(n)) + 1
             op = int.from_bytes(m[49:53], "big") + int(time.monotonic() - self.t0)
             m[49:53] = op.to_bytes(4, "big")
         elif key in ("7E4|220102", "7E4|220103", "7E4|220104") and len(m) >= 39:
-            base = round(v / 96 * 50)
-            seed = int(key[-1])
+            first = {"2": 0, "3": 32, "4": 64}[key[-1]]
             for k in range(32):
-                m[7 + k] = base + ((k * 7 + seed * 3) % 5 == 0) - ((k * 11 + seed) % 13 == 0)
+                m[7 + k] = base + self._bump(first + k)
         return bytes(m)
+
+    @staticmethod
+    def _bump(n: int) -> bool:
+        """Deterministic ~20 % of cells one count (20 mV) higher - like the real pack (delta 20 mV)."""
+        return (n * 7 + 3) % 5 == 0
 
     def _answers(self, cmd: str) -> list[tuple[str, bytes]]:
         if self.state == "asleep":

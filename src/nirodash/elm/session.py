@@ -23,6 +23,7 @@ from .parser import ElmError, ParsedResponse, parse_response, parse_voltage
 log = logging.getLogger(__name__)
 
 PROMPT = ">"
+DEFAULT_ATST = "4B"   # 300 ms response timeout
 _HEADER_AFFECTING = ("ATSH", "ATZ", "ATD", "ATWS", "ATSP", "ATTP", "ATCRA", "ATAR", "ATMA")
 RETRYABLE = {ElmError.BUFFER_FULL, ElmError.CAN_ERROR, ElmError.STOPPED, ElmError.TIMEOUT,
              ElmError.RX_ERROR, ElmError.DATA_ERROR, ElmError.BUS_BUSY}
@@ -95,7 +96,8 @@ class Elm327Session:
         self.info = AdapterInfo()
         self._buf: list[str] = []
         self._prompt = asyncio.Event()
-        self._lock = asyncio.Lock()
+        self._lock = asyncio.Lock()        # one command at a time
+        self._txn = asyncio.Lock()         # header switch + request as one unit
         self._header: str | None = None
         self.transport.on_data = self._on_data
         self.last_latency_ms: float = 0.0
@@ -178,7 +180,7 @@ class Elm327Session:
         ex = await self.send("ATZ", timeout=4.0)
         version = next((ln for ln in ex.parsed.text_lines if "ELM" in ln.upper() or "V" in ln.upper()), "")
         self.info.version = version.strip()
-        for cmd in ("ATE0", "ATL0", "ATS0", "ATH1", "ATCAF1", "ATCFC1", "ATAT1", "ATST4B", "ATSP6"):
+        for cmd in ("ATE0", "ATL0", "ATS0", "ATH1", "ATCAF1", "ATCFC1", "ATAT1", f"ATST{DEFAULT_ATST}", "ATSP6"):
             await self.at(cmd)
         self.info.protocol = " ".join((await self.send("ATDPN")).parsed.text_lines)
         self.info.protocol_desc = " ".join((await self.send("ATDP")).parsed.text_lines)
@@ -207,8 +209,28 @@ class Elm327Session:
             await self.at(f"ATCRA{_resp_header_for(tx)}")
         self._header = tx   # set only after both commands succeeded
 
-    async def request(self, tx: str, req_hex: str, timeout: float = 2.0, retries: int = 2) -> RequestResult:
-        """Send one diagnostic request to ``tx`` and interpret per-ECU responses."""
+    async def command(self, cmd: str, timeout: float = 2.0) -> Exchange:
+        """Raw single command (console) as one transaction, so it can't split a request."""
+        async with self._txn:
+            return await self.send(cmd, timeout)
+
+    async def request(self, tx: str, req_hex: str, timeout: float = 2.0, retries: int = 2,
+                      atst: str | None = None) -> RequestResult:
+        """Send one diagnostic request to ``tx`` and interpret per-ECU responses.
+
+        Header switch, optional response-timeout change and the request run as
+        one transaction (no other command can interleave).
+        """
+        async with self._txn:
+            if atst:
+                await self.at(f"ATST{atst}")
+            try:
+                return await self._request(tx, req_hex, timeout, retries)
+            finally:
+                if atst:
+                    await self.at(f"ATST{DEFAULT_ATST}")
+
+    async def _request(self, tx: str, req_hex: str, timeout: float, retries: int) -> RequestResult:
         req_hex = req_hex.replace(" ", "").upper()
         await self.set_header(tx)
         req = bytes.fromhex(req_hex)

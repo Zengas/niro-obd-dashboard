@@ -26,7 +26,6 @@ from nirodash.obd.uds import Positive
 
 log = logging.getLogger(__name__)
 
-DEFAULT_ATST = "4B"
 BMS_PRIMARY = "bms_0101"
 DTC_REQUEST_ID = "obd_dtc_count"
 
@@ -156,13 +155,8 @@ class Poller:
             return
         job = self.jobs[rid]
         req = job.req
-        if req.atst:
-            await self.session.at(f"ATST{req.atst.upper()}")
-        try:
-            result = await self.session.request(job.ecu.request_header, req.request_hex, timeout=2.5, retries=1)
-        finally:
-            if req.atst:
-                await self.session.at(f"ATST{DEFAULT_ATST}")
+        result = await self.session.request(job.ecu.request_header, req.request_hex, timeout=2.5, retries=1,
+                                            atst=req.atst.upper() if req.atst else None)
         pos = result.positive(job.ecu.response_header)
         if rid == BMS_PRIMARY:
             self._bms_answered = pos is not None

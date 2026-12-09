@@ -79,7 +79,14 @@ QLabel[cls="muted"] {{ color: {p.muted}; }}
 QLabel[cls="key"] {{ color: {p.muted}; }}
 QLabel[cls="value"] {{ font-weight: 600; }}
 QLabel[cls="bigValue"] {{ font-size: 26pt; font-weight: 650; }}
-QLabel[cls="unit"] {{ color: {p.muted}; font-size: 11pt; }}
+QLabel[cls="unit"] {{ color: {p.muted}; font-size: 11pt; padding-bottom: 4px; }}
+QLabel[cls="heroValue"] {{ font-size: 40pt; font-weight: 650; }}
+QLabel[cls="bigValue"][status="warn"], QLabel[cls="heroValue"][status="warn"] {{ color: {p.warn}; }}
+QLabel[cls="bigValue"][status="crit"], QLabel[cls="heroValue"][status="crit"] {{ color: {p.crit}; }}
+QLabel[cls="bigValue"][status="ok"], QLabel[cls="heroValue"][status="ok"] {{ color: {p.ok}; }}
+QLabel[cls="value"][status="warn"] {{ color: {p.warn}; }}
+QLabel[cls="value"][status="crit"] {{ color: {p.crit}; }}
+QLabel[cls="sectionHint"] {{ color: {p.muted}; font-size: 9pt; }}
 
 /* Banner */
 QFrame#banner {{ background: {p.surface}; border-top: 1px solid {p.border}; }}

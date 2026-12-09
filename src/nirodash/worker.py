@@ -17,12 +17,24 @@ from pathlib import Path
 from PySide6.QtCore import QObject, Signal
 
 from nirodash.elm.session import Elm327Session, SessionError
+from nirodash.obd.pids import load_all
+from nirodash.poller import DTC_REQUEST_ID, PollConfig, Poller, Snapshot
 from nirodash.safety.guard import ForbiddenCommandError, SafeCommandGuard
 from nirodash.transport.base import Transport, TransportError
 from nirodash.transport.capture import CaptureWriter
 from nirodash.transport.mock import replay_transport, simulator_transport
 
 log = logging.getLogger(__name__)
+
+# What each tab needs polled (request ids from data/pids/*.yaml). Overview
+# essentials are always included so the top bar and state stay current.
+ESSENTIALS = {"bms_0101", "bms_0105", DTC_REQUEST_ID}
+TAB_REQUESTS: dict[str, set[str]] = {
+    "overview": {"clu_b002", "bcm_c00b"},
+    "battery": {"bms_0102", "bms_0103", "bms_0104"},
+    "charging": {"chg_e003", "chg_e004"},
+    "tyres": {"bcm_c00b"},
+}
 
 
 class Backend(QObject):
@@ -37,6 +49,9 @@ class Backend(QObject):
     capture_changed = Signal(bool, str)         # recording, path
     console_result = Signal(str, str, str)      # cmd, raw reply, error reason
     sweep_progress = Signal(int, int)           # done, total
+    snapshot = Signal(object)                   # poller.Snapshot
+    car_state = Signal(str)                     # unknown|asleep|off|ready|charging
+    polling_stopped = Signal(str)               # reason key
 
     def __init__(self) -> None:
         super().__init__()
@@ -52,6 +67,11 @@ class Backend(QObject):
         self.auto_reconnect = True
         self.captures_dir = Path.home()
         self.mask_vin = True
+        self.pid_files = load_all()
+        self.poll_config = PollConfig()
+        self._poller: Poller | None = None
+        self._poll_task: asyncio.Task | None = None
+        self._tab = "overview"
 
     # ------------------------------------------------------------ infra
     def _run(self) -> None:
@@ -128,8 +148,57 @@ class Backend(QObject):
     def console(self, cmd: str, header: str | None = None) -> None:
         self._submit(self._console(cmd, header))
 
+    def set_tab(self, tab: str) -> None:
+        self._tab = tab
+        self._loop.call_soon_threadsafe(self._apply_wanted)
+
+    def restart_polling(self) -> None:
+        self._submit(self._start_polling())
+
     def sample_sweep(self) -> None:
         self._submit(self._sample_sweep())
+
+    # ------------------------------------------------------------ polling
+    def _wanted(self) -> set[str]:
+        return ESSENTIALS | TAB_REQUESTS.get(self._tab, set())
+
+    def _apply_wanted(self) -> None:
+        if self._poller is not None:
+            self._poller.set_wanted(self._wanted())
+
+    async def _start_polling(self) -> None:
+        await self._stop_polling()
+        s = self._require()
+        p = Poller(s, self.pid_files, self.poll_config, publish=self.snapshot.emit,
+                   on_state=self.car_state.emit, on_log=self._emit_log)
+        p.set_wanted(self._wanted())
+        self._poller = p
+        self._poll_task = self._loop.create_task(self._poll_runner(p))
+
+    async def _poll_runner(self, p: Poller) -> None:
+        try:
+            await p.run()
+            if p.stopped_for_sleep:
+                self.polling_stopped.emit("sleep")
+        except (TransportError, SessionError) as exc:
+            self._emit_error(exc.user_key, str(exc))
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:  # noqa: BLE001
+            log.exception("Poller crashed")
+            self._emit_error("err.unexpected", f"poller: {exc}")
+
+    async def _stop_polling(self) -> None:
+        p, task = self._poller, self._poll_task
+        self._poller, self._poll_task = None, None
+        if p is not None:
+            p.stop()
+        if task is not None and not task.done():
+            task.cancel()
+            try:
+                await task
+            except (asyncio.CancelledError, Exception):  # noqa: BLE001
+                pass
 
     # ------------------------------------------------------------ coroutines
     async def _sample_sweep(self) -> None:
@@ -226,10 +295,12 @@ class Backend(QObject):
         self.state_changed.emit("connected")
         if self._capture:
             self._capture.event("connected", transport=transport.description, adapter=info.version)
+        await self._start_polling()
 
     async def _disconnect(self, user: bool = True) -> None:
         if user:
             self._user_disconnect = True
+        await self._stop_polling()
         s, self._session = self._session, None
         if s is not None:
             await s.close()
@@ -240,6 +311,7 @@ class Backend(QObject):
         if self._user_disconnect or self._last_target is None:
             return
         self._session = None
+        await self._stop_polling()
         self._emit_error("err.connection_lost", "")
         if not self.auto_reconnect:
             self.state_changed.emit("disconnected")
@@ -307,7 +379,7 @@ class Backend(QObject):
                 r = await s.request(header, cmd, retries=0)
                 self.console_result.emit(cmd, r.raw, "")
             else:
-                ex = await s.send(cmd)
+                ex = await s.command(cmd)
                 self.console_result.emit(cmd, ex.raw, "")
         except ForbiddenCommandError as exc:
             self.console_result.emit(cmd, "", exc.reason)

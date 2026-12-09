@@ -17,6 +17,26 @@ def test_i18n_key_parity():
     assert all(v.strip() for v in pt.values()) and all(v.strip() for v in en.values())
 
 
+def test_every_literal_key_used_in_code_exists():
+    import re
+    from pathlib import Path
+
+    pt, en = load_catalog("pt_PT"), load_catalog("en")
+    src = Path(__file__).resolve().parents[1] / "src" / "nirodash"
+    used = set()
+    for p in src.rglob("*.py"):
+        used |= set(re.findall(r"""\btr\(\s*["']([a-z0-9_.]+)["']""", p.read_text(encoding="utf-8")))
+    # keys built dynamically from known lists
+    from nirodash.ui.main_window import NAV
+    from nirodash.ui.pages.connection import SIM_STATES
+
+    used |= {f"nav.{k}" for k, _ in NAV} | {f"conn.sim.{s}" for s in SIM_STATES}
+    used |= {f"carstate.{s}" for s in ("unknown", "asleep", "off", "ready", "charging")}
+    used |= {f"carstate.{s}.hint" for s in ("unknown", "asleep", "off", "ready", "charging")}
+    missing = sorted(k for k in used if k not in pt or k not in en)
+    assert not missing, missing
+
+
 def test_translator_fallback_and_format():
     t = Translator("pt_PT")
     assert t("nav.battery") == "Bateria"

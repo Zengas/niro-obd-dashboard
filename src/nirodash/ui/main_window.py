@@ -5,18 +5,21 @@ from __future__ import annotations
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QFormLayout, QFrame, QHBoxLayout, QLabel, QListWidget, QMainWindow,
-    QStackedWidget, QVBoxLayout, QWidget,
+    QPushButton, QStackedWidget, QVBoxLayout, QWidget,
 )
 
 from nirodash import __version__
 from nirodash.i18n import LANGUAGES, tr
+from nirodash.ui.pages.battery import BatteryPage
 from nirodash.ui.pages.connection import ConnectionPage
+from nirodash.ui.pages.overview import OverviewPage
 from nirodash.ui.theme import PALETTES, stylesheet
+from nirodash.ui.viz import TrendChart, set_viz_palette
 from nirodash.ui.widgets import Card, pill, set_status, styled
 from nirodash.worker import Backend
 
 NAV = [
-    ("connection", None), ("overview", "M3"), ("battery", "M3"), ("charging", "M5"), ("drive", "M5"),
+    ("connection", None), ("overview", None), ("battery", None), ("charging", "M5"), ("drive", "M5"),
     ("tyres", "M5"), ("climate", "M5"), ("diagnostics", "M4"), ("history", "M5"), ("explorer", "M5"),
     ("settings", None),
 ]
@@ -138,9 +141,12 @@ class MainWindow(QMainWindow):
         self.pill_capture = pill("", "crit")
         self.pill_capture.hide()
         self.pill_volt = pill("12 V —")
+        self.pill_car = pill("")
+        self.pill_car.hide()
         tl.addWidget(self.page_title)
         tl.addStretch(1)
         tl.addWidget(self.pill_capture)
+        tl.addWidget(self.pill_car)
         tl.addWidget(self.pill_volt)
         tl.addWidget(self.pill_state)
         col.addWidget(top)
@@ -154,7 +160,11 @@ class MainWindow(QMainWindow):
         bl.setContentsMargins(24, 8, 24, 8)
         self.banner_text = QLabel()
         self.banner_text.setObjectName("bannerText")
-        bl.addWidget(self.banner_text)
+        bl.addWidget(self.banner_text, 1)
+        self.btn_resume = styled(QPushButton(), "primary")
+        self.btn_resume.hide()
+        self.btn_resume.clicked.connect(self._resume)
+        bl.addWidget(self.btn_resume)
         col.addWidget(banner)
         h.addLayout(col, 1)
 
@@ -163,6 +173,10 @@ class MainWindow(QMainWindow):
         for key, milestone in NAV:
             if key == "connection":
                 page = ConnectionPage(backend, settings)
+            elif key == "overview":
+                page = OverviewPage(backend)
+            elif key == "battery":
+                page = BatteryPage(backend)
             elif key == "settings":
                 page = SettingsPage(self)
             else:
@@ -175,6 +189,9 @@ class MainWindow(QMainWindow):
 
         backend.state_changed.connect(self._on_state)
         backend.voltage_read.connect(self._on_voltage)
+        backend.snapshot.connect(self._on_snapshot)
+        backend.car_state.connect(self._on_car_state)
+        backend.polling_stopped.connect(self._on_polling_stopped)
         backend.capture_changed.connect(lambda rec, _p: self.pill_capture.setVisible(rec))
 
         self._state = "disconnected"
@@ -184,12 +201,38 @@ class MainWindow(QMainWindow):
     # ------------------------------------------------------------ behaviour
     def _nav_changed(self, row: int) -> None:
         self.stack.setCurrentIndex(row)
+        self.backend.set_tab(NAV[row][0])
         self.page_title.setText(tr(f"nav.{NAV[row][0]}"))
 
     def _on_state(self, state: str) -> None:
         self._state = state
         self.pill_state.setText(tr(f"state.{state}"))
         set_status(self.pill_state, STATE_STATUS.get(state, ""))
+
+    def _on_snapshot(self, snap) -> None:
+        for key in ("overview", "battery"):
+            self.pages[key].update_snapshot(snap)
+        av = snap.values.get("adapter_v")
+        if isinstance(av, (int, float)):
+            self._on_voltage(av)
+
+    def _on_car_state(self, state: str) -> None:
+        self._car_state = state
+        self.pill_car.setText(tr(f"carstate.{state}"))
+        set_status(self.pill_car, {"ready": "ok", "charging": "info", "off": "warn", "asleep": "warn"}.get(state, ""))
+        self.pill_car.show()
+        if state in ("ready", "charging"):
+            self.btn_resume.hide()
+            self.banner_text.setText("⚠  " + tr("banner.safety"))
+
+    def _on_polling_stopped(self, _reason: str) -> None:
+        self.banner_text.setText("🔋  " + tr("polling.stopped_sleep"))
+        self.btn_resume.show()
+
+    def _resume(self) -> None:
+        self.btn_resume.hide()
+        self.banner_text.setText("⚠  " + tr("banner.safety"))
+        self.backend.restart_polling()
 
     def _on_voltage(self, v: float) -> None:
         self.pill_volt.setText(f"12 V  {v:.1f} V")
@@ -207,7 +250,12 @@ class MainWindow(QMainWindow):
         self.apply_theme()
 
     def apply_theme(self) -> None:
-        QApplication.instance().setStyleSheet(stylesheet(PALETTES.get(self.settings.theme, PALETTES["dark"])))
+        pal = PALETTES.get(self.settings.theme, PALETTES["dark"])
+        set_viz_palette(pal)
+        QApplication.instance().setStyleSheet(stylesheet(pal))
+        for chart in self.findChildren(TrendChart):
+            chart.apply_palette()
+        self.update()
 
     def retranslate(self) -> None:
         self.brand_sub.setText(tr("app.subtitle"))
@@ -216,6 +264,9 @@ class MainWindow(QMainWindow):
         self.page_title.setText(tr(f"nav.{NAV[max(0, self.nav.currentRow())][0]}"))
         self.banner_text.setText("⚠  " + tr("banner.safety"))
         self.pill_capture.setText(tr("state.capture"))
+        self.btn_resume.setText(tr("polling.restart"))
+        if getattr(self, "_car_state", None):
+            self.pill_car.setText(tr(f"carstate.{self._car_state}"))
         self._on_state(self._state)
         for page in self.pages.values():
             if hasattr(page, "retranslate"):
