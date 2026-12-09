@@ -36,6 +36,7 @@ class Backend(QObject):
     error = Signal(str, str)                    # i18n key, detail
     capture_changed = Signal(bool, str)         # recording, path
     console_result = Signal(str, str, str)      # cmd, raw reply, error reason
+    sweep_progress = Signal(int, int)           # done, total
 
     def __init__(self) -> None:
         super().__init__()
@@ -65,16 +66,18 @@ class Backend(QObject):
         try:
             return await coro
         except ForbiddenCommandError as exc:
-            self.error.emit("err.forbidden", exc.reason)
+            self._emit_error("err.forbidden", exc.reason)
         except (TransportError, SessionError) as exc:
             log.warning("%s: %s", exc.user_key, exc)
-            self.error.emit(exc.user_key, str(exc))
+            self._emit_error(exc.user_key, str(exc))
         except Exception as exc:  # noqa: BLE001 - surface everything to the UI
             log.exception("Backend error")
-            self.error.emit("err.unexpected", f"{type(exc).__name__}: {exc}")
+            self._emit_error("err.unexpected", f"{type(exc).__name__}: {exc}")
         return None
 
     def shutdown(self) -> None:
+        if not self._loop.is_running():
+            return
         fut = self._submit(self._disconnect())
         try:
             fut.result(timeout=5)
@@ -87,7 +90,12 @@ class Backend(QObject):
         return self._session is not None and self._session.transport.is_open
 
     def _emit_log(self, msg: str) -> None:
+        log.info(msg)
         self.log_line.emit(f"{datetime.now():%H:%M:%S}  {msg}")
+
+    def _emit_error(self, key: str, detail: str = "") -> None:
+        log.warning("UI error %s %s", key, detail)
+        self.error.emit(key, detail)
 
     # ------------------------------------------------------------ public API (any thread)
     def scan(self, timeout: float = 6.0) -> None:
@@ -120,7 +128,49 @@ class Backend(QObject):
     def console(self, cmd: str, header: str | None = None) -> None:
         self._submit(self._console(cmd, header))
 
+    def sample_sweep(self) -> None:
+        self._submit(self._sample_sweep())
+
     # ------------------------------------------------------------ coroutines
+    async def _sample_sweep(self) -> None:
+        """Record a capture of a fixed set of read-only requests (for PID verification)."""
+        from nirodash.obd.sweep import LIVE_REPEAT, SWEEP
+
+        s = self._require()
+        started_here = self._capture is None
+        if started_here:
+            await self._start_capture()
+        total = len(SWEEP) + 5 * len(LIVE_REPEAT)
+        self.sweep_progress.emit(0, total)
+        self._capture.event("sweep_start", count=total)
+        volt = await s.read_voltage()
+        self._capture.event("atrv", volts=volt)
+        if volt is not None:
+            self.voltage_read.emit(volt)
+        answered = 0
+        done = 0
+        for tx, req, label in SWEEP:
+            r = await s.request(tx, req, timeout=1.5, retries=1)
+            done += 1
+            ok = bool(r.responses)
+            answered += ok
+            kinds = ",".join(f"{h}:{type(v).__name__}" for h, v in r.responses.items()) or \
+                ",".join(e.value for e in r.errors) or "-"
+            self._capture.event("sweep_item", tx=tx, req=req, label=label, result=kinds,
+                                ms=round(r.latency_ms))
+            self._emit_log(f"{tx} {req:<8} {label:<40} {kinds}")
+            self.sweep_progress.emit(done, total)
+        for tx, req in LIVE_REPEAT:
+            for _ in range(5):
+                await asyncio.sleep(1.0)
+                await s.request(tx, req, timeout=1.5, retries=0)
+                done += 1
+                self.sweep_progress.emit(done, total)
+        self._capture.event("sweep_end", answered=answered, total=len(SWEEP))
+        self._emit_log(f"Recolha concluída: {answered}/{len(SWEEP)} pedidos com resposta")
+        self.latency.emit(s.last_latency_ms)
+        if started_here:
+            await self._stop_capture()
     async def _scan(self, timeout: float) -> None:
         from nirodash.transport import ble  # lazy: keeps bleak off the import path in tests
 
@@ -190,7 +240,7 @@ class Backend(QObject):
         if self._user_disconnect or self._last_target is None:
             return
         self._session = None
-        self.error.emit("err.connection_lost", "")
+        self._emit_error("err.connection_lost", "")
         if not self.auto_reconnect:
             self.state_changed.emit("disconnected")
             return
@@ -221,7 +271,7 @@ class Backend(QObject):
             self._emit_log(f"VIN lido via {src}")
             self.vin_read.emit(vin, src)
         else:
-            self.error.emit("err.vin_unavailable", "")
+            self._emit_error("err.vin_unavailable", "")
 
     async def _read_voltage(self) -> None:
         s = self._require()

@@ -105,8 +105,10 @@ class ConnectionPage(QWidget):
         self.lbl_cap_status.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         self.capture.body.addWidget(self.lbl_cap_status)
         cb = QHBoxLayout()
+        self.btn_sweep = styled(QPushButton(), "primary")
         self.btn_capture = QPushButton()
         self.btn_folder = QPushButton()
+        cb.addWidget(self.btn_sweep)
         cb.addWidget(self.btn_capture)
         cb.addWidget(self.btn_folder)
         cb.addStretch(1)
@@ -156,6 +158,8 @@ class ConnectionPage(QWidget):
         self.btn_vin.clicked.connect(backend.read_vin)
         self.btn_volt.clicked.connect(backend.read_voltage)
         self.btn_capture.clicked.connect(self._toggle_capture)
+        self.btn_sweep.clicked.connect(self._sweep)
+        backend.sweep_progress.connect(self._on_sweep_progress)
         self.btn_folder.clicked.connect(lambda: os.startfile(str(settings.captures_dir)))  # noqa: S606
         self.chk_mask.toggled.connect(self._mask_changed)
         self.btn_send.clicked.connect(self._send_console)
@@ -209,6 +213,8 @@ class ConnectionPage(QWidget):
         self.lbl_cap_desc.setText(tr("conn.capture_desc"))
         self.chk_mask.setText(tr("conn.mask_vin"))
         self.btn_folder.setText(tr("conn.open_folder"))
+        self.btn_sweep.setText(tr("conn.sweep"))
+        self.btn_sweep.setToolTip(tr("conn.sweep_tip"))
         self._update_capture_labels()
         self.console.set_title(tr("conn.console_card"))
         self.lbl_con_desc.setText(tr("conn.console_desc"))
@@ -271,6 +277,19 @@ class ConnectionPage(QWidget):
             self.backend.mask_vin = self.chk_mask.isChecked()
             self.backend.start_capture()
 
+    def _sweep(self) -> None:
+        self.backend.captures_dir = self.settings.captures_dir
+        self.backend.mask_vin = self.chk_mask.isChecked()
+        self._sweeping = True
+        self._update_buttons()
+        self.backend.sample_sweep()
+
+    def _on_sweep_progress(self, done: int, total: int) -> None:
+        self._sweeping = done < total
+        self.btn_sweep.setText(tr("conn.sweep_progress", done=done, total=total) if self._sweeping
+                               else tr("conn.sweep"))
+        self._update_buttons()
+
     def _mask_changed(self, on: bool) -> None:
         self.settings.mask_vin_in_captures = on
         self.settings.save()
@@ -307,8 +326,11 @@ class ConnectionPage(QWidget):
         self.btn_scan.setEnabled(not busy)
         self.btn_connect.setEnabled(not busy and (self._source() != "ble" or self.lst_devices.count() > 0))
         self.btn_disconnect.setEnabled(connected or self._state == "reconnecting")
+        self.btn_connect.setEnabled(self.btn_connect.isEnabled() and not connected)
+        sweeping = getattr(self, "_sweeping", False)
         for b in (self.btn_vin, self.btn_volt, self.btn_send):
-            b.setEnabled(connected)
+            b.setEnabled(connected and not sweeping)
+        self.btn_sweep.setEnabled(connected and not sweeping)
 
     def on_state(self, state: str) -> None:
         self._state = state

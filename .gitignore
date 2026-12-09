@@ -11,3 +11,5 @@ dist/
 captures/
 *.jsonl.local
 *.egg-info/
+capture-*.jsonl
+*.log

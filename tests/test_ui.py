@@ -66,6 +66,28 @@ def test_connect_simulator_read_vin_and_capture(qtbot, window, tmp_path):
     win.grab().save(str(tmp_path.parent / "nirodash_connection.png"))
 
 
+def test_sample_sweep_records_capture(qtbot, window, tmp_path):
+    win, backend = window
+    with qtbot.waitSignal(backend.state_changed, timeout=5000, check_params_cb=lambda s: s == "connected"):
+        backend.connect_simulator("ready")
+    backend.captures_dir = tmp_path
+    with qtbot.waitSignal(backend.capture_changed, timeout=30000,
+                          check_params_cb=lambda rec, _p: not rec) as blocker:
+        backend.sample_sweep()
+    text = open(blocker.args[1], encoding="utf-8").read()
+    assert '"sweep_end"' in text and '"cmd": "220101"' in text and "BLOCKED" not in text
+
+
+def test_sweep_entries_all_pass_guard():
+    from nirodash.obd.sweep import LIVE_REPEAT, SWEEP
+    from nirodash.safety.guard import SafeCommandGuard
+
+    for tx, req, *_ in SWEEP + LIVE_REPEAT:
+        g = SafeCommandGuard()
+        g.authorize(f"ATSH{tx}")
+        g.authorize(req)
+
+
 def test_language_and_theme_switch(qtbot, window):
     win, _ = window
     win.set_language("en")
