@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
+build/out/
+dist/
+*.spec.bak
+captures/
+*.jsonl.local
