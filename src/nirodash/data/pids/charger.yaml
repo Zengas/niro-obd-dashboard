@@ -1,0 +1,38 @@
+# On-board charger / charge control (744 -> 74C), Kia Niro EV 2023-24 (SG2)
+# Byte convention: 0-based index after "62 E0 0x".
+# 7E5 (OBC on DE) answers requestOutOfRange on SG2; charging data lives at 744.
+ecu: CHG
+name: Charger
+request_header: "744"
+response_header: "74C"
+requests:
+  - id: chg_e001
+    service: "22"
+    did: "E001"
+    group: slow
+    min_length: 13
+    signals:
+      - {key: aux_v_charger, byte: 11, length: 2, scale: 0.01, unit: V, min: 8, max: 16, decimals: 2, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_AUX_BATTERY_VOLTAGE, bix 88)",
+         notes: "CAP-ON 13.79 V, CAP-AC 13.78 V."}
+  - id: chg_e003
+    service: "22"
+    did: "E003"
+    group: medium
+    min_length: 15
+    signals:
+      - {key: chg_dc_v, byte: 13, length: 2, scale: 0.1, unit: V, min: 0, max: 460, verified: false,
+         source: "observed in CAP-AC (0x0F9F = 399.9 V = pack voltage)",
+         notes: "HV-side voltage while charging; meaning when not charging unknown."}
+  - id: chg_e004
+    service: "22"
+    did: "E004"
+    group: slow
+    min_length: 11
+    signals:
+      - {key: dc_inlet_t1, byte: 8, offset: -50, unit: "°C", min: -40, max: 150, decimals: 0, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_DC_INLET_T_1, bix 64)", notes: "CAP-ON 20 °C"}
+      - {key: dc_inlet_t2, byte: 9, offset: -50, unit: "°C", min: -40, max: 150, decimals: 0, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_DC_INLET_T_2, bix 72)", notes: "CAP-ON 20 °C"}
+      - {key: ac_inlet_t, byte: 10, offset: -50, unit: "°C", min: -40, max: 150, decimals: 0, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_AC_INLET_T_1, bix 80)", notes: "CAP-ON 19 °C"}

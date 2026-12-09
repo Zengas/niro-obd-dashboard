@@ -1,0 +1,126 @@
+# BMS (Battery Management System / "BECM-B+EnergyCtrl"), Kia Niro EV 2023-24 (SG2, 64.8 kWh)
+#
+# Byte convention: 0-based index into data AFTER "62 <DID hi> <DID lo>".
+# Conversion from OBDb `bix` (bit index) used by the source: byte = bix / 8.
+#
+# Captures used for verification (VIN masked, stored in tests/fixtures):
+#   CAP-ON   = sg2_on_20261209.jsonl            car ON, not charging, 12 V 13.1 V
+#   CAP-AC   = sg2_charging_ac_20261209.jsonl   AC charging ~2.9 kW
+# verified: true  = value decoded from the user's car and cross-checked physically
+#                   (e.g. pack voltage vs. sum of 96 cell voltages, counters incrementing).
+# verified: false = layout borrowed / value plausible but not yet confirmed against the
+#                   car's own display or another tool.
+ecu: BMS
+name: Battery Management System
+request_header: "7E4"
+response_header: "7EC"
+requests:
+  - id: bms_0101
+    service: "22"
+    did: "0101"
+    group: fast
+    min_length: 59
+    signals:
+      - {key: soc_bms, byte: 4, scale: 0.5, unit: "%", min: 0, max: 100, verified: true,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_SOC, bix 32)",
+         notes: "CAP-ON/CAP-AC 87.0 %. BMS (raw) SOC; differs from the dashboard SOC."}
+      - {key: avail_charge_kw, byte: 5, length: 2, scale: 0.01, unit: kW, min: 0, max: 300, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_CHG_P_AVAIL, bix 40)",
+         notes: "CAP-ON 0.00, CAP-AC 42.72 - meaning on SG2 not yet clear."}
+      - {key: avail_discharge_kw, byte: 7, length: 2, scale: 0.01, unit: kW, min: 0, max: 300, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_DCHG_P_AVAIL, bix 56)",
+         notes: "CAP-ON 0.00, CAP-AC 3.42 - implausible as a discharge limit; unverified."}
+      - {key: hv_current, byte: 10, length: 2, signed: true, scale: 0.1, unit: A, min: -500, max: 500, verified: true,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_CURR, bix 80, signed per PR #78)",
+         notes: "Negative = charging (CAP-AC -7.2 A at 399.9 V), positive = discharging (CAP-ON +2.1 A)."}
+      - {key: hv_voltage, byte: 12, length: 2, scale: 0.1, unit: V, min: 200, max: 460, verified: true,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_VDC, bix 96)",
+         notes: "CAP-ON 399.2 V vs sum of 96 cells 397.8 V; CAP-AC 399.9 V vs 399.4 V."}
+      - {key: batt_t_max, byte: 14, signed: true, unit: "°C", min: -40, max: 80, decimals: 0, verified: true,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_BAT_MAX_T, bix 112)", notes: "CAP-ON 14 °C"}
+      - {key: batt_t_min, byte: 15, signed: true, unit: "°C", min: -40, max: 80, decimals: 0, verified: true,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_BAT_MIN_T, bix 120)", notes: "CAP-ON 13 °C"}
+      - {key: module_t, byte: 16, signed: true, unit: "°C", min: -40, max: 80, decimals: 0, verified: true,
+         repeat: {count: 5, stride: 1, base: 0},
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_BAT_MODULE_01_T..05_T, bix 128-160)",
+         notes: "Sensors 1-5; CAP-ON all 14 °C, consistent with max/min."}
+      - {key: inlet_t, byte: 22, signed: true, unit: "°C", min: -40, max: 80, decimals: 0, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_BAT_INLET_T, bix 176)",
+         notes: "Reads 54 (0x36) in both captures with the pack at 14 °C - probably NOT inlet temp on SG2."}
+      - {key: cell_v_max, byte: 23, scale: 0.02, unit: V, min: 2.5, max: 4.3, decimals: 2, verified: true,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_MAX_CELL_V, bix 184)", notes: "matches max of 0102-0104"}
+      - {key: cell_v_max_no, byte: 24, min: 1, max: 96, decimals: 0, verified: true,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_MAX_CELL_V_NO, bix 192)", notes: "1-based cell number"}
+      - {key: cell_v_min, byte: 25, scale: 0.02, unit: V, min: 2.5, max: 4.3, decimals: 2, verified: true,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_MIN_CELL_V, bix 200)", notes: "matches min of 0102-0104"}
+      - {key: cell_v_min_no, byte: 26, min: 1, max: 96, decimals: 0, verified: true,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_MIN_CELL_V_NO, bix 208)", notes: "1-based cell number"}
+      - {key: aux_v_bms, byte: 29, scale: 0.1, unit: V, min: 8, max: 16, zero_is_null: true, verified: true,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_AUXILIARY_BAT_V, bix 232); OBDb/Kia-Niro PR #838 (0 in standby)",
+         notes: "CAP-ON/CAP-AC 13.5 V (adapter ATRV 13.1 V). 0 = no value (BMS standby)."}
+      - {key: cum_charge_ah, byte: 30, length: 4, scale: 0.1, unit: Ah, min: 0, max: 10000000, verified: true,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_CUM_CHG_CURRENT, bix 240)", notes: "CAP-ON 7692.8 Ah"}
+      - {key: cum_discharge_ah, byte: 34, length: 4, scale: 0.1, unit: Ah, min: 0, max: 10000000, verified: true,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_CUM_DCHG_CURRENT, bix 272)", notes: "CAP-ON 7423.3 Ah"}
+      - {key: cum_charge_kwh, byte: 38, length: 4, scale: 0.1, unit: kWh, min: 0, max: 5000000, verified: true,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_CUM_ENERGY_CHARGED, bix 304)",
+         notes: "CAP-ON 2900.7 kWh; kWh/Ah ratio 377 V is consistent with the pack."}
+      - {key: cum_discharge_kwh, byte: 42, length: 4, scale: 0.1, unit: kWh, min: 0, max: 5000000, verified: true,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_CUM_ENERGY, bix 336)",
+         notes: "CAP-ON 2721.8 kWh; /14187 km = 19.2 kWh/100 km."}
+      - {key: op_time_h, byte: 46, length: 4, scale: 0.000277777778, unit: h, min: 0, max: 1000000, verified: true,
+         source: "https://github.com/JejuSoul/OBD-PIDs-for-HKMC-EVs (BMS operating time, seconds)",
+         notes: "Increments 1 per second across repeated reads in CAP-ON."}
+      - {key: isolation_kohm, byte: 57, length: 2, unit: "kΩ", min: 0, max: 65000, decimals: 0, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_ISOLATION_RES, bix 456)",
+         notes: "CAP-ON 2654, CAP-AC 2640 - plausible, not independently confirmed."}
+
+  - id: bms_0102
+    service: "22"
+    did: "0102"
+    group: medium
+    min_length: 36
+    signals:
+      - {key: cell_v, byte: 4, scale: 0.02, unit: V, min: 2.5, max: 4.3, decimals: 2, verified: true,
+         repeat: {count: 32, stride: 1, base: 0},
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_CMU001..032_VOLT)",
+         notes: "Cells 1-32. SG2 has 96 cells (0102-0104); 010A-010C carry no cell data."}
+  - id: bms_0103
+    service: "22"
+    did: "0103"
+    group: medium
+    min_length: 36
+    signals:
+      - {key: cell_v, byte: 4, scale: 0.02, unit: V, min: 2.5, max: 4.3, decimals: 2, verified: true,
+         repeat: {count: 32, stride: 1, base: 32},
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_CMU033..064_VOLT)", notes: "Cells 33-64"}
+  - id: bms_0104
+    service: "22"
+    did: "0104"
+    group: medium
+    min_length: 36
+    signals:
+      - {key: cell_v, byte: 4, scale: 0.02, unit: V, min: 2.5, max: 4.3, decimals: 2, verified: true,
+         repeat: {count: 32, stride: 1, base: 64},
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_CMU065..096_VOLT)", notes: "Cells 65-96"}
+
+  - id: bms_0105
+    service: "22"
+    did: "0105"
+    group: medium
+    min_length: 43
+    signals:
+      - {key: module_t, byte: 9, signed: true, unit: "°C", min: -40, max: 80, decimals: 0, verified: true,
+         repeat: {count: 7, stride: 1, base: 5},
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_MOD06_T..MOD12_T, bix 72-120)",
+         notes: "Sensors 6-12; CAP-ON 13-14 °C."}
+      - {key: module_t, byte: 39, signed: true, unit: "°C", min: -40, max: 80, decimals: 0, verified: false,
+         repeat: {count: 4, stride: 1, base: 12},
+         source: "observed in CAP-ON/CAP-AC (not in DE definitions)",
+         notes: "Four extra temperature-like bytes at the end of 0105 (13-14 °C). Possibly sensors 13-16."}
+      - {key: soh, byte: 25, length: 2, scale: 0.1, unit: "%", min: 50, max: 110, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_SOH_7E4, bix 200)",
+         notes: "CAP-ON 100.0 %. Compare with Car Scanner before marking verified."}
+      - {key: soc_display, byte: 31, scale: 0.5, unit: "%", min: 0, max: 100, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_SOC_DISP_7E4, bix 248)",
+         notes: "CAP-ON 91.5 % (BMS 87.0 %). Compare with the dashboard SOC."}

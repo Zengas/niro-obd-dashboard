@@ -1,0 +1,31 @@
+# BCM / TPMS (7A0 -> 7A8), Kia Niro EV 2023-24 (SG2)
+# Byte convention: 0-based index after "62 C0 0B". Layout = OBDb Kia-Niro "filter from 2023" TPMS block
+# (5-byte stride: pressure, temperature, alert, ...). Raw/5 = psi; bar = psi x 0.0689476.
+# Captures: CAP-ON / CAP-AC (see bms.yaml).
+ecu: BCM
+name: Body Control Module / TPMS
+request_header: "7A0"
+response_header: "7A8"
+requests:
+  - id: bcm_c00b
+    service: "22"
+    did: "C00B"
+    group: slow
+    min_length: 21
+    signals:
+      - {key: tp_fl, byte: 4, scale: 0.01378952, unit: bar, min: 0.5, max: 5, decimals: 2, zero_is_null: true, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro (TP_FL, 2023+ block, bix 32)", notes: "CAP-ON 2.39 bar; compare with cluster TPMS screen"}
+      - {key: tt_fl, byte: 5, offset: -50, unit: "°C", min: -40, max: 120, decimals: 0, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro (TT_FL, bix 40)", notes: "CAP-ON 19 °C"}
+      - {key: tp_fr, byte: 9, scale: 0.01378952, unit: bar, min: 0.5, max: 5, decimals: 2, zero_is_null: true, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro (TP_FR, bix 72)", notes: "CAP-ON 2.32 bar"}
+      - {key: tt_fr, byte: 10, offset: -50, unit: "°C", min: -40, max: 120, decimals: 0, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro (TT_FR, bix 80)", notes: "CAP-ON 18 °C"}
+      - {key: tp_rl, byte: 14, scale: 0.01378952, unit: bar, min: 0.5, max: 5, decimals: 2, zero_is_null: true, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro (TP_RL, bix 112)", notes: "CAP-ON 2.32 bar"}
+      - {key: tt_rl, byte: 15, offset: -50, unit: "°C", min: -40, max: 120, decimals: 0, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro (TT_RL, bix 120)", notes: "CAP-ON 18 °C"}
+      - {key: tp_rr, byte: 19, scale: 0.01378952, unit: bar, min: 0.5, max: 5, decimals: 2, zero_is_null: true, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro (TP_RR, bix 152)", notes: "CAP-ON 2.39 bar"}
+      - {key: tt_rr, byte: 20, offset: -50, unit: "°C", min: -40, max: 120, decimals: 0, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro (TT_RR, bix 160)", notes: "CAP-ON 21 °C"}

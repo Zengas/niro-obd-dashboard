@@ -1,0 +1,124 @@
+{"type": "meta", "app": "NiroDash", "version": "0.2.0", "transport": "BLE XX:XX:XX:XX:5B:94 (svc 000018f0 notify 00002af0 write 00002af1)", "started": "2026-12-09T16:32:45.012593+00:00", "vin_masked": true}
+{"type": "event", "t": 0.0, "kind": "sweep_start", "count": 50}
+{"type": "exchange", "t": 0.0, "ms": 63.0, "cmd": "ATRV", "resp": "13.1V\r\r>"}
+{"type": "event", "t": 0.063, "kind": "atrv", "volts": 13.1}
+{"type": "exchange", "t": 0.063, "ms": 140.0, "cmd": "0100", "resp": "7EE06410080000000\r7EC06410080000001\r7EA06410000000000\r7EB06410000000000\r\r>"}
+{"type": "event", "t": 0.203, "kind": "sweep_item", "tx": "7DF", "req": "0100", "label": "OBD supported PIDs 01-20", "result": "7EE:Positive,7EC:Positive,7EA:Positive,7EB:Positive", "ms": 140}
+{"type": "exchange", "t": 0.203, "ms": 157.0, "cmd": "0120", "resp": "7EC06412080018001\r7EB06412000000000\r\r>"}
+{"type": "event", "t": 0.36, "kind": "sweep_item", "tx": "7DF", "req": "0120", "label": "OBD supported PIDs 21-40", "result": "7EC:Positive,7EB:Positive", "ms": 157}
+{"type": "exchange", "t": 0.36, "ms": 156.0, "cmd": "0140", "resp": "7EC06414000000021\r\r>"}
+{"type": "event", "t": 0.516, "kind": "sweep_item", "tx": "7DF", "req": "0140", "label": "OBD supported PIDs 41-60", "result": "7EC:Positive", "ms": 156}
+{"type": "exchange", "t": 0.516, "ms": 172.0, "cmd": "0902", "resp": "7EC1014490201534732\r7EA10144902014B4E41\r7EC2145562D20424D53\r7EC2220303030303030\r7EA2143543831314652\r7EA2235303030303030\r\r>"}
+{"type": "event", "t": 0.703, "kind": "sweep_item", "tx": "7DF", "req": "0902", "label": "VIN", "result": "7EC:Positive,7EA:Positive", "ms": 172}
+{"type": "exchange", "t": 0.703, "ms": 172.0, "cmd": "0904", "resp": "7EE1013490401455347\r7EC1013490401534732\r7EE2131585858585841\r7EA1013490401534745\r7EE22463231585331AA\r7EC2145423530363852\r7EB1013490401000000\r7EC22000000000000AA\r7EA2133303730360000\r7EB2100000000000000\r7EA22000000000000AA\r7EB22000000000000AA\r\r>"}
+{"type": "event", "t": 0.875, "kind": "sweep_item", "tx": "7DF", "req": "0904", "label": "Calibration IDs", "result": "7EE:Positive,7EC:Positive,7EA:Positive,7EB:Positive", "ms": 172}
+{"type": "exchange", "t": 0.875, "ms": 172.0, "cmd": "090A", "resp": "7EE1017490A0147534D\r7EC1017490A01424543\r7EE21002D4765617253\r7EE2268696674437472\r7EA1017490A01564355\r7EB04490A0100\r7EC214D2D422B456E65\r7EE236C0000AAAAAAAA\r7EC227267794374726C\r7EC23353036AAAAAAAA\r7EA21202D5665686963\r7EA226C65436F6E7472\r7EA236F6C00AAAAAAAA\r\r>"}
+{"type": "event", "t": 1.047, "kind": "sweep_item", "tx": "7DF", "req": "090A", "label": "ECU names", "result": "7EB:Positive,7EE:Positive,7EC:Positive,7EA:Positive", "ms": 172}
+{"type": "exchange", "t": 1.047, "ms": 110.0, "cmd": "03", "resp": "7EE024300\r7EC024300\r7EA024300\r7EB024300\r\r>"}
+{"type": "event", "t": 1.157, "kind": "sweep_item", "tx": "7DF", "req": "03", "label": "Stored DTCs", "result": "7EE:Positive,7EC:Positive,7EA:Positive,7EB:Positive", "ms": 110}
+{"type": "exchange", "t": 1.157, "ms": 125.0, "cmd": "07", "resp": "7EE024700\r7EC024700\r7EA024700\r7EB024700\r\r>"}
+{"type": "event", "t": 1.282, "kind": "sweep_item", "tx": "7DF", "req": "07", "label": "Pending DTCs", "result": "7EE:Positive,7EC:Positive,7EA:Positive,7EB:Positive", "ms": 125}
+{"type": "exchange", "t": 1.297, "ms": 110.0, "cmd": "0A", "resp": "7EE024A00\r7EA024A00\r7EB024A00\r\r>"}
+{"type": "event", "t": 1.407, "kind": "sweep_item", "tx": "7DF", "req": "0A", "label": "Permanent DTCs", "result": "7EE:Positive,7EA:Positive,7EB:Positive", "ms": 110}
+{"type": "exchange", "t": 1.407, "ms": 62.0, "cmd": "ATSH7E4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 1.469, "ms": 63.0, "cmd": "ATCRA7EC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 1.532, "ms": 171.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000A0F980E0D0E\r7EC230E0E0E0E0036D0\r7EC2455CF2500008700\r7EC25012C80000121F9\r7EC260000714F00006A\r7EC275200AF961C0001\r7EC288F000000000A5E\r\r>"}
+{"type": "event", "t": 1.703, "kind": "sweep_item", "tx": "7E4", "req": "220101", "label": "BMS 0101 (SOC, V, I, temps, cumulative)", "result": "7EC:Positive", "ms": 171}
+{"type": "exchange", "t": 1.703, "ms": 157.0, "cmd": "220102", "resp": "7EC1027620102FFFFFF\r7EC21FFCFCFD0CFD0CF\r7EC22CFCFCFCFCFCFCF\r7EC23CFD0CFCFCFCFCF\r7EC24CFCFCFD0CFCFCF\r7EC25CFCFCFCFCFAAAA\r\r>"}
+{"type": "event", "t": 1.86, "kind": "sweep_item", "tx": "7E4", "req": "220102", "label": "BMS 0102 (cells 1-32)", "result": "7EC:Positive", "ms": 157}
+{"type": "exchange", "t": 1.86, "ms": 156.0, "cmd": "220103", "resp": "7EC1027620103FFFFFF\r7EC21FFCFCFCFCFCFD0\r7EC22CFCFD0CFCFCFCF\r7EC23CFCFD0D0CFCFCF\r7EC24CFD0CFCFCFCFCF\r7EC25D0CFCFCFCFAAAA\r\r>"}
+{"type": "event", "t": 2.016, "kind": "sweep_item", "tx": "7E4", "req": "220103", "label": "BMS 0103 (cells 33-64)", "result": "7EC:Positive", "ms": 156}
+{"type": "exchange", "t": 2.016, "ms": 141.0, "cmd": "220104", "resp": "7EC1027620104FFFFFF\r7EC21FFCFD0CFCFCFCF\r7EC22CFD0CFCFCFCFCF\r7EC23CFCFCFCFCFCFD0\r7EC24D0CFCFCFCFD0CF\r7EC25CFCFCFD0D0AAAA\r\r>"}
+{"type": "event", "t": 2.157, "kind": "sweep_item", "tx": "7E4", "req": "220104", "label": "BMS 0104 (cells 65-96)", "result": "7EC:Positive", "ms": 141}
+{"type": "exchange", "t": 2.157, "ms": 156.0, "cmd": "220105", "resp": "7EC102E620105FFFB74\r7EC210F012C01012C0E\r7EC220E0E0E0D0D0D1D\r7EC235D471800005012\r7EC240003E85567F500\r7EC25B7000000000000\r7EC26000D0E0E0EAAAA\r\r>"}
+{"type": "event", "t": 2.313, "kind": "sweep_item", "tx": "7E4", "req": "220105", "label": "BMS 0105 (SOH, temps, SOC display)", "result": "7EC:Positive", "ms": 156}
+{"type": "exchange", "t": 2.313, "ms": 140.0, "cmd": "220106", "resp": "7EC102662010617F819\r7EC2100120016000000\r7EC2200002F55000000\r7EC230000000800EA00\r7EC2400000000000000\r7EC2500000000AAAAAA\r\r>"}
+{"type": "event", "t": 2.453, "kind": "sweep_item", "tx": "7E4", "req": "220106", "label": "BMS 0106", "result": "7EC:Positive", "ms": 140}
+{"type": "exchange", "t": 2.453, "ms": 157.0, "cmd": "22010A", "resp": "7EC102762010A000000\r7EC2100010000000001\r7EC220001000F0F010B\r7EC230B020103042500\r7EC2401010001000000\r7EC250000000000AAAA\r\r>"}
+{"type": "event", "t": 2.61, "kind": "sweep_item", "tx": "7E4", "req": "22010A", "label": "BMS 010A (cells 97+?)", "result": "7EC:Positive", "ms": 157}
+{"type": "exchange", "t": 2.61, "ms": 140.0, "cmd": "22010B", "resp": "7EC102762010B000000\r7EC2100000000000000\r7EC2200000000000000\r7EC2300000000000000\r7EC2400000000000000\r7EC250000000000AAAA\r\r>"}
+{"type": "event", "t": 2.75, "kind": "sweep_item", "tx": "7E4", "req": "22010B", "label": "BMS 010B", "result": "7EC:Positive", "ms": 140}
+{"type": "exchange", "t": 2.766, "ms": 141.0, "cmd": "22010C", "resp": "7EC102762010C000000\r7EC2100000000000000\r7EC2200000000000000\r7EC2300000000000000\r7EC2400000000000000\r7EC250000000000AAAA\r\r>"}
+{"type": "event", "t": 2.907, "kind": "sweep_item", "tx": "7E4", "req": "22010C", "label": "BMS 010C", "result": "7EC:Positive", "ms": 141}
+{"type": "exchange", "t": 2.922, "ms": 141.0, "cmd": "22F187", "resp": "7EC100D62F187333735\r7EC214130414F303530\r\r>"}
+{"type": "event", "t": 3.063, "kind": "sweep_item", "tx": "7E4", "req": "22F187", "label": "BMS part number", "result": "7EC:Positive", "ms": 141}
+{"type": "exchange", "t": 3.063, "ms": 94.0, "cmd": "22F189", "resp": "7EC037F2231\r\r>"}
+{"type": "event", "t": 3.188, "kind": "sweep_item", "tx": "7E4", "req": "22F189", "label": "BMS software version", "result": "7EC:Negative", "ms": 94}
+{"type": "exchange", "t": 3.188, "ms": 109.0, "cmd": "22F190", "resp": "7EC101462F190534732\r7EC2145562D20424D53\r7EC2220303030303030\r\r>"}
+{"type": "event", "t": 3.297, "kind": "sweep_item", "tx": "7E4", "req": "22F190", "label": "BMS VIN", "result": "7EC:Positive", "ms": 109}
+{"type": "exchange", "t": 3.297, "ms": 94.0, "cmd": "ATSH7E2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 3.391, "ms": 47.0, "cmd": "ATCRA7EA", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 3.438, "ms": 219.0, "cmd": "22E003", "resp": "7EA102262E003FFFC00\r7EA2100000100000101\r7EA2200010000000000\r7EA2300000000000000\r7EA24000000FC000000\r\r>"}
+{"type": "event", "t": 3.657, "kind": "sweep_item", "tx": "7E2", "req": "22E003", "label": "VCU E003", "result": "7EA:Positive", "ms": 219}
+{"type": "exchange", "t": 3.657, "ms": 218.0, "cmd": "22E004", "resp": "7EA102262E004FC0000\r7EA21000006F6020000\r7EA220000B86E000000\r7EA2300000000000000\r7EA2400000000000000\r\r>"}
+{"type": "event", "t": 3.875, "kind": "sweep_item", "tx": "7E2", "req": "22E004", "label": "VCU E004 (12 V, speed)", "result": "7EA:Positive", "ms": 218}
+{"type": "exchange", "t": 3.875, "ms": 203.0, "cmd": "22E005", "resp": "7EA102262E005000000\r7EA2100000080FF80FF\r7EA2200000000000000\r7EA2303000000000000\r7EA2400000000000000\r\r>"}
+{"type": "event", "t": 4.078, "kind": "sweep_item", "tx": "7E2", "req": "22E005", "label": "VCU E005", "result": "7EA:Positive", "ms": 203}
+{"type": "exchange", "t": 4.078, "ms": 157.0, "cmd": "22F187", "resp": "7EA100D62F187333937\r7EA2135313045534531\r\r>"}
+{"type": "event", "t": 4.235, "kind": "sweep_item", "tx": "7E2", "req": "22F187", "label": "VCU part number", "result": "7EA:Positive", "ms": 157}
+{"type": "exchange", "t": 4.235, "ms": 47.0, "cmd": "ATSH7E3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 4.282, "ms": 62.0, "cmd": "ATCRA7EB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 4.344, "ms": 125.0, "cmd": "220102", "resp": "7EB037F2231\r\r>"}
+{"type": "event", "t": 4.469, "kind": "sweep_item", "tx": "7E3", "req": "220102", "label": "MCU 0102", "result": "7EB:Negative", "ms": 125}
+{"type": "exchange", "t": 4.469, "ms": 359.0, "cmd": "22E001", "resp": "7EB104162E001FFFFFF\r7EB210067058305980F\r7EB2265052305FC0031\r7EB2300000047000000\r7EB24280000004B0000\r7EB2500C30712080308\r7EB261308E708840AE5\r7EB2709881224080000\r7EB28AF0001003F0058\r7EB29000000AAAAAAAA\r\r>"}
+{"type": "event", "t": 4.828, "kind": "sweep_item", "tx": "7E3", "req": "22E001", "label": "MCU E001 (motor rpm)", "result": "7EB:Positive", "ms": 359}
+{"type": "exchange", "t": 4.828, "ms": 297.0, "cmd": "22E002", "resp": "7EB103E62E002FFFFFF\r7EB21FE040301A10B01\r7EB2200640000000000\r7EB2300000000000000\r7EB24009C63649C0000\r7EB2500000000000000\r7EB2600000000000103\r7EB2701000200000002\r7EB2800000000000000\r\r>"}
+{"type": "event", "t": 5.125, "kind": "sweep_item", "tx": "7E3", "req": "22E002", "label": "MCU E002 (motor speed)", "result": "7EB:Positive", "ms": 297}
+{"type": "exchange", "t": 5.125, "ms": 250.0, "cmd": "22E003", "resp": "7EB102562E003FFC000\r7EB2100030055AAAA08\r7EB220000A7420100CC\r7EB23AA5800F9E61500\r7EB241DCA33001DCA7A\r7EB25FF0900AAAAAAAA\r\r>"}
+{"type": "event", "t": 5.375, "kind": "sweep_item", "tx": "7E3", "req": "22E003", "label": "MCU E003", "result": "7EB:Positive", "ms": 250}
+{"type": "exchange", "t": 5.375, "ms": 47.0, "cmd": "ATSH7E5", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 5.422, "ms": 63.0, "cmd": "ATCRA7ED", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 5.485, "ms": 125.0, "cmd": "220101", "resp": "7ED037F2231\r\r>"}
+{"type": "event", "t": 5.61, "kind": "sweep_item", "tx": "7E5", "req": "220101", "label": "OBC 0101", "result": "7ED:Negative", "ms": 125}
+{"type": "exchange", "t": 5.61, "ms": 125.0, "cmd": "220102", "resp": "7ED037F2231\r\r>"}
+{"type": "event", "t": 5.735, "kind": "sweep_item", "tx": "7E5", "req": "220102", "label": "OBC 0102", "result": "7ED:Negative", "ms": 125}
+{"type": "exchange", "t": 5.735, "ms": 47.0, "cmd": "ATSH744", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 5.782, "ms": 62.0, "cmd": "ATCRA74C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 5.844, "ms": 234.0, "cmd": "22E001", "resp": "74C102762E001FFFFFF\r74C21C0000000010000\r74C22000563055D2800\r74C2300B010B0000000\r74C2400003200000000\r74C250903001331AAAA\r\r>"}
+{"type": "event", "t": 6.078, "kind": "sweep_item", "tx": "744", "req": "22E001", "label": "Charger E001 (12 V aux)", "result": "74C:Positive", "ms": 234}
+{"type": "exchange", "t": 6.078, "ms": 250.0, "cmd": "22E002", "resp": "74C102362E002FFFFE0\r74C2100F0000000000F\r74C22A0000000000000\r74C2300000000000000\r74C240000000000000F\r74C258FAAAAAAAAAAAA\r\r>"}
+{"type": "event", "t": 6.328, "kind": "sweep_item", "tx": "744", "req": "22E002", "label": "Charger E002", "result": "74C:Positive", "ms": 250}
+{"type": "exchange", "t": 6.328, "ms": 329.0, "cmd": "22E003", "resp": "74C103F62E003FFFFFF\r74C21FE800007000000\r74C220011600F98B700\r74C2300000010B00DAC\r74C2410B00000000000\r74C25520035025C0026\r74C2600000000000000\r74C27000008021C000E\r74C28001005B8080600\r74C2900AAAAAAAAAAAA\r\r>"}
+{"type": "event", "t": 6.657, "kind": "sweep_item", "tx": "744", "req": "22E003", "label": "Charger E003", "result": "74C:Positive", "ms": 329}
+{"type": "exchange", "t": 6.657, "ms": 203.0, "cmd": "22E004", "resp": "74C101962E004FFFF80\r74C2100040001014646\r74C22453E3E3E200000\r74C230005A70000AAAA\r\r>"}
+{"type": "event", "t": 6.86, "kind": "sweep_item", "tx": "744", "req": "22E004", "label": "Charger E004 (inlet temps)", "result": "74C:Positive", "ms": 203}
+{"type": "exchange", "t": 6.86, "ms": 78.0, "cmd": "ATSH7C6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 6.938, "ms": 47.0, "cmd": "ATCRA7CE", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 6.985, "ms": 125.0, "cmd": "22B002", "resp": "\r>"}
+{"type": "event", "t": 7.11, "kind": "sweep_item", "tx": "7C6", "req": "22B002", "label": "Cluster B002 (odometer)", "result": "-", "ms": 125}
+{"type": "exchange", "t": 7.11, "ms": 47.0, "cmd": "ATSH7A0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 7.172, "ms": 63.0, "cmd": "ATCRA7A8", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 7.235, "ms": 140.0, "cmd": "22B008", "resp": "7A8100B62B008040108\r7A8210000800000AAAA\r\r>"}
+{"type": "event", "t": 7.375, "kind": "sweep_item", "tx": "7A0", "req": "22B008", "label": "BCM B008", "result": "7A8:Positive", "ms": 140}
+{"type": "exchange", "t": 7.375, "ms": 157.0, "cmd": "22C002", "resp": "7A8101762C002FFFF00\r7A82100869406BB8694\r7A82206EA8694065C86\r7A82392C6E1AAAAAAAA\r\r>"}
+{"type": "event", "t": 7.532, "kind": "sweep_item", "tx": "7A0", "req": "22C002", "label": "BCM C002 (TPMS IDs)", "result": "7A8:Positive", "ms": 157}
+{"type": "exchange", "t": 7.532, "ms": 171.0, "cmd": "22C00B", "resp": "7A8102462C00BFFFFFF\r7A82180AD45000400A8\r7A82244000400A84400\r7A8230400AD47000400\r7A8244399B098B098B0\r7A8259BB0AAAAAAAAAA\r\r>"}
+{"type": "event", "t": 7.703, "kind": "sweep_item", "tx": "7A0", "req": "22C00B", "label": "BCM C00B (TPMS pressure/temp)", "result": "7A8:Positive", "ms": 171}
+{"type": "exchange", "t": 7.703, "ms": 63.0, "cmd": "ATSH7B3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 7.766, "ms": 62.0, "cmd": "ATCRA7BB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 7.828, "ms": 157.0, "cmd": "220100", "resp": "7BB10276201007FD027\r7BB21C8FF7C6C6800E4\r7BB227500E576FF1BFF\r7BB23FFFFFFFFFF41FF\r7BB24FF34377D7B00FF\r7BB25FF01FFFFFF0000\r\r>"}
+{"type": "event", "t": 7.985, "kind": "sweep_item", "tx": "7B3", "req": "220100", "label": "HVAC 0100", "result": "7BB:Positive", "ms": 157}
+{"type": "exchange", "t": 7.985, "ms": 125.0, "cmd": "220101", "resp": "7BB10276201010C0880\r7BB2100FFFFFFFF7B7B\r7BB22FFFFFFFFFFFF00\r7BB23FFFFFF7CFFFFFF\r7BB24FFFFFFFFFFFFFF\r7BB25FFFFFFFFFF0000\r\r>"}
+{"type": "event", "t": 8.11, "kind": "sweep_item", "tx": "7B3", "req": "220101", "label": "HVAC 0101", "result": "7BB:Positive", "ms": 125}
+{"type": "exchange", "t": 8.11, "ms": 172.0, "cmd": "220102", "resp": "7BB10276201029BF838\r7BB2100BDFFFF0000FF\r7BB2200011B00009A12\r7BB23FFFFFFFFFF00B2\r7BB2403FFFFFFFFFFFF\r7BB25FFFFFFFFFF0000\r\r>"}
+{"type": "event", "t": 8.282, "kind": "sweep_item", "tx": "7B3", "req": "220102", "label": "HVAC 0102", "result": "7BB:Positive", "ms": 172}
+{"type": "exchange", "t": 8.282, "ms": 62.0, "cmd": "ATSH7D1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 8.344, "ms": 47.0, "cmd": "ATCRA7D9", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 8.391, "ms": 156.0, "cmd": "22C101", "resp": "7D9102A62C1015FD7E7\r7D921F0FFFF00FF01DD\r7D922D400000000FF7F\r7D923FF0030F4000000\r7D924FFFF800007FB08\r7D9250000FF00003FFF\r7D926FFAAAAAAAAAAAA\r\r>"}
+{"type": "event", "t": 8.547, "kind": "sweep_item", "tx": "7D1", "req": "22C101", "label": "ABS/ESC C101", "result": "7D9:Positive", "ms": 156}
+{"type": "exchange", "t": 8.547, "ms": 63.0, "cmd": "ATSH7D4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 8.61, "ms": 47.0, "cmd": "ATCRA7DC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 8.657, "ms": 125.0, "cmd": "220101", "resp": "7DC1016620101FFF800\r7DC21008988000000FF\r7DC22FF000000001010\r7DC231801AAAAAAAAAA\r\r>"}
+{"type": "event", "t": 8.782, "kind": "sweep_item", "tx": "7D4", "req": "220101", "label": "MDPS 0101", "result": "7DC:Positive", "ms": 125}
+{"type": "exchange", "t": 8.782, "ms": 46.0, "cmd": "ATSH770", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 8.828, "ms": 79.0, "cmd": "ATCRA778", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 8.907, "ms": 156.0, "cmd": "22BC03", "resp": "778100B62BC03FDEE20\r77821630A600400AAAA\r\r>"}
+{"type": "event", "t": 9.063, "kind": "sweep_item", "tx": "770", "req": "22BC03", "label": "IGPM BC03", "result": "778:Positive", "ms": 156}
+{"type": "exchange", "t": 10.063, "ms": 47.0, "cmd": "ATSH7E4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 10.11, "ms": 62.0, "cmd": "ATCRA7EC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 10.172, "ms": 203.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200150F980E0D0E\r7EC230E0E0E0E0036D0\r7EC2455CF2500008700\r7EC25012C80000121F9\r7EC260000714F00006A\r7EC275200AF96240001\r7EC288F000000000A5E\r\r>"}
+{"type": "exchange", "t": 11.391, "ms": 187.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200150F980E0D0E\r7EC230E0E0E0E0036D0\r7EC2403CF2500008700\r7EC25012C80000121F9\r7EC260000714F00006A\r7EC275200AF96250001\r7EC288F000000000A5E\r\r>"}
+{"type": "exchange", "t": 12.578, "ms": 204.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200150F980E0D0E\r7EC230E0E0E0E0036D0\r7EC2455CF2500008700\r7EC25012C80000121F9\r7EC260000714F00006A\r7EC275200AF96270001\r7EC288F000000000A5E\r\r>"}
+{"type": "exchange", "t": 13.782, "ms": 203.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200150F980E0D0E\r7EC230E0E0E0E0036D0\r7EC2403CF2500008700\r7EC25012C80000121F9\r7EC260000714F00006A\r7EC275200AF96280001\r7EC288F000000000A5E\r\r>"}
+{"type": "exchange", "t": 14.985, "ms": 218.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200150F970E0D0E\r7EC230E0E0E0E0036D0\r7EC2403CF2500008700\r7EC25012C80000121F9\r7EC260000714F00006A\r7EC275200AF96290001\r7EC288F000000000A5E\r\r>"}
+{"type": "event", "t": 15.203, "kind": "sweep_end", "answered": 44, "total": 45}

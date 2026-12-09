@@ -1,0 +1,17 @@
+# Instrument cluster (7C6 -> 7CE), Kia Niro EV 2023-24 (SG2)
+# Byte convention: 0-based index after "62 B0 02".
+# Did NOT answer in CAP-ON (cluster asleep?); answered in CAP-AC (charging).
+ecu: CLU
+name: Instrument cluster
+request_header: "7C6"
+response_header: "7CE"
+requests:
+  - id: clu_b002
+    service: "22"
+    did: "B002"
+    group: slow
+    min_length: 9
+    signals:
+      - {key: odometer_km, byte: 6, length: 3, unit: km, min: 1, max: 2000000, decimals: 0, zero_is_null: true, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_ODO_KM, bix 48)",
+         notes: "CAP-AC 14187 km (consistent with 2721.8 kWh discharged at 19.2 kWh/100 km). Confirm on the dashboard."}
