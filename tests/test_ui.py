@@ -1,0 +1,76 @@
+"""UI smoke tests (offscreen) + i18n key parity."""
+
+from __future__ import annotations
+
+import os
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
+import pytest
+
+from nirodash.i18n import Translator, load_catalog
+
+
+def test_i18n_key_parity():
+    pt, en = load_catalog("pt_PT"), load_catalog("en")
+    assert set(pt) == set(en), set(pt) ^ set(en)
+    assert all(v.strip() for v in pt.values()) and all(v.strip() for v in en.values())
+
+
+def test_translator_fallback_and_format():
+    t = Translator("pt_PT")
+    assert t("nav.battery") == "Bateria"
+    t.set_language("en")
+    assert t("placeholder.body", milestone="M3").endswith("(M3).")
+    assert t("does.not.exist") == "does.not.exist"
+
+
+@pytest.fixture
+def window(qtbot, tmp_path, monkeypatch):
+    monkeypatch.setattr("nirodash.config.app_data_dir", lambda: tmp_path)
+    from nirodash.config import Settings
+    from nirodash.ui.main_window import MainWindow
+    from nirodash.worker import Backend
+
+    settings = Settings(data_dir=str(tmp_path / "docs"))
+    backend = Backend()
+    win = MainWindow(backend, settings)
+    qtbot.addWidget(win)
+    win.resize(1600, 1000)
+    win.show()
+    yield win, backend
+    backend.shutdown()
+
+
+def test_connect_simulator_read_vin_and_capture(qtbot, window, tmp_path):
+    win, backend = window
+    page = win.pages["connection"]
+    with qtbot.waitSignal(backend.state_changed, timeout=5000, check_params_cb=lambda s: s == "connected"):
+        backend.connect_simulator("ready")
+    with qtbot.waitSignal(backend.vin_read, timeout=5000):
+        backend.read_vin()
+    assert "SIMVIN" in page.kv.values["vin"].text()
+    backend.captures_dir = tmp_path
+    with qtbot.waitSignal(backend.capture_changed, timeout=3000):
+        backend.start_capture()
+    with qtbot.waitSignal(backend.voltage_read, timeout=3000):
+        backend.read_voltage()
+    with qtbot.waitSignal(backend.capture_changed, timeout=3000) as blocker:
+        backend.stop_capture()
+    path = blocker.args[1]
+    assert "ATRV" in open(path, encoding="utf-8").read()
+    # Console: forbidden command is blocked and reported, never sent
+    with qtbot.waitSignal(backend.console_result, timeout=3000) as blocker:
+        backend.console("04")
+    assert blocker.args[2]
+    win.grab().save(str(tmp_path.parent / "nirodash_connection.png"))
+
+
+def test_language_and_theme_switch(qtbot, window):
+    win, _ = window
+    win.set_language("en")
+    assert win.nav.item(2).text() == "Battery"
+    win.set_language("pt_PT")
+    assert win.nav.item(2).text() == "Bateria"
+    win.set_theme("light")
+    win.set_theme("dark")

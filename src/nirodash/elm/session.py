@@ -23,6 +23,7 @@ from .parser import ElmError, ParsedResponse, parse_response, parse_voltage
 log = logging.getLogger(__name__)
 
 PROMPT = ">"
+_HEADER_AFFECTING = ("ATSH", "ATZ", "ATD", "ATWS", "ATSP", "ATTP", "ATCRA", "ATAR", "ATMA")
 RETRYABLE = {ElmError.BUFFER_FULL, ElmError.CAN_ERROR, ElmError.STOPPED, ElmError.TIMEOUT,
              ElmError.RX_ERROR, ElmError.DATA_ERROR, ElmError.BUS_BUSY}
 
@@ -113,12 +114,20 @@ class Elm327Session:
     async def send(self, cmd: str, timeout: float = 2.0) -> Exchange:
         """Authorise, send one command and wait for the '>' prompt."""
         authorized = self.guard.authorize(cmd)   # raises ForbiddenCommandError
+        if authorized.text.startswith(_HEADER_AFFECTING):
+            self._header = None                  # cache invalid; set_header() re-establishes it
         async with self._lock:
             self._buf.clear()
             self._prompt.clear()
             t0 = time.monotonic()
             await self.transport.write(authorized)
             timed_out = False
+            if authorized.text == "ATMA":
+                # Monitor mode streams until any character is received. Listen for
+                # `timeout` seconds, then stop it with an allow-listed command.
+                await asyncio.sleep(timeout)
+                await self.transport.write(self.guard.authorize("ATI"))
+                timeout = 2.0
             try:
                 await asyncio.wait_for(self._prompt.wait(), timeout)
             except asyncio.TimeoutError:
@@ -171,11 +180,11 @@ class Elm327Session:
         self.info.version = version.strip()
         for cmd in ("ATE0", "ATL0", "ATS0", "ATH1", "ATCAF1", "ATCFC1", "ATAT1", "ATST4B", "ATSP6"):
             await self.at(cmd)
-        self._header = "7DF"
         self.info.protocol = " ".join((await self.send("ATDPN")).parsed.text_lines)
         self.info.protocol_desc = " ".join((await self.send("ATDP")).parsed.text_lines)
         self.info.description = " ".join((await self.send("AT@1")).parsed.text_lines)
         self.info.voltage = await self.read_voltage()
+        self._header = "7DF"   # after ATZ/ATSP the adapter uses the functional header
         self._log(f"Adaptador: {self.info.version} | {self.info.description} | protocolo {self.info.protocol_desc}")
         return self.info
 
@@ -196,7 +205,7 @@ class Elm327Session:
             await self.at("ATAR")
         else:
             await self.at(f"ATCRA{_resp_header_for(tx)}")
-        self._header = tx
+        self._header = tx   # set only after both commands succeeded
 
     async def request(self, tx: str, req_hex: str, timeout: float = 2.0, retries: int = 2) -> RequestResult:
         """Send one diagnostic request to ``tx`` and interpret per-ECU responses."""

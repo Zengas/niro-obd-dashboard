@@ -7,7 +7,7 @@ name = "nirodash"
 version = "0.2.0"
 description = "Read-only OBD-II / UDS dashboard for the Kia Niro EV (2023-2024) over a BLE ELM327 adapter"
 requires-python = ">=3.12"
-license = { text = "Proprietary - personal use" }
+license = "LicenseRef-Proprietary"
 dependencies = [
     "bleak>=3.1",
     "PySide6>=6.8",

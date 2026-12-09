@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NiroDash plan</title>
+<meta name="claude:search" content="Design and implementation plan for a read-only OBD-II dashboard for an electric car, connecting over Bluetooth LE to an ELM327 adapter. It shows the safety architecture as a pipeline with an allow-list gate, the milestone status, research findings, the framework choice and a test checklist. A dark technical design document, similar to an engineering spec or service manual.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineering design doc, decision first, every fact kept
+   IDEA the app's own diagnostic screen: the same dark ground, teal accent and status colours as NiroDash
+   PICTURE the request pipeline drawn as stations, with the safety guard as the one gate every byte crosses
+   COLOUR near-black #0E1116 / white in light; teal #2EC4B6 leads, green ok, red blocked
+   TYPE IBM Plex Sans 700 titles + Plex Sans text, Plex Mono for commands
+   LAYOUT title and verdict across the top, pipeline full width beneath, then milestones and sections in two columns where they fit */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--panel:light-dark(#f2f5f7,#161a21);--panel2:light-dark(#e6ecef,#1e232c);--line:light-dark(#d5dde2,#2a303b);--ink:light-dark(#121820,#e7eaf0);--mute:light-dark(#566170,#8a93a6);--teal:light-dark(#0b8f84,#2ec4b6);--ok:light-dark(#1f9d5c,#3dd68c);--crit:light-dark(#c62f2f,#ff5c5c);--warn:light-dark(#9a6500,#f5b83d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:18px;max-width:62ch}
+.mute{color:var(--mute)}
+code,.mono{font-family:"IBM Plex Mono",Consolas,monospace;font-size:.88em}
+code{background:var(--panel2);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.5;margin:0}
+a{color:var(--teal)}
+.top{border-bottom:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;color:var(--mute)}
+.tag b{color:var(--ink);font-weight:600}
+.nav{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);font-size:15px;white-space:nowrap}
+.nav a{flex:none;text-decoration:none;color:var(--mute)}
+.nav a:hover{color:var(--teal)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin-top:26px;align-items:stretch}
+.st{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 12px;margin-right:22px}
+.st:last-child{margin-right:0}
+.st:not(:last-child)::after{content:"";position:absolute;right:-19px;top:50%;width:16px;height:2px;background:var(--mute)}
+.st:not(:last-child)::before{content:"";position:absolute;right:-21px;top:calc(50% - 4px);border:5px solid transparent;border-left:6px solid var(--mute)}
+.st b{display:block;font-size:15px;line-height:1.25}
+.st span{display:block;font-size:13px;color:var(--mute);margin-top:4px;line-height:1.35}
+.st.gate{background:color-mix(in srgb,var(--teal) 16%,var(--panel));border:2px solid var(--teal)}
+.st.gate b{color:var(--teal)}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:18px}
+.lane{border-radius:12px;padding:14px 16px;border:1px solid var(--line);background:var(--panel)}
+.lane h3{margin:0 0 8px;font-size:15px}
+.lane.ok h3{color:var(--ok)}
+.lane.no h3{color:var(--crit)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:"IBM Plex Mono",monospace;font-size:13px;padding:2px 8px;border-radius:6px;background:var(--panel2);white-space:nowrap}
+.no .chip{text-decoration:line-through;text-decoration-color:var(--crit)}
+@media(max-width:900px){.pipe{grid-template-columns:minmax(0,1fr);gap:18px}.st{margin-right:0}.st:not(:last-child)::after{right:auto;left:24px;top:auto;bottom:-16px;width:2px;height:14px}.st:not(:last-child)::before{right:auto;left:20px;top:auto;bottom:-20px;border:5px solid transparent;border-top:6px solid var(--mute)}}
+@media(max-width:600px){.lanes{grid-template-columns:minmax(0,1fr)}}
+/* milestones */
+.ms{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.ms li{position:relative;padding:0 0 18px 22px}
+.ms li::before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.ms li.done::before{background:var(--ok);border-color:var(--ok)}
+.ms li.now::before{background:var(--teal);border-color:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 25%,transparent)}
+.ms b{font-size:16px}
+.ms .st2{font-size:13px;font-weight:600;margin-left:8px;white-space:nowrap}
+.done .st2{color:var(--ok)}
+.now .st2{color:var(--teal)}
+.ms p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:14px}
+td:first-child{font-weight:600}
+.win{background:color-mix(in srgb,var(--teal) 10%,transparent)}
+.scroll{overflow-x:auto}
+ul{padding-left:20px;margin:0 0 12px}
+li{margin:3px 0}
+ol.check{padding-left:22px}
+ol.check li{margin:6px 0}
+.note{border-left:3px solid var(--warn);padding:8px 14px;background:var(--panel);border-radius:0 8px 8px 0;font-size:15px;max-width:70ch}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px}
+.tab{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.tab b{display:block}
+.tab span{color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:400}}
+@media(prefers-reduced-motion:no-preference){.st.gate{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--teal) 18%,transparent)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+<h1>NiroDash: a read-only dashboard for the Kia Niro EV that cannot change the car</h1>
+<p class="lede">Python with PySide6 and bleak, talking BLE GATT to a Vgate iCar Pro BLE 4.0. Every byte passes one allow-list guard. Battery PIDs stay marked unverified until real captures from your 2023–24 car confirm them. Milestone 1 is done and milestone 2's code is built; the next step is your first car test.</p>
+<div class="meta">
+<span class="tag">Platform <b>Windows 11</b></span>
+<span class="tag">Car <b>Niro EV 2023–24, 64.8 kWh, EU</b></span>
+<span class="tag">Adapter <b>Vgate iCar Pro BLE 4.0</b></span>
+<span class="tag">Tests <b>806 passing</b></span>
+<span class="tag">Delivery <b>portable .zip</b></span>
+</div>
+</div></header>
+
+<nav class="nav" aria-label="Sections">
+<a href="#safety">Safety</a><a href="#status">Status</a><a href="#research">Research</a><a href="#stack">Stack</a><a href="#pids">PID files</a><a href="#robust">Robustness</a><a href="#dtc">DTCs</a><a href="#ui">UI</a><a href="#data">Data &amp; packaging</a><a href="#test">Car test #1</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="safety"><div class="wrap">
+<h2>Every command crosses one gate, and the gate only knows how to say yes to reads</h2>
+<p>Every component that wants to talk to the car, including the raw console and the Explorer, hands text to <code>SafeCommandGuard.authorize()</code>. Only the guard can mint an <code>AuthorizedCommand</code>. The transport re-checks each one before writing, and accepts nothing else.</p>
+<div class="pipe" role="list">
+<div class="st" role="listitem"><b>Qt UI</b><span>Tabs, console, Explorer</span></div>
+<div class="st" role="listitem"><b>Worker thread</b><span>asyncio on its own MTA thread</span></div>
+<div class="st" role="listitem"><b>Poller</b><span>Fast / medium / slow groups</span></div>
+<div class="st" role="listitem"><b>ELM327 session</b><span>Init, headers, ISO-TP, retries</span></div>
+<div class="st gate" role="listitem"><b>Safety guard</b><span>Allow-list only. No bypass, flag or env var.</span></div>
+<div class="st" role="listitem"><b>Transport</b><span>BLE, simulator or replay. Re-verifies each write.</span></div>
+<div class="st" role="listitem"><b>Adapter → car</b><span>CAN 11-bit 500 kbit/s</span></div>
+</div>
+<div class="lanes">
+<div class="lane ok"><h3>Allowed (reads)</h3><div class="chips">
+<span class="chip">OBD 01</span><span class="chip">02</span><span class="chip">03</span><span class="chip">06</span><span class="chip">07</span><span class="chip">09</span><span class="chip">0A</span><span class="chip">UDS 22</span><span class="chip">UDS 19 01/02/04/06/0A</span><span class="chip">ATSH 7DF / 700–7F7</span><span class="chip">ATZ ATE0 ATH1 ATSP6 ATRV …</span>
+</div></div>
+<div class="lane no"><h3>Impossible to send</h3><div class="chips">
+<span class="chip">OBD 04</span><span class="chip">10</span><span class="chip">11</span><span class="chip">14</span><span class="chip">27</span><span class="chip">28</span><span class="chip">2E</span><span class="chip">2F</span><span class="chip">31</span><span class="chip">34–37</span><span class="chip">3D</span><span class="chip">85</span><span class="chip">ATPP</span><span class="chip">AT@3</span><span class="chip">ATCAF0</span><span class="chip">ATFC</span><span class="chip">29-bit headers</span>
+</div></div>
+</div>
+<div class="two" style="margin-top:22px">
+<div>
+<h3>How the guard works</h3>
+<ul>
+<li>Input is upper-cased and spaces are removed. CR, LF, tabs, <code>;</code>, <code>0x</code>, non-ASCII look-alikes and anything over 64 characters are rejected.</li>
+<li>Exactly one command per call. The transport appends the single CR itself.</li>
+<li>Request lengths are checked per service: <code>22</code> takes 1–3 DIDs, <code>03/07/0A</code> take no extra bytes, and an odd "frame count" digit is refused.</li>
+<li>UDS services require a physical header. The guard tracks <code>ATSH</code>, and <code>ATZ</code> or <code>ATSP</code> reset it to 7DF.</li>
+<li>TesterPresent (<code>3E 80</code>) exists but is disabled, and stays off unless a car test proves it necessary.</li>
+</ul>
+</div>
+<div>
+<h3>Why ATCAF0 and ATFC are banned</h3>
+<p>With CAN auto-formatting off, the first byte becomes a raw ISO-TP PCI byte, so the guard could misread which service is being sent. Keeping formatting on makes the service byte unambiguous.</p>
+<h3>How it is proven</h3>
+<p>The tests cover all 256 first bytes, every documented forbidden service under four different headers, and tricky spellings. Hypothesis fuzzing checks that anything accepted is a read. Source-tree checks confirm nothing else calls the raw write. Branch coverage on <code>safety/</code> is 100 %.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="status"><div class="wrap two">
+<div>
+<h2>Milestone 1 is done, milestone 2 waits on the car</h2>
+<ol class="ms">
+<li class="done"><b>1. Research, plan, toolchain</b><span class="st2">Done</span><p>Python 3.12, Git, venv, CLAUDE.md with the safety rules, README.</p></li>
+<li class="now"><b>2. Guard, BLE, ELM327, VIN, 12 V, capture</b><span class="st2">Code built · car test next</span><p>Guard and tests, parser, ISO-TP, BLE with GATT probing, simulator and replay, Connection tab with read-only console.</p></li>
+<li><b>3. Battery and Overview</b><p>BMS YAML (0101–0105), cell count sized from the reply, polling scheduler, car-state detection.</p></li>
+<li><b>4. Diagnostics</b><p>ECU discovery, DTCs via 03/07/0A/02 and UDS 19 per ECU, HTML, PDF and CSV report.</p></li>
+<li><b>5. Remaining ECUs and tabs</b><p>Charger, motor, VCU, TPMS, HVAC, cluster; History with SQLite; Explorer.</p></li>
+<li><b>6. Polish and packaging</b><p>Themes, translations, DPI checks, icon, portable build, final car test.</p></li>
+</ol>
+</div>
+<div>
+<h2>What already runs</h2>
+<ul>
+<li>The app starts in European Portuguese with a dark theme. English and a light theme switch live.</li>
+<li>The simulator connects, reads the VIN through OBD 09 02, and reads 12 V through <code>ATRV</code>.</li>
+<li>The console shows a red "BLOCKED" reason as you type a forbidden command, and never sends it.</li>
+<li>Captures are JSONL with the VIN serial masked, and they replay through the same session code.</li>
+<li>A dropped BLE link triggers automatic reconnects with exponential backoff.</li>
+</ul>
+<p class="note">Everything on screen so far comes from the simulator. Nothing has been confirmed against your car yet.</p>
+</div>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
+<h2>No public source has verified 2023+ Niro EV PIDs, so your captures decide</h2>
+<div class="two">
+<div>
+<h3>PIDs</h3>
+<ul>
+<li><b>OBDb/Kia-Niro-EV</b> (CC BY-SA 4.0, updated Sep–Oct 2026) is the most current set. It covers BMS <code>7E4/7EC</code> with <code>21 01–05</code> and <code>22 0101–0105</code>, cluster <code>7C6 B002</code>, TPMS <code>7A0 C00B</code>, HVAC <code>7B3</code>, charger <code>744</code>, motor <code>7E3</code> and VCU <code>7E2</code>. Its 2023/24 entries are still marked debug.</li>
+<li>OBDb has a <b>separate 2023+ TPMS byte layout</b>, which is evidence that the second generation really does differ.</li>
+<li>2023+ <code>22 0101</code> replies are sometimes all zeros when the BMS answers from standby, so zero is treated as "no value".</li>
+<li>Pack current and motor speed are signed, and some fields are little-endian (OBDb PRs #78 and #838).</li>
+<li><b>JejuSoul</b> and <b>WiCan</b> files describe the first generation (2019–22). They help with field meanings but don't settle offsets.</li>
+<li>The cell count is unconfirmed (96 or 98 channels on the first generation), so the cell list is sized from the bytes the car actually returns.</li>
+</ul>
+</div>
+<div>
+<h3>Adapter</h3>
+<ul>
+<li>No official Vgate GATT documentation exists. Community reports give service <code>18F0</code> (notify <code>2AF0</code>, write <code>2AF1</code>) and service <code>E7810A71-…</code> (char <code>BEF8D6C9-…</code>).</li>
+<li>One report wrote to 18F0 but got no notifications. The app therefore tries each candidate, sending <code>ATI</code> and waiting for <code>&gt;</code>, and keeps whichever answers.</li>
+<li>BLE only: no COM port, and it should not be paired in Windows.</li>
+</ul>
+<h3>bleak on Windows</h3>
+<p>WinRT async calls hang on an STA thread, which is what the Qt GUI thread is. All adapter I/O therefore runs on a dedicated asyncio thread and talks to the UI through queued signals. pywin32 is never imported, because it forces STA.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="stack"><div class="wrap">
+<h2>Python and Qt win on BLE reliability, test speed and a polished UI</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Criterion</th><th>Python + PySide6 + bleak (chosen)</th><th>C# .NET 8 + WPF</th><th>Electron + Web Bluetooth</th></tr></thead>
+<tbody>
+<tr><td>BLE GATT on Windows 11</td><td class="win">bleak over WinRT, mature; needs the worker thread</td><td>Native WinRT, most direct</td><td>Clunky device chooser; no background reconnect</td></tr>
+<tr><td>UI and charts</td><td class="win">Qt styling, custom widgets, pyqtgraph, per-monitor DPI</td><td>LiveCharts2 / ScottPlot</td><td>Most visual freedom</td></tr>
+<tr><td>Packaging</td><td class="win">PyInstaller folder → portable zip, ~120 MB</td><td>Single exe, ~70 MB</td><td>~150 MB</td></tr>
+<tr><td>Testing</td><td class="win">pytest + hypothesis fuzzing, fast</td><td>xUnit</td><td>Jest</td></tr>
+<tr><td>Confidence</td><td class="win">Highest</td><td>High</td><td>Medium</td></tr>
+</tbody></table></div>
+<p class="mute" style="margin-top:10px">If bleak proves flaky with this adapter, C# is the fallback. The transport layer is swappable.</p>
+</div></section>
+
+<section class="band" id="pids"><div class="wrap two">
+<div>
+<h2>PIDs live in data files, each with its source and a verified flag</h2>
+<ul>
+<li>One YAML file per ECU, validated with pydantic at load, so a bad file fails loudly.</li>
+<li>Formulas are declarative: bytes, sign, endianness, scale, offset, bit or enum. There is no <code>eval</code>.</li>
+<li>Byte 0 is the first byte after the positive SID and DID echo. Conversion notes for Torque-letter and OBDb <code>bix</code> sources are kept in the file header.</li>
+<li>Values outside min/max are dropped and shown as "—". Unverified values carry a marker in the UI.</li>
+<li>A PID flips to <code>verified: true</code> only from a capture of your car, and its note names that capture.</li>
+</ul>
+</div>
+<div>
+<pre><code>ecu: BMS
+request_header: "7E4"
+response_header: "7EC"
+requests:
+  - id: bms_0101
+    service: "22"
+    did: "0101"
+    group: fast
+    signals:
+      - key: hv_current
+        bytes: [11, 12]
+        signed: true
+        endian: big
+        scale: 0.1
+        unit: A
+        min: -400
+        max: 400
+        sign_convention: "negative = charging"
+        source: https://github.com/OBDb/Kia-Niro-EV
+        verified: false
+        notes: "DE layout; SG2 unconfirmed"</code></pre>
+</div>
+</div></section>
+
+<section class="band" id="robust"><div class="wrap two">
+<div>
+<h2>Built for a cheap ELM327 clone and a car that falls asleep</h2>
+<ul>
+<li><b>Init:</b> <code>ATZ ATE0 ATL0 ATS0 ATH1 ATCAF1 ATCFC1 ATAT1 ATST4B ATSP6</code>, then <code>ATDPN ATDP AT@1 ATRV</code>. The version string is logged but not trusted.</li>
+<li><b>Framing:</b> notifications are collected until the <code>&gt;</code> prompt, with a timeout per command.</li>
+<li><b>Errors:</b> NO DATA, CAN ERROR, BUFFER FULL, STOPPED, ? and UNABLE TO CONNECT are classified. Transient ones are retried with backoff.</li>
+<li><b>ISO-TP:</b> each ECU is reassembled separately. A missing, duplicate or out-of-order frame rejects the whole message; nothing is decoded from a partial one.</li>
+<li><b>Negative replies:</b> NRC names are decoded, and "response pending" (0x78) is skipped.</li>
+</ul>
+</div>
+<div>
+<h3>Car state and polling</h3>
+<ul>
+<li>The car's state is worked out from the 12 V reading (above 13 V means the DC-DC converter is on: READY or charging), BMS replies versus timeouts, and all-zero standby replies.</li>
+<li>When the car is asleep, polling drops to one probe every 30 s. After 10 minutes it stops and shows a 12 V-drain reminder.</li>
+<li>Fast group at ~1 s (power, current, voltage, SOC), medium at 5–10 s (cells, temperatures), slow at ~60 s (SOH, counters, TPMS, odometer). VIN and ECU info are read on demand.</li>
+<li>Only the visible tab, the logged set and the Overview essentials are polled, grouped by header to keep header switches to a minimum.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="dtc"><div class="wrap two">
+<div>
+<h2>Fault codes come from every ECU, not just mode 03</h2>
+<ul>
+<li><b>Discovery:</b> a quick mode probes the known HKMC addresses; a full mode probes 700–7F7. Each probe is a read-only <code>22 F187/F190</code>, and any reply counts, even a negative one.</li>
+<li><b>DTCs:</b> OBD <code>03/07/0A</code> and freeze frames via <code>02</code>, plus UDS <code>19 02 FF</code> per ECU, with <code>19 01/04/06</code> where supported.</li>
+<li><b>Status byte:</b> all eight ISO 14229 bits are decoded.</li>
+</ul>
+</div>
+<div>
+<h3>Descriptions and report</h3>
+<ul>
+<li>Generic codes use an SAE J2012 table from a licence-compatible source, cited in the file.</li>
+<li>Manufacturer codes show "manufacturer-specific – description not available". Descriptions are never invented.</li>
+<li>The report is HTML, PDF and CSV, with date, VIN (masking optional), odometer, the ECUs found and their codes.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="ui"><div class="wrap">
+<h2>Eleven pages, glanceable, in pt-PT first</h2>
+<div class="tabs">
+<div class="tab"><b>Connection</b><span>Scan, connect, adapter info, capture, console</span></div>
+<div class="tab"><b>Overview</b><span>SOC, SOH, power, voltage, 12 V, temperatures, DTC count</span></div>
+<div class="tab"><b>Battery</b><span>Cell heat-map with min/max, temperature map, delta trend</span></div>
+<div class="tab"><b>Charging</b><span>Power vs SOC curve, energy added, limits</span></div>
+<div class="tab"><b>Drive &amp; motor</b><span>RPM, torque, temperatures, kWh/100 km</span></div>
+<div class="tab"><b>Tyres</b><span>Pressure and temperature on a car outline</span></div>
+<div class="tab"><b>Climate</b><span>Cabin, ambient, refrigerant, compressor</span></div>
+<div class="tab"><b>Diagnostics</b><span>ECU discovery, DTCs per ECU, report export</span></div>
+<div class="tab"><b>History &amp; logs</b><span>Sessions, charts, replay, CSV and Excel, delete</span></div>
+<div class="tab"><b>Explorer</b><span>Read any allowed DID, raw and decoded, through the guard</span></div>
+<div class="tab"><b>Settings</b><span>Units, polling rates, thresholds, theme, language, data folder</span></div>
+</div>
+<p class="mute" style="margin-top:14px">A dark theme by default, with a light option. A banner on every page says to use the app only while parked or as a passenger. Tested at 125–200 % Windows scaling.</p>
+</div></section>
+
+<section class="band" id="data"><div class="wrap two">
+<div>
+<h2>Nothing leaves the laptop</h2>
+<ul>
+<li>SQLite, captures and exports go in <code>Documents\NiroDash</code>. Settings and rotating logs (5 × 2 MB) go in <code>%LOCALAPPDATA%\NiroDash</code>.</li>
+<li>There are no network calls; a test fails if a network library is imported.</li>
+<li>Sessions can be deleted, and the VIN is masked in captures by default.</li>
+</ul>
+</div>
+<div>
+<h3>Packaging</h3>
+<ul>
+<li>PyInstaller one-folder build, zipped as <code>NiroDash-portable-x.y.z.zip</code>. It starts faster and trips fewer antivirus false positives than a one-file build.</li>
+<li>Built with <code>.\scripts\build.ps1</code>. A Settings button creates desktop and Start-menu shortcuts.</li>
+<li>The build is unsigned, so SmartScreen will warn. The README explains "More info → Run anyway".</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="test"><div class="wrap two">
+<div>
+<h2>Car test #1: connect, read the VIN and 12 V, record two minutes</h2>
+<ol class="check">
+<li>Close Car Scanner on your phone, or turn the phone's Bluetooth off.</li>
+<li>Make sure the adapter is not paired in Windows Settings; remove it if it is.</li>
+<li>Plug the adapter in and put the car in READY.</li>
+<li>Run <code>.\.venv\Scripts\python.exe -m nirodash</code>, then Connection → Scan for adapters → pick the adapter → Connect.</li>
+<li>Press Read VIN, then Read 12 V.</li>
+<li>Press Start recording, wait 2 minutes, then press Stop recording.</li>
+<li>Send back the capture <code>.jsonl</code>, the log at <code>%LOCALAPPDATA%\NiroDash\Logs\nirodash.log</code>, and the name of the Car Scanner vehicle profile you use.</li>
+</ol>
+</div>
+<div>
+<h3>What I learn from it</h3>
+<ul>
+<li>Which GATT layout your unit uses.</li>
+<li>Whether <code>ATSP6</code> and the init sequence are accepted.</li>
+<li>Which ECU answers OBD 09 02, and whether UDS <code>F190</code> is needed instead.</li>
+<li>Real latency, which sets the polling budget for milestone 3.</li>
+</ul>
+<p class="note">Don't leave the adapter plugged in for long with the car parked, because it drains the 12 V battery.</p>
+</div>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap">
+<h2>Sources</h2>
+<ul>
+<li><a href="https://github.com/OBDb/Kia-Niro-EV">OBDb/Kia-Niro-EV</a> (CC BY-SA 4.0), with PRs <a href="https://github.com/OBDb/Kia-Niro-EV/pull/78">#78</a> and <a href="https://github.com/OBDb/Kia-Niro-EV/pull/107">#107</a></li>
+<li><a href="https://github.com/OBDb/Kia-Niro">OBDb/Kia-Niro</a>, with PR <a href="https://github.com/OBDb/Kia-Niro/pull/838">#838</a> on the 2023+ standby zeros and byte order</li>
+<li><a href="https://github.com/JejuSoul/OBD-PIDs-for-HKMC-EVs">JejuSoul/OBD-PIDs-for-HKMC-EVs</a>, the Kona/e-Niro BMS CSV</li>
+<li><a href="https://github.com/meatpiHQ/wican-fw/pull/1013">meatpiHQ/wican-fw PR #1013</a>, the Niro EV DE profile</li>
+<li><a href="https://github.com/vemsom/niro-obd">vemsom/niro-obd</a> and <a href="https://github.com/HK-Moebius/enirodashboard">HK-Moebius/enirodashboard</a></li>
+<li><a href="https://abrp.featurebase.app/p/add-odb-support-for-vgate-icar-pro-bluetooth-40-ble-2">ABRP report on the iCar Pro BLE UUIDs</a></li>
+<li><a href="https://bleak.readthedocs.io/en/latest/troubleshooting.html">bleak troubleshooting: the STA/MTA threading issue</a></li>
+</ul>
+</div></section>
+
+</body>
+</html>

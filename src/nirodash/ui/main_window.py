@@ -1,0 +1,226 @@
+"""Main window: sidebar navigation, top status bar, page stack, safety banner."""
+
+from __future__ import annotations
+
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
+    QApplication, QComboBox, QFormLayout, QFrame, QHBoxLayout, QLabel, QListWidget, QMainWindow,
+    QStackedWidget, QVBoxLayout, QWidget,
+)
+
+from nirodash import __version__
+from nirodash.i18n import LANGUAGES, tr
+from nirodash.ui.pages.connection import ConnectionPage
+from nirodash.ui.theme import PALETTES, stylesheet
+from nirodash.ui.widgets import Card, pill, set_status, styled
+from nirodash.worker import Backend
+
+NAV = [
+    ("connection", None), ("overview", "M3"), ("battery", "M3"), ("charging", "M5"), ("drive", "M5"),
+    ("tyres", "M5"), ("climate", "M5"), ("diagnostics", "M4"), ("history", "M5"), ("explorer", "M5"),
+    ("settings", None),
+]
+
+STATE_STATUS = {"connected": "ok", "connecting": "info", "scanning": "info", "reconnecting": "warn",
+                "disconnected": ""}
+
+
+class PlaceholderPage(QWidget):
+    def __init__(self, milestone: str):
+        super().__init__()
+        self.setObjectName("page")
+        self.milestone = milestone
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(24, 20, 24, 24)
+        self.card = Card()
+        self.body = styled(QLabel(), "muted")
+        self.body.setWordWrap(True)
+        self.card.body.addWidget(self.body)
+        lay.addWidget(self.card)
+        lay.addStretch(1)
+        self.retranslate()
+
+    def retranslate(self) -> None:
+        self.card.set_title(tr("placeholder.title"))
+        self.body.setText(tr("placeholder.body", milestone=self.milestone))
+
+
+class SettingsPage(QWidget):
+    def __init__(self, window: MainWindow):
+        super().__init__()
+        self.setObjectName("page")
+        self.window_ = window
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(24, 20, 24, 24)
+        self.card = Card()
+        form = QFormLayout()
+        form.setHorizontalSpacing(18)
+        self.lbl_lang = styled(QLabel(), "key")
+        self.lbl_theme = styled(QLabel(), "key")
+        self.cmb_lang = QComboBox()
+        for code, name in LANGUAGES.items():
+            self.cmb_lang.addItem(name, code)
+        self.cmb_lang.setCurrentIndex(list(LANGUAGES).index(window.settings.language)
+                                      if window.settings.language in LANGUAGES else 0)
+        self.cmb_theme = QComboBox()
+        form.addRow(self.lbl_lang, self.cmb_lang)
+        form.addRow(self.lbl_theme, self.cmb_theme)
+        self.card.body.addLayout(form)
+        lay.addWidget(self.card)
+        lay.addStretch(1)
+        self.cmb_lang.currentIndexChanged.connect(lambda _i: window.set_language(self.cmb_lang.currentData()))
+        self.cmb_theme.currentIndexChanged.connect(self._theme_changed)
+        self.retranslate()
+
+    def _theme_changed(self, _i: int) -> None:
+        theme = self.cmb_theme.currentData()
+        if theme:
+            self.window_.set_theme(theme)
+
+    def retranslate(self) -> None:
+        self.card.set_title(tr("nav.settings"))
+        self.lbl_lang.setText(tr("settings.language"))
+        self.lbl_theme.setText(tr("settings.theme"))
+        self.cmb_theme.blockSignals(True)
+        self.cmb_theme.clear()
+        for t in ("dark", "light"):
+            self.cmb_theme.addItem(tr(f"settings.theme.{t}"), t)
+        self.cmb_theme.setCurrentIndex(0 if self.window_.settings.theme == "dark" else 1)
+        self.cmb_theme.blockSignals(False)
+
+
+class MainWindow(QMainWindow):
+    def __init__(self, backend: Backend, settings):
+        super().__init__()
+        self.backend = backend
+        self.settings = settings
+        self.setWindowTitle(f"NiroDash {__version__}")
+        self.resize(1440, 900)
+        self.setMinimumSize(1100, 700)
+
+        root = QWidget()
+        root.setObjectName("root")
+        self.setCentralWidget(root)
+        h = QHBoxLayout(root)
+        h.setContentsMargins(0, 0, 0, 0)
+        h.setSpacing(0)
+
+        # Sidebar
+        side = QWidget()
+        side.setFixedWidth(232)
+        sv = QVBoxLayout(side)
+        sv.setContentsMargins(0, 0, 0, 0)
+        sv.setSpacing(0)
+        brand = QLabel("NiroDash")
+        brand.setObjectName("brand")
+        self.brand_sub = QLabel()
+        self.brand_sub.setObjectName("brandSub")
+        self.brand_sub.setWordWrap(True)
+        self.nav = QListWidget()
+        self.nav.setObjectName("nav")
+        sv.addWidget(brand)
+        sv.addWidget(self.brand_sub)
+        sv.addWidget(self.nav, 1)
+        side.setStyleSheet("")
+        h.addWidget(side)
+
+        # Main column
+        col = QVBoxLayout()
+        col.setContentsMargins(0, 0, 0, 0)
+        col.setSpacing(0)
+        top = QFrame()
+        top.setObjectName("topbar")
+        tl = QHBoxLayout(top)
+        tl.setContentsMargins(24, 14, 24, 14)
+        self.page_title = QLabel()
+        self.page_title.setObjectName("pageTitle")
+        self.pill_state = pill()
+        self.pill_capture = pill("", "crit")
+        self.pill_capture.hide()
+        self.pill_volt = pill("12 V —")
+        tl.addWidget(self.page_title)
+        tl.addStretch(1)
+        tl.addWidget(self.pill_capture)
+        tl.addWidget(self.pill_volt)
+        tl.addWidget(self.pill_state)
+        col.addWidget(top)
+
+        self.stack = QStackedWidget()
+        col.addWidget(self.stack, 1)
+
+        banner = QFrame()
+        banner.setObjectName("banner")
+        bl = QHBoxLayout(banner)
+        bl.setContentsMargins(24, 8, 24, 8)
+        self.banner_text = QLabel()
+        self.banner_text.setObjectName("bannerText")
+        bl.addWidget(self.banner_text)
+        col.addWidget(banner)
+        h.addLayout(col, 1)
+
+        # Pages
+        self.pages: dict[str, QWidget] = {}
+        for key, milestone in NAV:
+            if key == "connection":
+                page = ConnectionPage(backend, settings)
+            elif key == "settings":
+                page = SettingsPage(self)
+            else:
+                page = PlaceholderPage(milestone or "")
+            self.pages[key] = page
+            self.stack.addWidget(page)
+            self.nav.addItem("")
+        self.nav.currentRowChanged.connect(self._nav_changed)
+        self.nav.setCurrentRow(0)
+
+        backend.state_changed.connect(self._on_state)
+        backend.voltage_read.connect(self._on_voltage)
+        backend.capture_changed.connect(lambda rec, _p: self.pill_capture.setVisible(rec))
+
+        self._state = "disconnected"
+        self.apply_theme()
+        self.retranslate()
+
+    # ------------------------------------------------------------ behaviour
+    def _nav_changed(self, row: int) -> None:
+        self.stack.setCurrentIndex(row)
+        self.page_title.setText(tr(f"nav.{NAV[row][0]}"))
+
+    def _on_state(self, state: str) -> None:
+        self._state = state
+        self.pill_state.setText(tr(f"state.{state}"))
+        set_status(self.pill_state, STATE_STATUS.get(state, ""))
+
+    def _on_voltage(self, v: float) -> None:
+        self.pill_volt.setText(f"12 V  {v:.1f} V")
+        set_status(self.pill_volt, "crit" if v < 11.8 else "warn" if v < 12.2 else "ok")
+
+    def set_language(self, lang: str) -> None:
+        tr.set_language(lang)
+        self.settings.language = tr.lang
+        self.settings.save()
+        self.retranslate()
+
+    def set_theme(self, theme: str) -> None:
+        self.settings.theme = theme
+        self.settings.save()
+        self.apply_theme()
+
+    def apply_theme(self) -> None:
+        QApplication.instance().setStyleSheet(stylesheet(PALETTES.get(self.settings.theme, PALETTES["dark"])))
+
+    def retranslate(self) -> None:
+        self.brand_sub.setText(tr("app.subtitle"))
+        for i, (key, _m) in enumerate(NAV):
+            self.nav.item(i).setText(tr(f"nav.{key}"))
+        self.page_title.setText(tr(f"nav.{NAV[max(0, self.nav.currentRow())][0]}"))
+        self.banner_text.setText("⚠  " + tr("banner.safety"))
+        self.pill_capture.setText(tr("state.capture"))
+        self._on_state(self._state)
+        for page in self.pages.values():
+            if hasattr(page, "retranslate"):
+                page.retranslate()
+
+    def closeEvent(self, event) -> None:  # noqa: N802 - Qt API
+        self.backend.shutdown()
+        super().closeEvent(event)

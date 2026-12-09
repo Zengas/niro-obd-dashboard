@@ -48,4 +48,4 @@ def test_no_network_or_pywin32_imports():
 def test_no_eval_or_exec():
     for p in _sources():
         text = p.read_text(encoding="utf-8")
-        assert not re.search(r"\b(eval|exec)\(", text), p
+        assert not re.search(r"(?<![.\w])(eval|exec)\(", text), p   # builtins, not Qt's app.exec()
