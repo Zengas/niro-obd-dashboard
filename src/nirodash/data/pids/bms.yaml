@@ -50,11 +50,11 @@ requests:
       - {key: cell_v_max, byte: 23, scale: 0.02, unit: V, min: 2.5, max: 4.3, decimals: 2, verified: true,
          source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_MAX_CELL_V, bix 184)", notes: "matches max of 0102-0104"}
       - {key: cell_v_max_no, byte: 24, min: 1, max: 96, decimals: 0, verified: true,
-         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_MAX_CELL_V_NO, bix 192)", notes: "1-based cell number"}
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_MAX_CELL_V_NO, bix 192)", notes: "1-based. CAP-ON #85; cell 85 in 0104 holds the max (4.16 V)."}
       - {key: cell_v_min, byte: 25, scale: 0.02, unit: V, min: 2.5, max: 4.3, decimals: 2, verified: true,
          source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_MIN_CELL_V, bix 200)", notes: "matches min of 0102-0104"}
       - {key: cell_v_min_no, byte: 26, min: 1, max: 96, decimals: 0, verified: true,
-         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_MIN_CELL_V_NO, bix 208)", notes: "1-based cell number"}
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_MIN_CELL_V_NO, bix 208)", notes: "1-based. CAP-ON #37; cell 37 in 0103 holds the min (4.14 V)."}
       - {key: aux_v_bms, byte: 29, scale: 0.1, unit: V, min: 8, max: 16, zero_is_null: true, verified: true,
          source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_AUXILIARY_BAT_V, bix 232); OBDb/Kia-Niro PR #838 (0 in standby)",
          notes: "CAP-ON/CAP-AC 13.5 V (adapter ATRV 13.1 V). 0 = no value (BMS standby)."}
@@ -84,7 +84,7 @@ requests:
       - {key: cell_v, byte: 4, scale: 0.02, unit: V, min: 2.5, max: 4.3, decimals: 2, verified: true,
          repeat: {count: 32, stride: 1, base: 0},
          source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_CMU001..032_VOLT)",
-         notes: "Cells 1-32. SG2 has 96 cells (0102-0104); 010A-010C carry no cell data."}
+         notes: "Cells 1-32. CAP-ON/CAP-AC: SG2 has 96 cells (0102-0104); 010A-010C carry no cell data."}
   - id: bms_0103
     service: "22"
     did: "0103"
@@ -93,7 +93,7 @@ requests:
     signals:
       - {key: cell_v, byte: 4, scale: 0.02, unit: V, min: 2.5, max: 4.3, decimals: 2, verified: true,
          repeat: {count: 32, stride: 1, base: 32},
-         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_CMU033..064_VOLT)", notes: "Cells 33-64"}
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_CMU033..064_VOLT)", notes: "Cells 33-64. CAP-ON/CAP-AC: sum of 96 cells matches pack voltage."}
   - id: bms_0104
     service: "22"
     did: "0104"
@@ -102,7 +102,7 @@ requests:
     signals:
       - {key: cell_v, byte: 4, scale: 0.02, unit: V, min: 2.5, max: 4.3, decimals: 2, verified: true,
          repeat: {count: 32, stride: 1, base: 64},
-         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_CMU065..096_VOLT)", notes: "Cells 65-96"}
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_CMU065..096_VOLT)", notes: "Cells 65-96. CAP-ON/CAP-AC: sum of 96 cells matches pack voltage."}
 
   - id: bms_0105
     service: "22"
