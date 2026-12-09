@@ -60,6 +60,7 @@ class Request(BaseModel):
     did: str
     group: Literal["fast", "medium", "slow", "on_demand"] = "medium"
     min_length: int = 0                      # minimum data length after the echo
+    atst: str | None = Field(default=None, pattern=r"^[0-9A-Fa-f]{2}$")  # ELM response timeout (x4 ms) for slow ECUs
     signals: list[Signal]
 
     @field_validator("did")

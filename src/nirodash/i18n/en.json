@@ -32,7 +32,8 @@
   "conn.sim_state": "Simulated state",
   "conn.sim.ready": "READY",
   "conn.sim.charging": "Charging",
-  "conn.sim.acc": "ACC / ON",
+  
+
   "conn.sim.off": "Off / asleep",
   "conn.scan": "Scan for adapters",
   "conn.connect": "Connect",

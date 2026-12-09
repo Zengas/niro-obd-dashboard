@@ -25,7 +25,7 @@ async def session():
 async def test_init_and_adapter_info(session):
     s, car = session
     assert "ELM327" in s.info.version
-    assert s.info.voltage == pytest.approx(14.4)
+    assert s.info.voltage == pytest.approx(13.1)   # real READY reading
     assert s.info.protocol == "6"
     assert car.headers and not car.echo and not car.spaces
 
@@ -60,7 +60,7 @@ async def test_forbidden_never_reaches_transport(session):
 
 
 async def test_car_off_no_data():
-    t, car = simulator_transport("off", latency=0.001)
+    t, car = simulator_transport("asleep", latency=0.001)
     s = Elm327Session(t)
     await s.connect()
     assert not await s.probe_car()
@@ -107,7 +107,7 @@ def test_mask_vin_multiframe():
     masked = mask_vin_in_reply("0902", reply)
     assert masked != reply
     msgs = reassemble(parse_response(masked).frames)
-    for hdr in ("7EA", "7EC"):
+    for hdr in ("7EA",):   # on the real car only the VCU answers 09 02 with the VIN
         payload = msgs[hdr][0]
         assert payload[3:20] == (SimulatedCar.VIN[:11] + "000000").encode()
     assert mask_vin_in_reply("0100", reply) == reply

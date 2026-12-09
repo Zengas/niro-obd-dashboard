@@ -11,6 +11,7 @@ requests:
     did: "B002"
     group: slow
     min_length: 9
+    atst: "C8"   # 800 ms: the cluster replied empty within 300 ms in READY captures; try a longer wait
     signals:
       - {key: odometer_km, byte: 6, length: 3, unit: km, min: 1, max: 2000000, decimals: 0, zero_is_null: true, verified: true,
          source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_ODO_KM, bix 48)",

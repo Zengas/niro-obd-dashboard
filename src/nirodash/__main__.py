@@ -12,7 +12,7 @@ from nirodash import __version__
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(prog="nirodash", description="NiroDash - read-only Kia Niro EV dashboard")
     p.add_argument("--mock", action="store_true", help="connect to the built-in simulator at start-up")
-    p.add_argument("--mock-state", default="ready", choices=["ready", "charging", "acc", "off"])
+    p.add_argument("--mock-state", default="ready", choices=["ready", "charging", "off", "asleep"])
     p.add_argument("--replay", metavar="CAPTURE.jsonl", help="replay a capture file instead of the adapter")
     p.add_argument("--lang", choices=["pt_PT", "en"], help="UI language (overrides settings)")
     p.add_argument("--theme", choices=["dark", "light"], help="UI theme (overrides settings)")

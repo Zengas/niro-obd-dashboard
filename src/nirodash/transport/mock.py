@@ -9,6 +9,8 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import math
+import time
 from collections import defaultdict, deque
 from collections.abc import Callable
 from pathlib import Path
@@ -36,15 +38,32 @@ def segment_isotp(payload: bytes, pad: int = 0xAA) -> list[bytes]:
     return frames
 
 
-class SimulatedCar:
-    """A tiny ELM327 emulator with pluggable per-ECU handlers.
+def _load_templates() -> dict:
+    from importlib import resources
 
-    ``state`` is one of ``"ready"``, ``"charging"``, ``"acc"``, ``"off"``.
+    text = resources.files("nirodash.data").joinpath("sim_templates.json").read_text(encoding="utf-8")
+    return json.loads(text)
+
+
+class SimulatedCar:
+    """ELM327 + Niro EV (SG2) emulator answering with REAL captured messages.
+
+    Templates come from VIN-masked captures of the user's car
+    (``data/sim_templates.json``). States:
+      ready     car in READY, live current/voltage/cells vary over time
+      charging  AC charging (~7 kW), live
+      off       car switched off (BMS/VCU still answer; motor/charger/HVAC do not)
+      asleep    nothing answers (NO DATA)
+    Unknown physical requests get a negative response (7F 22 31), like the car.
     """
 
-    VIN = "SIMVIN0NIRO000001"  # obviously fake, 17 chars
+    VIN = "SIMVIN0NIRO000001"  # obviously fake, 17 chars; replaces the masked VIN in templates
+    STATES = ("ready", "charging", "off", "asleep")
+    _TEMPLATES: dict | None = None
 
     def __init__(self, state: str = "ready"):
+        if SimulatedCar._TEMPLATES is None:
+            SimulatedCar._TEMPLATES = _load_templates()
         self.state = state
         self.echo = True
         self.headers = False
@@ -53,37 +72,77 @@ class SimulatedCar:
         self.header = "7DF"
         self.protocol = "6"
         self.tick = 0
-        # response header -> handler(request, car) ; request header = response - 8
-        self.ecus: dict[str, EcuHandler] = {}
-        self.register_defaults()
+        self.t0 = time.monotonic()
+        self.ecus: dict[str, EcuHandler] = {}   # optional overrides: response header -> handler
 
-    # ----------------------------------------------------------- defaults
-    def register_defaults(self) -> None:
-        def generic(req: bytes, car: SimulatedCar) -> bytes | None:
-            sid = req[0]
-            if sid == 0x01 and req[1:2] == b"\x00":
-                return bytes([0x41, 0x00, 0x80, 0x18, 0x00, 0x01])
-            if sid == 0x09 and req[1:2] == b"\x02":
-                return bytes([0x49, 0x02, 0x01]) + car.VIN.encode()
-            if sid == 0x22 and req[1:3] == b"\xf1\x90":
-                return bytes([0x62, 0xF1, 0x90]) + car.VIN.encode()
-            if sid == 0x22 and req[1:3] == b"\xf1\x87":
-                return bytes([0x62, 0xF1, 0x87]) + b"37501-SIM00"
-            if sid in (0x03, 0x07, 0x0A):
-                return bytes([sid + 0x40, 0x00])
-            if sid == 0x19 and req[1] == 0x02:
-                return bytes([0x59, 0x02, 0xFF])
-            if sid == 0x19 and req[1] == 0x01:
-                return bytes([0x59, 0x01, 0xFF, 0x01, 0x00, 0x00])
-            return bytes([0x7F, sid, 0x31])
-
-        for resp_hdr in ("7EC", "7EA"):
-            self.ecus[resp_hdr] = generic
-
-    # ----------------------------------------------------------- protocol
+    # ----------------------------------------------------------- dynamics
     @property
     def voltage(self) -> float:
-        return {"ready": 14.4, "charging": 14.2, "acc": 12.6, "off": 12.3}.get(self.state, 12.5)
+        return {"ready": 13.1, "charging": 13.1, "off": 11.9, "asleep": 12.3}.get(self.state, 12.5)
+
+    def _live(self) -> tuple[float, float]:
+        """(pack current A, pack voltage V) for the current moment."""
+        t = time.monotonic() - self.t0
+        if self.state == "ready":
+            i = 14 + 32 * math.sin(t / 6.0) + 6 * math.sin(t / 1.7)          # -24..52 A incl. regen
+        elif self.state == "charging":
+            i = -18.0 + 0.3 * math.sin(t)                                     # ~7 kW AC
+        else:
+            i = 0.0
+        v = 399.4 - 0.06 * i
+        return round(i, 1), round(v, 1)
+
+    def _dynamic(self, key: str, msg: bytes) -> bytes:
+        if self.state not in ("ready", "charging"):
+            return msg
+        m = bytearray(msg)
+        i, v = self._live()
+        if key == "7E4|220101" and len(m) >= 62:
+            m[13:15] = int(i * 10).to_bytes(2, "big", signed=True)
+            m[15:17] = int(v * 10).to_bytes(2, "big")
+            cell = v / 96
+            m[26] = min(255, round(cell * 50) + 1)        # max cell
+            m[28] = max(0, round(cell * 50) - 1)          # min cell
+            op = int.from_bytes(m[49:53], "big") + int(time.monotonic() - self.t0)
+            m[49:53] = op.to_bytes(4, "big")
+        elif key in ("7E4|220102", "7E4|220103", "7E4|220104") and len(m) >= 39:
+            base = round(v / 96 * 50)
+            seed = int(key[-1])
+            for k in range(32):
+                m[7 + k] = base + ((k * 7 + seed * 3) % 5 == 0) - ((k * 11 + seed) % 13 == 0)
+        return bytes(m)
+
+    def _answers(self, cmd: str) -> list[tuple[str, bytes]]:
+        if self.state == "asleep":
+            return []
+        req = bytes.fromhex(cmd)
+        if req[:2] == b"\x09\x02" or req[:3] == b"\x22\xf1\x90":
+            head = bytes([0x49, 0x02, 0x01]) if req[0] == 0x09 else bytes([0x62, 0xF1, 0x90])
+            rx = "7EA" if self.header == "7DF" else f"{int(self.header, 16) + 8:03X}"
+            return [(rx, head + self.VIN.encode())]
+        if self.header != "7DF":
+            rx = f"{int(self.header, 16) + 8:03X}"
+            if rx in self.ecus:
+                out = self.ecus[rx](req, self)
+                return [(rx, out)] if out is not None else []
+        key = f"{self.header}|{cmd}"
+        table = SimulatedCar._TEMPLATES.get("ready" if self.state == "acc" else self.state, {})
+        entry = table.get(key)
+        if entry == {} and self.state == "ready":
+            # e.g. the cluster replied empty in the READY capture but answered while charging
+            entry = SimulatedCar._TEMPLATES.get("charging", {}).get(key) or entry
+        if entry is not None:
+            return [(rx, self._dynamic(key, bytes.fromhex(h))) for rx, h in sorted(entry.items())]
+        if self.header == "7DF":
+            if req[0] in (0x03, 0x07, 0x0A):
+                return [("7EC", bytes([req[0] + 0x40, 0x00]))]
+            return []
+        if self.state == "off" and self.header in ("7E3", "744", "7B3", "7D4", "7C6"):
+            return []                                     # these ECUs sleep when the car is off
+        rx = f"{int(self.header, 16) + 8:03X}"
+        if req[0] == 0x19:
+            return [(rx, bytes([0x59, req[1], 0xFF]) + (b"\x01\x00\x00" if req[1] == 0x01 else b""))]
+        return [(rx, bytes([0x7F, req[0], 0x31]))]
 
     def handle(self, cmd: str) -> str:
         """Return the adapter's full textual reply (including echo and prompt)."""
@@ -96,23 +155,7 @@ class SimulatedCar:
     def _dispatch(self, cmd: str) -> list[str]:
         if cmd.startswith("AT"):
             return self._at(cmd)
-        req = bytes.fromhex(cmd)
-        if self.state == "off":
-            return ["NO DATA"]
-        responders: list[tuple[str, bytes]] = []
-        if self.header == "7DF":
-            for resp_hdr, h in sorted(self.ecus.items()):
-                if req[0] in (0x01, 0x02, 0x03, 0x06, 0x07, 0x09, 0x0A):
-                    out = h(req, self)
-                    if out is not None and out[0] != 0x7F:
-                        responders.append((resp_hdr, out))
-        else:
-            resp_hdr = f"{int(self.header, 16) + 8:03X}"
-            h = self.ecus.get(resp_hdr)
-            if h is not None:
-                out = h(req, self)
-                if out is not None:
-                    responders.append((resp_hdr, out))
+        responders = self._answers(cmd)
         if not responders:
             return ["NO DATA"]
         lines = []

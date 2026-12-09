@@ -15,7 +15,7 @@ from nirodash.ui.widgets import Card, KeyValueGrid, styled
 from nirodash.worker import Backend
 
 CONSOLE_HEADERS = ["", "7DF", "7E4", "7E2", "7E3", "7E5", "7A0", "7B3", "7C6", "7D1", "7D4", "770", "744"]
-SIM_STATES = ["ready", "charging", "acc", "off"]
+SIM_STATES = ["ready", "charging", "off", "asleep"]
 
 
 class ConnectionPage(QWidget):
