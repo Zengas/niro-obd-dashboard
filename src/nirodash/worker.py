@@ -28,7 +28,7 @@ log = logging.getLogger(__name__)
 
 # What each tab needs polled (request ids from data/pids/*.yaml). Overview
 # essentials are always included so the top bar and state stay current.
-ESSENTIALS = {"bms_0101", "bms_0105", DTC_REQUEST_ID}
+ESSENTIALS = {"bms_0101", "bms_0105", "clu_b002", DTC_REQUEST_ID}   # clu_b002 is slow (60 s)
 TAB_REQUESTS: dict[str, set[str]] = {
     "overview": {"clu_b002", "bcm_c00b"},
     "battery": {"bms_0102", "bms_0103", "bms_0104"},

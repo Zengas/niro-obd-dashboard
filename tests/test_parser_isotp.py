@@ -99,6 +99,18 @@ def test_cf_without_ff_and_bad_sf():
     assert all(isinstance(m, IsoTpError) for m in out["7EC"])
 
 
+def test_short_first_frame_from_real_hvac():
+    # Real capture (7B3 22F189): HVAC answers with a first frame announcing 7 bytes, then one CF.
+    frames = [("7BB", bytes.fromhex("100762F189313030")), ("7BB", bytes.fromhex("2130AAAAAAAAAAAA"))]
+    out = reassemble(frames)["7BB"]
+    assert out[0] == bytes.fromhex("62F18931303030")
+
+
+def test_first_frame_length_fits_in_frame():
+    out = reassemble([("7EC", bytes.fromhex("100562F1873131AA"))])["7EC"]
+    assert out == [bytes.fromhex("62F1873131")]
+
+
 def test_flow_control_ignored_and_unknown_pci():
     out = reassemble([("7EC", bytes.fromhex("300000")), ("7EC", bytes.fromhex("F0"))])
     assert len(out["7EC"]) == 1 and isinstance(out["7EC"][0], IsoTpError)

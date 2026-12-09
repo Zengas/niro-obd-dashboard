@@ -132,6 +132,11 @@ class Dtc:
         return [name for bit, name in STATUS_BITS if self.status >> bit & 1]
 
     @property
+    def failing_now(self) -> bool:
+        """Status bit 0 (testFailed): the fault is present at the moment of reading."""
+        return bool(self.status is not None and self.status & 0x01)
+
+    @property
     def active(self) -> bool:
         """Confirmed or currently failing (what a user would call an active fault)."""
         if self.status is None:
@@ -145,6 +150,8 @@ class DtcResult:
     dtcs: list[Dtc] = field(default_factory=list)
     availability_mask: int | None = None
     error: str = ""              # NRC name / "no response" / malformed
+    nrc: int | None = None
+    mask: str = "FF"             # status mask that was accepted
 
 
 def parse_obd_dtcs(data: bytes, mode: str, ecu: str) -> list[Dtc]:

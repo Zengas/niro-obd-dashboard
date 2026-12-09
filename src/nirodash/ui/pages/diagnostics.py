@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (
     QPushButton, QScrollArea, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
 )
 
-from nirodash.export.report import build_html, description, ecu_name, flags_text, write_csv, write_html
+from nirodash.export.report import build_html, description, ecu_name, flags_text, result_text, write_csv, write_html
 from nirodash.i18n import tr
 from nirodash.obd.diagnostics import DiagReport
 from nirodash.ui.widgets import Card, pill, set_status, styled
@@ -89,7 +89,7 @@ class DiagnosticsPage(QWidget):
 
         # --- ECU card
         self.ecus = Card()
-        self.tbl_ecu = _table(5)
+        self.tbl_ecu = _table(6)
         self.tbl_ecu.setMinimumHeight(260)
         self.ecus.body.addWidget(self.tbl_ecu)
         g.addWidget(self.ecus, 2, 0)
@@ -145,7 +145,7 @@ class DiagnosticsPage(QWidget):
         self.tbl_dtc.setHorizontalHeaderLabels([tr(f"rep.col.{c}") for c in
                                                 ("ecu_name", "code", "ftb", "description", "status")])
         self.ecus.set_title(tr("diag.ecus"))
-        self.tbl_ecu.setHorizontalHeaderLabels([tr(f"rep.col.{c}") for c in ("ecu", "ecu_name", "part", "sw", "result")])
+        self.tbl_ecu.setHorizontalHeaderLabels([tr(f"rep.col.{c}") for c in ("ecu", "ecu_name", "part", "sw", "hw", "result")])
         self.obd.set_title(tr("diag.obd"))
         self.export.set_title(tr("diag.export"))
         self.chk_hide_vin.setText(tr("diag.hide_vin"))
@@ -210,12 +210,12 @@ class DiagnosticsPage(QWidget):
         self.tbl_ecu.setRowCount(len(rep.ecus))
         for i, e in enumerate(rep.ecus):
             res = rep.uds.get(e.tx)
-            result = (res.error if res and res.error else tr("rep.n_codes", n=len(res.dtcs))) if res else "—"
+            result = result_text(res)
             for c, v in enumerate([e.tx, ecu_name(e), e.ident.get("part_number", ""), e.ident.get("software", ""),
-                                   result]):
+                                   e.ident.get("hardware", ""), result]):
                 self.tbl_ecu.setItem(i, c, QTableWidgetItem(v))
         eh = self.tbl_ecu.horizontalHeader()
-        for c in range(4):
+        for c in range(5):
             eh.setSectionResizeMode(c, QHeaderView.ResizeMode.ResizeToContents)
 
         o = rep.obd

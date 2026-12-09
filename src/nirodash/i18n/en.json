@@ -224,5 +224,8 @@
   "rep.col.source": "Source",
   "rep.col.part": "Part number",
   "rep.col.sw": "Software",
-  "rep.col.result": "Result"
+  "rep.col.result": "Result",
+  "rep.col.hw": "Hardware",
+  "diag.not_readable": "not readable in read-only mode (service not supported in the default session)",
+  "diag.no_response": "no response"
 }

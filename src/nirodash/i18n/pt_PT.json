@@ -224,5 +224,8 @@
   "rep.col.source": "Origem",
   "rep.col.part": "N.º de peça",
   "rep.col.sw": "Software",
-  "rep.col.result": "Resultado"
+  "rep.col.result": "Resultado",
+  "rep.col.hw": "Hardware",
+  "diag.not_readable": "não legível em modo só de leitura (serviço não suportado na sessão normal)",
+  "diag.no_response": "sem resposta"
 }

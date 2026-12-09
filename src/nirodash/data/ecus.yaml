@@ -1,34 +1,34 @@
-# Known HKMC diagnostic addresses (11-bit, request -> response = request + 8).
-# confirmed: answered on the user's 2024 Niro EV (sweeps of 2026-12-09).
-# Others are community-listed HKMC addresses (names indicative, may differ on SG2);
-# discovery decides which exist.
-# Sources: OBDb/Kia-Niro-EV signalsets (https://github.com/OBDb/Kia-Niro-EV),
-#          OBD 09 0A ECU names returned by the car (BECM, VCU, GSM).
+# Diagnostic addresses (11-bit, response = request + 8) CONFIRMED on the user's 2024 Niro EV (SG2)
+# by the full 700-7F7 scan of 2026-12-09 (28 modules). Part numbers in comments are what each
+# module reported (F187). Names: the car's own system name (F197) where it reports one
+# (VCMS, ICU, IBU, AVN); OBD 09 0A names (BECM, VCU, GSM); otherwise community HKMC names
+# (marked "indicativo") or a neutral "Módulo xxx". The quick scan probes exactly this list.
 ecus:
-  - {tx: "7E4", name: "BMS — gestão da bateria (BECM)", name_en: "Battery management (BECM)", confirmed: true}
-  - {tx: "7E2", name: "VCU — controlo do veículo", name_en: "Vehicle control unit", confirmed: true}
-  - {tx: "7E3", name: "MCU — inversor/motor", name_en: "Motor control unit (inverter)", confirmed: true}
-  - {tx: "7E5", name: "OBC — carregador de bordo", name_en: "On-board charger", confirmed: true}
-  - {tx: "7E6", name: "GSM — seletor de marcha", name_en: "Gear shift module", confirmed: true}
-  - {tx: "744", name: "CCM — controlo de carregamento", name_en: "Charge control", confirmed: true}
-  - {tx: "7C6", name: "CLU — painel de instrumentos", name_en: "Instrument cluster", confirmed: true}
-  - {tx: "7A0", name: "BCM — carroçaria / TPMS", name_en: "Body control / TPMS", confirmed: true}
-  - {tx: "7B3", name: "FATC — climatização", name_en: "Climate control", confirmed: true}
-  - {tx: "7D1", name: "ESC/IEB — travões", name_en: "Brakes (ESC/IEB)", confirmed: true}
-  - {tx: "7D4", name: "MDPS — direção assistida", name_en: "Power steering", confirmed: true}
-  - {tx: "770", name: "IGPM — módulo de fusíveis", name_en: "Integrated gateway & power module", confirmed: true}
-  - {tx: "7D2", name: "ACU — airbags", name_en: "Airbag control unit", confirmed: false}
-  - {tx: "7C4", name: "Câmara frontal (MFC)", name_en: "Front camera (MFC)", confirmed: false}
-  - {tx: "7D0", name: "Radar frontal (SCC)", name_en: "Front radar (SCC)", confirmed: false}
-  - {tx: "7A5", name: "Chave inteligente (SMK)", name_en: "Smart key", confirmed: false}
-  - {tx: "7B7", name: "AVN — rádio/navegação", name_en: "Audio/navigation", confirmed: false}
-  - {tx: "7C7", name: "HUD", name_en: "Head-up display", confirmed: false}
-  - {tx: "7D6", name: "TPMS (antigo)", name_en: "TPMS (legacy)", confirmed: false}
-  - {tx: "730", name: "Módulo 730", name_en: "Module 730", confirmed: false}
-  - {tx: "740", name: "Módulo 740", name_en: "Module 740", confirmed: false}
-  - {tx: "7A1", name: "Módulo 7A1", name_en: "Module 7A1", confirmed: false}
-  - {tx: "7A6", name: "Módulo 7A6", name_en: "Module 7A6", confirmed: false}
-  - {tx: "7C5", name: "Módulo 7C5", name_en: "Module 7C5", confirmed: false}
-  - {tx: "7E0", name: "Módulo 7E0", name_en: "Module 7E0", confirmed: false}
-  - {tx: "7E1", name: "Módulo 7E1", name_en: "Module 7E1", confirmed: false}
-  - {tx: "7E7", name: "Módulo 7E7", name_en: "Module 7E7", confirmed: false}
+  - {tx: "7E4", name: "BMS — gestão da bateria (BECM)", name_en: "Battery management (BECM)"}        # 375A0AO050
+  - {tx: "7E2", name: "VCU — controlo do veículo", name_en: "Vehicle control unit"}                   # 397510ESE1
+  - {tx: "7E3", name: "MCU — inversor/motor", name_en: "Motor control unit (inverter)"}               # 36601-0EJA1
+  - {tx: "7E5", name: "OBC — carregador de bordo", name_en: "On-board charger"}                        # 364010EJA1
+  - {tx: "7E6", name: "GSM — seletor de marcha", name_en: "Gear shift module"}                         # AO36030001
+  - {tx: "744", name: "VCMS — gestão de carregamento", name_en: "VCMS — charging management"}         # 35000-0EJB0, F197 VCMS
+  - {tx: "733", name: "Módulo 733 (família VCMS)", name_en: "Module 733 (VCMS family)"}              # 350000EJB0
+  - {tx: "7C6", name: "CLU — painel de instrumentos", name_en: "Instrument cluster"}                  # 94013AO001
+  - {tx: "7A0", name: "IBU — unidade de carroçaria (BCM/TPMS)", name_en: "IBU — body unit (BCM/TPMS)"} # 95400AO020, F197 IBU
+  - {tx: "770", name: "ICU — unidade central integrada", name_en: "ICU — integrated central unit"}     # 91950AO121, F197 ICU
+  - {tx: "7B3", name: "Climatização (FATC)", name_en: "Climate control (FATC)"}                       # 97255AO100
+  - {tx: "7D1", name: "Travões (ESC/IEB)", name_en: "Brakes (ESC/IEB)"}                               # 58500AO050
+  - {tx: "7D4", name: "Direção assistida (MDPS)", name_en: "Power steering (MDPS)"}                    # 56310AO000
+  - {tx: "7D2", name: "Airbags (ACU, indicativo)", name_en: "Airbags (ACU, indicative)"}               # 95910AO110
+  - {tx: "7C4", name: "Câmara frontal (indicativo)", name_en: "Front camera (indicative)"}             # 99211AT100
+  - {tx: "7D0", name: "Radar frontal (indicativo)", name_en: "Front radar (indicative)"}               # 99110AT000
+  - {tx: "780", name: "AVN — áudio/navegação", name_en: "AVN — audio/navigation"}                     # 96560AO550, F197 AVN
+  - {tx: "7C7", name: "Módulo 7C7", name_en: "Module 7C7"}                                            # 96510AO000
+  - {tx: "7A1", name: "Módulo 7A1", name_en: "Module 7A1"}                                            # 93571AT350
+  - {tx: "7A7", name: "Módulo 7A7", name_en: "Module 7A7"}                                            # 96700CV990
+  - {tx: "7B6", name: "Módulo 7B6", name_en: "Module 7B6"}                                            # 467W0-CV100
+  - {tx: "703", name: "Módulo 703", name_en: "Module 703"}                                            # 863C3AO000
+  - {tx: "705", name: "Módulo 705", name_en: "Module 705"}                                            # 92900AO000
+  - {tx: "706", name: "Módulo 706", name_en: "Module 706"}                                            # 88B70-AT010
+  - {tx: "725", name: "Módulo 725", name_en: "Module 725"}                                            # 95560AO000
+  - {tx: "736", name: "Módulo 736", name_en: "Module 736"}                                            # 96390AT520
+  - {tx: "777", name: "Módulo 777", name_en: "Module 777"}                                            # 81870AT100
+  - {tx: "796", name: "Módulo 796", name_en: "Module 796"}                                            # 99240AT300

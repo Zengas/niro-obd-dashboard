@@ -55,9 +55,15 @@ def reassemble(frames: list[tuple[str, bytes]]) -> dict[str, list[bytes | IsoTpE
             if header in pending:
                 emit(header, IsoTpError(header, "new first frame before previous message completed"))
             length = ((data[0] & 0x0F) << 8) | data[1]
-            if length < 8:
-                emit(header, IsoTpError(header, f"first frame length {length} too small"))
+            if length == 0:
+                emit(header, IsoTpError(header, "first frame length 0"))
                 pending.pop(header, None)
+                continue
+            if length <= len(data) - 2:
+                # Non-standard but seen on the real car (HVAC 7BB sends FF with length 7 for a
+                # 7-byte answer): the whole message fits in the first frame.
+                pending.pop(header, None)
+                emit(header, bytes(data[2 : 2 + length]))
                 continue
             pending[header] = _Pending(length=length, data=bytearray(data[2:]), next_seq=1)
         elif pci == 0x2:  # Consecutive frame

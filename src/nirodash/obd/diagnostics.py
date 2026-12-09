@@ -24,6 +24,8 @@ log = logging.getLogger(__name__)
 PROBE_DID = "22F187"                     # spare part number - any reply (even NRC) proves the ECU exists
 ID_DIDS = {"F187": "part_number", "F189": "software", "F191": "hardware", "F197": "system_name"}
 DISCOVERY_ATST = "19"                    # 100 ms per probe in a full scan
+DTC_ATST = "C8"                          # 800 ms: slow modules (cluster) answer late
+DTC_STATUS_MASKS = ("FF", "09", "08")    # all / testFailed+confirmed / confirmed
 
 
 @dataclass
@@ -71,7 +73,7 @@ def known_ecus() -> list[EcuInfo]:
     text = resources.files("nirodash.data").joinpath("ecus.yaml").read_text(encoding="utf-8")
     data = yaml.safe_load(text)
     return [EcuInfo(tx=e["tx"].upper(), name=e["name"], name_en=e.get("name_en", e["name"]),
-                    confirmed_list=bool(e.get("confirmed"))) for e in data["ecus"]]
+                    confirmed_list=True) for e in data["ecus"]]
 
 
 def full_scan_addresses() -> list[str]:
@@ -134,6 +136,8 @@ class Diagnostics:
                 p = r.positive(e.rx)
                 if p is not None and _ascii(p.data):
                     e.ident[key] = _ascii(p.data)
+            if e.ident.get("system_name") and e.name.startswith(("ECU ", "Módulo ")):
+                e.name = e.name_en = e.ident["system_name"]   # the module's own name (F197)
 
     # ------------------------------------------------------------ DTCs
     async def read_uds_dtcs(self, ecus: list[EcuInfo]) -> dict[str, DtcResult]:
@@ -142,15 +146,26 @@ class Diagnostics:
             if self.cancelled:
                 break
             self.progress(n, len(ecus), f"dtc|{e.tx}")
-            r = await self.s.request(e.tx, "1902FF", timeout=2.0, retries=1)
+            out[e.tx] = await self._read_ecu_dtcs(e)
+        return out
+
+    async def _read_ecu_dtcs(self, e: EcuInfo) -> DtcResult:
+        """19 02 with status mask FF; on requestOutOfRange retry narrower masks (seen on 706/796)."""
+        last: DtcResult | None = None
+        for mask in DTC_STATUS_MASKS:
+            r = await self.s.request(e.tx, f"1902{mask}", timeout=2.5, retries=1, atst=DTC_ATST)
             resp = r.responses.get(e.rx)
             if isinstance(resp, Positive):
-                out[e.tx] = parse_uds_19_02(resp.data, e.rx)
-            elif isinstance(resp, Negative):
-                out[e.tx] = DtcResult(e.rx, error=f"NRC 0x{resp.nrc:02X} {resp.name}")
+                res = parse_uds_19_02(resp.data, e.rx)
+                res.mask = mask
+                return res
+            if isinstance(resp, Negative):
+                last = DtcResult(e.rx, error=f"NRC 0x{resp.nrc:02X} {resp.name}", nrc=resp.nrc)
+                if resp.nrc != 0x31:          # only "out of range" is worth retrying with another mask
+                    return last
             else:
-                out[e.tx] = DtcResult(e.rx, error="no response")
-        return out
+                return DtcResult(e.rx, error="no response")
+        return last or DtcResult(e.rx, error="no response")
 
     async def read_obd(self) -> ObdResult:
         res = ObdResult()
@@ -183,12 +198,23 @@ class Diagnostics:
 
     # ------------------------------------------------------------ full run
     async def full_report(self, full_scan: bool, vin: str | None, odometer_km: float | None) -> DiagReport:
+        if odometer_km is None:
+            odometer_km = await self.read_odometer()
         rep = DiagReport(vin=vin, odometer_km=odometer_km, scan_mode="full" if full_scan else "quick")
         rep.ecus = await self.discover(full_scan)
         await self.identify(rep.ecus)
         rep.uds = await self.read_uds_dtcs(rep.ecus)
         rep.obd = await self.read_obd()
         return rep
+
+    async def read_odometer(self) -> float | None:
+        """Cluster odometer (7C6 22 B002, verified layout) - used when the poller has no value yet."""
+        r = await self.s.request("7C6", "22B002", timeout=2.5, retries=1, atst=DTC_ATST)
+        p = r.positive("7CE")
+        if p is not None and len(p.data) >= 9:
+            km = int.from_bytes(p.data[6:9], "big")
+            return float(km) if km else None
+        return None
 
     async def count_uds(self, tx: str) -> int | None:
         r = await self.s.request(tx, "1901FF", timeout=1.5, retries=0)

@@ -160,3 +160,34 @@ def test_html_report_escapes_untrusted_text():
                                                                present=True, ident={"part_number": "<img src=x>"})])
     out = build_html(rep, hide_vin=False)
     assert "<script>" not in out and "<img" not in out and "&lt;img" in out
+
+
+async def test_dtc_mask_fallback_on_request_out_of_range():
+    t, car = simulator_transport("ready", latency=0.001)
+    car.reject_mask_ff = {"7D1"}
+    car.uds_dtcs = {"7D1": [(0xC1, 0x00, 0x87, 0x08)]}
+    s = Elm327Session(t)
+    await s.connect()
+    from nirodash.obd.diagnostics import EcuInfo
+
+    res = await Diagnostics(s).read_uds_dtcs([EcuInfo(tx="7D1", name="x")])
+    assert res["7D1"].mask == "09" and res["7D1"].dtcs[0].code == "U0100"
+    await s.close()
+
+
+async def test_real_full_scan_replay_finds_c183f():
+    """Replays the user's real diagnostic session: the quick list now includes 733 and finds its code."""
+    s = Elm327Session(replay_transport(FIX / "sg2_diag_fullscan_20261209.jsonl"))
+    await s.connect()
+    rep = await Diagnostics(s).full_report(False, None, None)
+    await s.close()
+    found = {e.tx for e in rep.ecus}
+    assert len(found) >= 25 and {"733", "744", "7E4", "780"} <= found
+    assert [d.full_code for d in rep.uds["733"].dtcs] == ["C183F-00"]
+    d733 = rep.uds["733"].dtcs[0]
+    assert d733.flags() == ["confirmed"] and not d733.failing_now and d733.active   # stored, not failing now
+    assert describe("C183F") == (None, DESC_MANUFACTURER)
+    names = {e.tx: e.name for e in rep.ecus}
+    assert names["744"].startswith("VCMS")
+    assert rep.odometer_km is None or rep.odometer_km > 14000
+    assert rep.uds["7D2"].nrc == 0x11            # airbag ECU: 0x19 not supported in default session

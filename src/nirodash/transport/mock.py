@@ -77,6 +77,7 @@ class SimulatedCar:
         # Demo fault codes (simulator only, off by default): tx -> [(hi, mid, ftb, status)], mode -> [(a, b)]
         self.uds_dtcs: dict[str, list[tuple[int, int, int, int]]] = {}
         self.obd_dtcs: dict[str, list[tuple[int, int]]] = {}
+        self.reject_mask_ff: set[str] = set()     # tx headers that answer 19 02 FF with NRC 0x31 (like 706/796)
 
     # ----------------------------------------------------------- dynamics
     @property
@@ -146,6 +147,8 @@ class SimulatedCar:
         if self.header == "7DF" and cmd in self.obd_dtcs:
             pairs = self.obd_dtcs[cmd]
             return [("7EC", bytes([req[0] + 0x40, len(pairs)]) + b"".join(bytes(p) for p in pairs))]
+        if req[:3] == b"\x19\x02\xff" and self.header in self.reject_mask_ff:
+            return [(f"{int(self.header, 16) + 8:03X}", bytes([0x7F, 0x19, 0x31]))]
         if req[0] == 0x19 and self.header in self.uds_dtcs:
             rx = f"{int(self.header, 16) + 8:03X}"
             recs = self.uds_dtcs[self.header]

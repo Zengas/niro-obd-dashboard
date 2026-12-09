@@ -1,0 +1,1665 @@
+{"type": "meta", "app": "NiroDash", "version": "0.2.0", "transport": "BLE XX:XX:XX:XX:5B:94 (svc 000018f0 notify 00002af0 write 00002af1)", "started": "2026-12-09T18:12:59.619022+00:00", "vin_masked": true}
+{"type": "exchange", "t": 0.734, "ms": 172.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000E0F960F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FE\r7EC260000714F00006A\r7EC275200AFAD940001\r7EC288F000000000A78\r\r>"}
+{"type": "exchange", "t": 1.906, "ms": 172.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000F0F960F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FE\r7EC260000714F00006A\r7EC275200AFAD960001\r7EC288F000000000A78\r\r>"}
+{"type": "exchange", "t": 3.093, "ms": 188.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000F0F960F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FE\r7EC260000714F00006A\r7EC275200AFAD970001\r7EC288F000000000A76\r\r>"}
+{"type": "exchange", "t": 4.297, "ms": 187.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000F0F960F0D0E\r7EC230E0E0E0E0037CF\r7EC2455CF2500008E00\r7EC25012C82000121FE\r7EC260000714F00006A\r7EC275200AFAD980001\r7EC288F000000000A76\r\r>"}
+{"type": "exchange", "t": 4.484, "ms": 172.0, "cmd": "220105", "resp": "7EC102E620105FFFB74\r7EC210F012C00012C0E\r7EC220D0D0D0D0D0E1D\r7EC23B7471800005011\r7EC240003E85567AF00\r7EC25B6000000000000\r7EC26000E0E0F0EAAAA\r\r>"}
+{"type": "exchange", "t": 5.5, "ms": 62.0, "cmd": "ATSH7DF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 5.562, "ms": 63.0, "cmd": "ATAR", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 5.625, "ms": 140.0, "cmd": "0902", "resp": "7EC1014490201534732\r7EA10144902014B4E41\r7EC2145562D20424D53\r7EC2220303030303030\r7EA2143543831314652\r7EA2235303030303030\r\r>"}
+{"type": "exchange", "t": 5.781, "ms": 47.0, "cmd": "ATSH7E4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 5.828, "ms": 62.0, "cmd": "ATCRA7EC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 5.89, "ms": 125.0, "cmd": "22F187", "resp": "7EC100D62F187333735\r7EC214130414F303530\r\r>"}
+{"type": "exchange", "t": 6.015, "ms": 47.0, "cmd": "ATSH7E2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 6.062, "ms": 78.0, "cmd": "ATCRA7EA", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 6.14, "ms": 141.0, "cmd": "22F187", "resp": "7EA100D62F187333937\r7EA2135313045534531\r\r>"}
+{"type": "exchange", "t": 6.281, "ms": 62.0, "cmd": "ATSH7E3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 6.343, "ms": 63.0, "cmd": "ATCRA7EB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 6.406, "ms": 172.0, "cmd": "22F187", "resp": "7EB100E62F187333636\r7EB2130312D30454A41\r7EB2231AAAAAAAAAAAA\r\r>"}
+{"type": "exchange", "t": 6.578, "ms": 62.0, "cmd": "ATSH7E5", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 6.64, "ms": 47.0, "cmd": "ATCRA7ED", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 6.687, "ms": 156.0, "cmd": "22F187", "resp": "7ED100D62F187333634\r7ED21303130454A4131\r\r>"}
+{"type": "exchange", "t": 6.843, "ms": 63.0, "cmd": "ATSH7E6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 6.906, "ms": 62.0, "cmd": "ATCRA7EE", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 6.968, "ms": 110.0, "cmd": "22F187", "resp": "\r>"}
+{"type": "exchange", "t": 7.078, "ms": 78.0, "cmd": "ATSH744", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 7.156, "ms": 47.0, "cmd": "ATCRA74C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 7.203, "ms": 203.0, "cmd": "22F187", "resp": "74C100E62F187333530\r74C2130302D30454A42\r74C2230AAAAAAAAAAAA\r\r>"}
+{"type": "exchange", "t": 7.406, "ms": 78.0, "cmd": "ATSH7C6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 7.484, "ms": 47.0, "cmd": "ATCRA7CE", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 7.531, "ms": 125.0, "cmd": "22F187", "resp": "7CE100D62F187393430\r7CE213133414F303031\r\r>"}
+{"type": "exchange", "t": 7.656, "ms": 62.0, "cmd": "ATSH7A0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 7.718, "ms": 63.0, "cmd": "ATCRA7A8", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 7.781, "ms": 156.0, "cmd": "22F187", "resp": "7A8100D62F187393534\r7A8213030414F303230\r\r>"}
+{"type": "exchange", "t": 7.937, "ms": 47.0, "cmd": "ATSH7B3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 7.984, "ms": 63.0, "cmd": "ATCRA7BB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 8.047, "ms": 125.0, "cmd": "22F187", "resp": "7BB100D62F187393732\r7BB213535414F313030\r\r>"}
+{"type": "exchange", "t": 8.172, "ms": 62.0, "cmd": "ATSH7D1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 8.234, "ms": 47.0, "cmd": "ATCRA7D9", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 8.281, "ms": 125.0, "cmd": "22F187", "resp": "7D9100D62F187353835\r7D9213030414F303530\r\r>"}
+{"type": "exchange", "t": 8.406, "ms": 62.0, "cmd": "ATSH7D4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 8.468, "ms": 63.0, "cmd": "ATCRA7DC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 8.531, "ms": 109.0, "cmd": "22F187", "resp": "7DC100E62F187353633\r7DC213130414F303030\r7DC2200AAAAAAAAAAAA\r\r>"}
+{"type": "exchange", "t": 8.656, "ms": 47.0, "cmd": "ATSH770", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 8.703, "ms": 62.0, "cmd": "ATCRA778", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 8.765, "ms": 141.0, "cmd": "22F187", "resp": "778100D62F187393139\r778213530414F313231\r\r>"}
+{"type": "exchange", "t": 8.906, "ms": 78.0, "cmd": "ATSH7D2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 8.984, "ms": 47.0, "cmd": "ATCRA7DA", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 9.031, "ms": 125.0, "cmd": "22F187", "resp": "7DA100D62F187393539\r7DA213130414F313130\r\r>"}
+{"type": "exchange", "t": 9.156, "ms": 62.0, "cmd": "ATSH7C4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 9.218, "ms": 63.0, "cmd": "ATCRA7CC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 9.281, "ms": 109.0, "cmd": "22F187", "resp": "7CC100D62F187393932\r7CC2131314154313030\r\r>"}
+{"type": "exchange", "t": 9.39, "ms": 63.0, "cmd": "ATSH7D0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 9.453, "ms": 62.0, "cmd": "ATCRA7D8", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 9.515, "ms": 157.0, "cmd": "22F187", "resp": "7D8100D62F187393931\r7D82131304154303030\r\r>"}
+{"type": "exchange", "t": 9.672, "ms": 62.0, "cmd": "ATSH7A5", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 9.734, "ms": 63.0, "cmd": "ATCRA7AD", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 9.797, "ms": 359.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 10.156, "ms": 47.0, "cmd": "ATSH7B7", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 10.203, "ms": 62.0, "cmd": "ATCRA7BF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 10.265, "ms": 360.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 10.625, "ms": 62.0, "cmd": "ATSH7C7", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 10.687, "ms": 63.0, "cmd": "ATCRA7CF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 10.75, "ms": 109.0, "cmd": "22F187", "resp": "7CF100D62F187393635\r7CF213130414F303030\r\r>"}
+{"type": "exchange", "t": 10.859, "ms": 78.0, "cmd": "ATSH7D6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 10.937, "ms": 47.0, "cmd": "ATCRA7DE", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 10.984, "ms": 359.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 11.343, "ms": 63.0, "cmd": "ATSH730", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 11.406, "ms": 62.0, "cmd": "ATCRA738", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 11.468, "ms": 360.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 11.828, "ms": 62.0, "cmd": "ATSH740", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 11.89, "ms": 63.0, "cmd": "ATCRA748", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 11.953, "ms": 344.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 12.297, "ms": 78.0, "cmd": "ATSH7A1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 12.375, "ms": 62.0, "cmd": "ATCRA7A9", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 12.437, "ms": 141.0, "cmd": "22F187", "resp": "7A9101062F187393335\r7A92137314154333530\r7A922000000AAAAAAAA\r\r>"}
+{"type": "exchange", "t": 12.578, "ms": 62.0, "cmd": "ATSH7A6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 12.64, "ms": 47.0, "cmd": "ATCRA7AE", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 12.687, "ms": 375.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 13.062, "ms": 63.0, "cmd": "ATSH7C5", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 13.125, "ms": 62.0, "cmd": "ATCRA7CD", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 13.187, "ms": 344.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 13.531, "ms": 78.0, "cmd": "ATSH7E0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 13.609, "ms": 47.0, "cmd": "ATCRA7E8", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 13.656, "ms": 359.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 14.015, "ms": 63.0, "cmd": "ATSH7E1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 14.078, "ms": 62.0, "cmd": "ATCRA7E9", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 14.14, "ms": 360.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 14.5, "ms": 62.0, "cmd": "ATSH7E7", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 14.562, "ms": 47.0, "cmd": "ATCRA7EF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 14.609, "ms": 375.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 14.984, "ms": 47.0, "cmd": "ATSH7E4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 15.031, "ms": 62.0, "cmd": "ATCRA7EC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 15.093, "ms": 125.0, "cmd": "22F189", "resp": "7EC037F2231\r\r>"}
+{"type": "exchange", "t": 15.218, "ms": 157.0, "cmd": "22F191", "resp": "7EC100F62F191564552\r7EC212E302E31202020\r7EC222020AAAAAAAAAA\r\r>"}
+{"type": "exchange", "t": 15.375, "ms": 109.0, "cmd": "22F197", "resp": "7EC037F2231\r\r>"}
+{"type": "exchange", "t": 15.484, "ms": 63.0, "cmd": "ATSH7E2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 15.547, "ms": 46.0, "cmd": "ATCRA7EA", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 15.593, "ms": 141.0, "cmd": "22F189", "resp": "7EA037F2231\r\r>"}
+{"type": "exchange", "t": 15.734, "ms": 172.0, "cmd": "22F191", "resp": "7EA100D62F191333937\r7EA2135313045534531\r\r>"}
+{"type": "exchange", "t": 15.906, "ms": 125.0, "cmd": "22F197", "resp": "7EA037F2231\r\r>"}
+{"type": "exchange", "t": 16.031, "ms": 62.0, "cmd": "ATSH7E3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 16.093, "ms": 47.0, "cmd": "ATCRA7EB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 16.14, "ms": 125.0, "cmd": "22F189", "resp": "7EB037F2231\r\r>"}
+{"type": "exchange", "t": 16.265, "ms": 157.0, "cmd": "22F191", "resp": "7EB0762F191412E3030\r\r>"}
+{"type": "exchange", "t": 16.422, "ms": 140.0, "cmd": "22F197", "resp": "7EB037F2231\r\r>"}
+{"type": "exchange", "t": 16.562, "ms": 63.0, "cmd": "ATSH7E5", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 16.625, "ms": 62.0, "cmd": "ATCRA7ED", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 16.687, "ms": 125.0, "cmd": "22F189", "resp": "7ED037F2231\r\r>"}
+{"type": "exchange", "t": 16.812, "ms": 125.0, "cmd": "22F191", "resp": "7ED100D62F191333634\r7ED21303130454A4131\r\r>"}
+{"type": "exchange", "t": 16.937, "ms": 94.0, "cmd": "22F197", "resp": "7ED037F2231\r\r>"}
+{"type": "exchange", "t": 17.031, "ms": 78.0, "cmd": "ATSH744", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 17.109, "ms": 63.0, "cmd": "ATCRA74C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 17.172, "ms": 140.0, "cmd": "22F189", "resp": "74C037F2212\r\r>"}
+{"type": "exchange", "t": 17.312, "ms": 188.0, "cmd": "22F191", "resp": "74C100E62F191333530\r74C2130302D30454A42\r74C2230AAAAAAAAAAAA\r\r>"}
+{"type": "exchange", "t": 17.5, "ms": 140.0, "cmd": "22F197", "resp": "74C0762F19756434D53\r\r>"}
+{"type": "exchange", "t": 17.64, "ms": 63.0, "cmd": "ATSH7C6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 17.703, "ms": 62.0, "cmd": "ATCRA7CE", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 17.765, "ms": 125.0, "cmd": "22F189", "resp": "7CE037F2222\r\r>"}
+{"type": "exchange", "t": 17.89, "ms": 125.0, "cmd": "22F191", "resp": "7CE0762F19130313030\r\r>"}
+{"type": "exchange", "t": 18.015, "ms": 110.0, "cmd": "22F197", "resp": "7CE037F2222\r\r>"}
+{"type": "exchange", "t": 18.125, "ms": 62.0, "cmd": "ATSH7A0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 18.187, "ms": 63.0, "cmd": "ATCRA7A8", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 18.25, "ms": 140.0, "cmd": "22F189", "resp": "7A8037F2231\r\r>"}
+{"type": "exchange", "t": 18.39, "ms": 157.0, "cmd": "22F191", "resp": "7A80762F191312E3030\r\r>"}
+{"type": "exchange", "t": 18.547, "ms": 156.0, "cmd": "22F197", "resp": "7A80662F197494255\r\r>"}
+{"type": "exchange", "t": 18.703, "ms": 62.0, "cmd": "ATSH7B3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 18.765, "ms": 47.0, "cmd": "ATCRA7BB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 18.812, "ms": 110.0, "cmd": "22F189", "resp": "7BB100762F189312E30\r7BB2131000000000000\r\r>"}
+{"type": "exchange", "t": 19.093, "ms": 110.0, "cmd": "22F191", "resp": "7BB100762F191312E30\r7BB2130000000000000\r\r>"}
+{"type": "exchange", "t": 19.359, "ms": 125.0, "cmd": "22F197", "resp": "7BB037F2212\r\r>"}
+{"type": "exchange", "t": 19.484, "ms": 47.0, "cmd": "ATSH7D1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 19.547, "ms": 46.0, "cmd": "ATCRA7D9", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 19.609, "ms": 109.0, "cmd": "22F189", "resp": "7D9100D62F189473136\r7D9212D203243303201\r\r>"}
+{"type": "exchange", "t": 19.718, "ms": 125.0, "cmd": "22F191", "resp": "7D90762F191332E3036\r\r>"}
+{"type": "exchange", "t": 19.843, "ms": 110.0, "cmd": "22F197", "resp": "7D9037F2231\r\r>"}
+{"type": "exchange", "t": 19.953, "ms": 62.0, "cmd": "ATSH7D4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 20.015, "ms": 63.0, "cmd": "ATCRA7DC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 20.078, "ms": 125.0, "cmd": "22F189", "resp": "7DC037F2231\r\r>"}
+{"type": "exchange", "t": 20.203, "ms": 109.0, "cmd": "22F191", "resp": "7DC0762F191412E3030\r\r>"}
+{"type": "exchange", "t": 20.312, "ms": 110.0, "cmd": "22F197", "resp": "7DC037F2231\r\r>"}
+{"type": "exchange", "t": 20.437, "ms": 63.0, "cmd": "ATSH770", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 20.5, "ms": 62.0, "cmd": "ATCRA778", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 20.562, "ms": 141.0, "cmd": "22F189", "resp": "778101462F189003139\r778213530414F313231\r7782200000000000000\r\r>"}
+{"type": "exchange", "t": 20.703, "ms": 125.0, "cmd": "22F191", "resp": "7780662F191363130\r\r>"}
+{"type": "exchange", "t": 20.828, "ms": 125.0, "cmd": "22F197", "resp": "7780662F197494355\r\r>"}
+{"type": "exchange", "t": 20.953, "ms": 62.0, "cmd": "ATSH7D2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 21.015, "ms": 47.0, "cmd": "ATCRA7DA", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 21.062, "ms": 125.0, "cmd": "22F189", "resp": "7DA037F2231\r\r>"}
+{"type": "exchange", "t": 21.187, "ms": 110.0, "cmd": "22F191", "resp": "7DA0762F191312E3030\r\r>"}
+{"type": "exchange", "t": 21.297, "ms": 140.0, "cmd": "22F197", "resp": "7DA037F2231\r\r>"}
+{"type": "exchange", "t": 21.437, "ms": 47.0, "cmd": "ATSH7C4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 21.484, "ms": 47.0, "cmd": "ATCRA7CC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 21.531, "ms": 141.0, "cmd": "22F189", "resp": "7CC037F2231\r\r>"}
+{"type": "exchange", "t": 21.672, "ms": 125.0, "cmd": "22F191", "resp": "7CC0762F191312E3030\r\r>"}
+{"type": "exchange", "t": 21.797, "ms": 109.0, "cmd": "22F197", "resp": "7CC037F2231\r\r>"}
+{"type": "exchange", "t": 21.906, "ms": 62.0, "cmd": "ATSH7D0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 21.968, "ms": 63.0, "cmd": "ATCRA7D8", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 22.031, "ms": 109.0, "cmd": "22F189", "resp": "7D8037F2231\r\r>"}
+{"type": "exchange", "t": 22.14, "ms": 125.0, "cmd": "22F191", "resp": "7D80762F191312E3030\r\r>"}
+{"type": "exchange", "t": 22.265, "ms": 125.0, "cmd": "22F197", "resp": "7D8037F2231\r\r>"}
+{"type": "exchange", "t": 22.39, "ms": 63.0, "cmd": "ATSH7C7", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 22.453, "ms": 47.0, "cmd": "ATCRA7CF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 22.5, "ms": 125.0, "cmd": "22F189", "resp": "7CF037F2231\r\r>"}
+{"type": "exchange", "t": 22.625, "ms": 156.0, "cmd": "22F191", "resp": "7CF0662F191202033\r\r>"}
+{"type": "exchange", "t": 22.781, "ms": 125.0, "cmd": "22F197", "resp": "7CF037F2231\r\r>"}
+{"type": "exchange", "t": 22.906, "ms": 47.0, "cmd": "ATSH7A1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 22.953, "ms": 62.0, "cmd": "ATCRA7A9", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 23.015, "ms": 125.0, "cmd": "22F189", "resp": "7A9037F2231\r\r>"}
+{"type": "exchange", "t": 23.156, "ms": 109.0, "cmd": "22F191", "resp": "7A90662F191333030\r\r>"}
+{"type": "exchange", "t": 23.265, "ms": 110.0, "cmd": "22F197", "resp": "7A9037F2231\r\r>"}
+{"type": "exchange", "t": 23.375, "ms": 93.0, "cmd": "ATSH7E4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 23.468, "ms": 47.0, "cmd": "ATCRA7EC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 23.515, "ms": 125.0, "cmd": "1902FF", "resp": "7EC035902FF\r\r>"}
+{"type": "exchange", "t": 23.64, "ms": 63.0, "cmd": "ATSH7E2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 23.703, "ms": 47.0, "cmd": "ATCRA7EA", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 23.75, "ms": 140.0, "cmd": "1902FF", "resp": "7EA035902FF\r\r>"}
+{"type": "exchange", "t": 23.89, "ms": 94.0, "cmd": "ATSH7E3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 23.984, "ms": 47.0, "cmd": "ATCRA7EB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 24.031, "ms": 125.0, "cmd": "1902FF", "resp": "7EB035902FF\r\r>"}
+{"type": "exchange", "t": 24.156, "ms": 62.0, "cmd": "ATSH7E5", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 24.218, "ms": 63.0, "cmd": "ATCRA7ED", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 24.281, "ms": 109.0, "cmd": "1902FF", "resp": "7ED0359028F\r\r>"}
+{"type": "exchange", "t": 24.39, "ms": 63.0, "cmd": "ATSH744", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 24.453, "ms": 62.0, "cmd": "ATCRA74C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 24.515, "ms": 125.0, "cmd": "1902FF", "resp": "74C035902FF\r\r>"}
+{"type": "exchange", "t": 24.64, "ms": 63.0, "cmd": "ATSH7C6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 24.703, "ms": 62.0, "cmd": "ATCRA7CE", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 24.765, "ms": 110.0, "cmd": "1902FF", "resp": "7CE0159\r\r>"}
+{"type": "exchange", "t": 24.875, "ms": 62.0, "cmd": "ATSH7A0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 24.937, "ms": 63.0, "cmd": "ATCRA7A8", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 25.0, "ms": 593.0, "cmd": "1902FF", "resp": "7A8037F1978\r7A803590289\r\r>"}
+{"type": "exchange", "t": 25.593, "ms": 63.0, "cmd": "ATSH7B3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 25.656, "ms": 62.0, "cmd": "ATCRA7BB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 25.718, "ms": 360.0, "cmd": "1902FF", "resp": "7BB03590209\r\r>"}
+{"type": "exchange", "t": 26.078, "ms": 47.0, "cmd": "ATSH7D1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 26.125, "ms": 109.0, "cmd": "ATCRA7D9", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 26.234, "ms": 359.0, "cmd": "1902FF", "resp": "7D903590289\r\r>"}
+{"type": "exchange", "t": 26.593, "ms": 47.0, "cmd": "ATSH7D4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 26.64, "ms": 63.0, "cmd": "ATCRA7DC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 26.703, "ms": 359.0, "cmd": "1902FF", "resp": "7DC0359028D\r\r>"}
+{"type": "exchange", "t": 27.062, "ms": 63.0, "cmd": "ATSH770", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 27.125, "ms": 62.0, "cmd": "ATCRA778", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 27.187, "ms": 360.0, "cmd": "1902FF", "resp": "77803590209\r\r>"}
+{"type": "exchange", "t": 27.547, "ms": 62.0, "cmd": "ATSH7D2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 27.609, "ms": 47.0, "cmd": "ATCRA7DA", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 27.656, "ms": 375.0, "cmd": "1902FF", "resp": "7DA037F1911\r\r>"}
+{"type": "exchange", "t": 28.031, "ms": 62.0, "cmd": "ATSH7C4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 28.093, "ms": 63.0, "cmd": "ATCRA7CC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 28.156, "ms": 359.0, "cmd": "1902FF", "resp": "7CC035902FF\r\r>"}
+{"type": "exchange", "t": 28.515, "ms": 47.0, "cmd": "ATSH7D0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 28.562, "ms": 63.0, "cmd": "ATCRA7D8", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 28.625, "ms": 359.0, "cmd": "1902FF", "resp": "7D803590289\r\r>"}
+{"type": "exchange", "t": 28.984, "ms": 63.0, "cmd": "ATSH7C7", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 29.047, "ms": 46.0, "cmd": "ATCRA7CF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 29.093, "ms": 375.0, "cmd": "1902FF", "resp": "7CF03590229\r\r>"}
+{"type": "exchange", "t": 29.468, "ms": 63.0, "cmd": "ATSH7A1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 29.531, "ms": 62.0, "cmd": "ATCRA7A9", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 29.593, "ms": 344.0, "cmd": "1902FF", "resp": "7A903590209\r\r>"}
+{"type": "exchange", "t": 29.937, "ms": 78.0, "cmd": "ATSH7DF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 30.015, "ms": 47.0, "cmd": "ATAR", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 30.062, "ms": 375.0, "cmd": "03", "resp": "7EE024300\r7EC024300\r7EA024300\r7EB024300\r\r>"}
+{"type": "exchange", "t": 30.437, "ms": 344.0, "cmd": "07", "resp": "7EE024700\r7EC024700\r7EA024700\r7EB024700\r\r>"}
+{"type": "exchange", "t": 30.781, "ms": 375.0, "cmd": "0A", "resp": "7EE024A00\r7EA024A00\r7EB024A00\r\r>"}
+{"type": "exchange", "t": 31.156, "ms": 344.0, "cmd": "020200", "resp": "7EE054202000000\r7EC054202000000\r7EA054202000000\r7EB054202000000\r\r>"}
+{"type": "event", "t": 31.515, "kind": "diagnostics", "ecus": ["7E4", "7E2", "7E3", "7E5", "744", "7C6", "7A0", "7B3", "7D1", "7D4", "770", "7D2", "7C4", "7D0", "7C7", "7A1"], "dtcs": 0}
+{"type": "exchange", "t": 31.515, "ms": 47.0, "cmd": "ATRV", "resp": "13.7V\r\r>"}
+{"type": "exchange", "t": 31.578, "ms": 359.0, "cmd": "03", "resp": "7EE024300\r7EC024300\r7EA024300\r7EB024300\r\r>"}
+{"type": "exchange", "t": 31.937, "ms": 360.0, "cmd": "07", "resp": "7EE024700\r7EC024700\r7EA024700\r7EB024700\r\r>"}
+{"type": "exchange", "t": 32.297, "ms": 46.0, "cmd": "ATSH7E4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 32.343, "ms": 63.0, "cmd": "ATCRA7EC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 32.406, "ms": 453.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200160F950F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FE\r7EC260000714F00006A\r7EC275200AFADB40001\r7EC288F000000000A76\r\r>"}
+{"type": "exchange", "t": 32.859, "ms": 453.0, "cmd": "220105", "resp": "7EC102E620105FFFB74\r7EC210F012C01012C0E\r7EC220D0D0D0D0D0E1D\r7EC23B7471800005011\r7EC240003E85567AF00\r7EC25B6000000000000\r7EC26000E0E0F0EAAAA\r\r>"}
+{"type": "exchange", "t": 33.875, "ms": 453.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200160F950F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FE\r7EC260000714F00006A\r7EC275200AFADB50001\r7EC288F000000000A76\r\r>"}
+{"type": "exchange", "t": 35.343, "ms": 422.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000D0F950F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FE\r7EC260000714F00006A\r7EC275200AFADB70001\r7EC288F000000000A76\r\r>"}
+{"type": "exchange", "t": 36.781, "ms": 422.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000D0F950F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FE\r7EC260000714F00006A\r7EC275200AFADB80001\r7EC288F000000000A76\r\r>"}
+{"type": "exchange", "t": 38.234, "ms": 453.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200160F950F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FE\r7EC260000714F00006A\r7EC275200AFADBA0001\r7EC288F000000000A76\r\r>"}
+{"type": "exchange", "t": 39.687, "ms": 469.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000D0F950F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FE\r7EC260000714F00006A\r7EC275200AFADBB0001\r7EC288F000000000A6D\r\r>"}
+{"type": "exchange", "t": 41.172, "ms": 453.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000D0F950F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FE\r7EC260000714F00006A\r7EC275200AFADBD0001\r7EC288F000000000A6D\r\r>"}
+{"type": "exchange", "t": 41.625, "ms": 78.0, "cmd": "ATRV", "resp": "13.7V\r\r>"}
+{"type": "exchange", "t": 41.718, "ms": 407.0, "cmd": "220105", "resp": "7EC102E620105FFFB74\r7EC210F012C01012C0E\r7EC220D0D0D0D0E0E1D\r7EC23B7471800005011\r7EC240003E85567AF00\r7EC25B6000000000000\r7EC26000E0E0F0EAAAA\r\r>"}
+{"type": "exchange", "t": 42.625, "ms": 78.0, "cmd": "ATSH7DF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 42.703, "ms": 62.0, "cmd": "ATAR", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 42.765, "ms": 422.0, "cmd": "0902", "resp": "7EC1014490201534732\r7EA10144902014B4E41\r7EC2145562D20424D53\r7EC2220303030303030\r7EA2143543831314652\r7EA2235303030303030\r\r>"}
+{"type": "exchange", "t": 43.218, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 43.265, "ms": 63.0, "cmd": "ATSH700", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 43.328, "ms": 62.0, "cmd": "ATCRA708", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 43.39, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 43.547, "ms": 46.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 43.593, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 43.656, "ms": 62.0, "cmd": "ATSH701", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 43.718, "ms": 63.0, "cmd": "ATCRA709", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 43.781, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 43.937, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 43.984, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 44.047, "ms": 62.0, "cmd": "ATSH702", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 44.109, "ms": 63.0, "cmd": "ATCRA70A", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 44.172, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 44.328, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 44.375, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 44.437, "ms": 63.0, "cmd": "ATSH703", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 44.5, "ms": 62.0, "cmd": "ATCRA70B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 44.562, "ms": 172.0, "cmd": "22F187", "resp": "70B100D62F187383633\r70B214333414F303030\r\r>"}
+{"type": "exchange", "t": 44.734, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 44.797, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 44.859, "ms": 63.0, "cmd": "ATSH704", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 44.922, "ms": 62.0, "cmd": "ATCRA70C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 44.984, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 45.125, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 45.187, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 45.25, "ms": 62.0, "cmd": "ATSH705", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 45.312, "ms": 63.0, "cmd": "ATCRA70D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 45.375, "ms": 172.0, "cmd": "22F187", "resp": "70D100D62F187393239\r70D213030414F303030\r\r>"}
+{"type": "exchange", "t": 45.547, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 45.609, "ms": 94.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 45.703, "ms": 62.0, "cmd": "ATSH706", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 45.765, "ms": 63.0, "cmd": "ATCRA70E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 45.828, "ms": 172.0, "cmd": "22F187", "resp": "70E100E62F187383842\r70E2137302D41543031\r70E2230AAAAAAAAAAAA\r\r>"}
+{"type": "exchange", "t": 46.0, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 46.047, "ms": 78.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 46.125, "ms": 62.0, "cmd": "ATSH707", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 46.187, "ms": 47.0, "cmd": "ATCRA70F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 46.234, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 46.39, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 46.453, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 46.515, "ms": 47.0, "cmd": "ATSH708", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 46.562, "ms": 63.0, "cmd": "ATCRA710", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 46.625, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 46.781, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 46.843, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 46.906, "ms": 47.0, "cmd": "ATSH709", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 46.953, "ms": 62.0, "cmd": "ATCRA711", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 47.015, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 47.172, "ms": 46.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 47.218, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 47.281, "ms": 62.0, "cmd": "ATSH70A", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 47.343, "ms": 63.0, "cmd": "ATCRA712", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 47.406, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 47.562, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 47.625, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 47.687, "ms": 47.0, "cmd": "ATSH70B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 47.734, "ms": 63.0, "cmd": "ATCRA713", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 47.797, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 47.953, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 48.0, "ms": 78.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 48.078, "ms": 47.0, "cmd": "ATSH70C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 48.125, "ms": 62.0, "cmd": "ATCRA714", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 48.187, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 48.343, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 48.406, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 48.453, "ms": 62.0, "cmd": "ATSH70D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 48.515, "ms": 63.0, "cmd": "ATCRA715", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 48.578, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 48.734, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 48.781, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 48.843, "ms": 63.0, "cmd": "ATSH70E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 48.906, "ms": 62.0, "cmd": "ATCRA716", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 48.968, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 49.125, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 49.187, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 49.234, "ms": 63.0, "cmd": "ATSH70F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 49.297, "ms": 62.0, "cmd": "ATCRA717", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 49.359, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 49.5, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 49.578, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 49.625, "ms": 62.0, "cmd": "ATSH710", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 49.687, "ms": 63.0, "cmd": "ATCRA718", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 49.75, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 49.89, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 49.968, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 50.015, "ms": 63.0, "cmd": "ATSH711", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 50.078, "ms": 62.0, "cmd": "ATCRA719", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 50.14, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 50.281, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 50.343, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 50.422, "ms": 46.0, "cmd": "ATSH712", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 50.468, "ms": 47.0, "cmd": "ATCRA71A", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 50.515, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 50.672, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 50.734, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 50.797, "ms": 62.0, "cmd": "ATSH713", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 50.859, "ms": 63.0, "cmd": "ATCRA71B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 50.922, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 51.062, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 51.125, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 51.187, "ms": 63.0, "cmd": "ATSH714", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 51.25, "ms": 93.0, "cmd": "ATCRA71C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 51.343, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 51.484, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 51.547, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 51.609, "ms": 63.0, "cmd": "ATSH715", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 51.672, "ms": 46.0, "cmd": "ATCRA71D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 51.718, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 51.875, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 51.937, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 52.0, "ms": 62.0, "cmd": "ATSH716", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 52.062, "ms": 63.0, "cmd": "ATCRA71E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 52.125, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 52.265, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 52.312, "ms": 78.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 52.39, "ms": 63.0, "cmd": "ATSH717", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 52.453, "ms": 62.0, "cmd": "ATCRA71F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 52.515, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 52.656, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 52.718, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 52.765, "ms": 78.0, "cmd": "ATSH718", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 52.843, "ms": 63.0, "cmd": "ATCRA720", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 52.906, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 53.047, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 53.109, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 53.172, "ms": 62.0, "cmd": "ATSH719", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 53.234, "ms": 63.0, "cmd": "ATCRA721", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 53.297, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 53.437, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 53.5, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 53.562, "ms": 63.0, "cmd": "ATSH71A", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 53.625, "ms": 78.0, "cmd": "ATCRA722", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 53.703, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 53.859, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 53.922, "ms": 46.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 53.968, "ms": 79.0, "cmd": "ATSH71B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 54.047, "ms": 46.0, "cmd": "ATCRA723", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 54.093, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 54.25, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 54.312, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 54.375, "ms": 62.0, "cmd": "ATSH71C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 54.437, "ms": 47.0, "cmd": "ATCRA724", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 54.484, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 54.64, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 54.703, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 54.765, "ms": 63.0, "cmd": "ATSH71D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 54.828, "ms": 47.0, "cmd": "ATCRA725", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 54.875, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 55.031, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 55.093, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 55.156, "ms": 47.0, "cmd": "ATSH71E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 55.203, "ms": 62.0, "cmd": "ATCRA726", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 55.265, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 55.422, "ms": 78.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 55.5, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 55.578, "ms": 47.0, "cmd": "ATSH71F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 55.625, "ms": 62.0, "cmd": "ATCRA727", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 55.687, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 55.843, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 55.89, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 55.953, "ms": 62.0, "cmd": "ATSH720", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 56.015, "ms": 63.0, "cmd": "ATCRA728", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 56.078, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 56.234, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 56.297, "ms": 46.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 56.343, "ms": 94.0, "cmd": "ATSH721", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 56.437, "ms": 47.0, "cmd": "ATCRA729", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 56.484, "ms": 172.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 56.656, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 56.718, "ms": 79.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 56.797, "ms": 62.0, "cmd": "ATSH722", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 56.859, "ms": 63.0, "cmd": "ATCRA72A", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 56.922, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 57.078, "ms": 31.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 57.125, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 57.187, "ms": 63.0, "cmd": "ATSH723", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 57.25, "ms": 62.0, "cmd": "ATCRA72B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 57.312, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 57.453, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 57.515, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 57.578, "ms": 62.0, "cmd": "ATSH724", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 57.64, "ms": 63.0, "cmd": "ATCRA72C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 57.703, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 57.843, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 57.89, "ms": 78.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 57.968, "ms": 63.0, "cmd": "ATSH725", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 58.031, "ms": 47.0, "cmd": "ATCRA72D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 58.078, "ms": 187.0, "cmd": "22F187", "resp": "72D100D62F187393535\r72D213630414F303030\r\r>"}
+{"type": "exchange", "t": 58.265, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 58.328, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 58.39, "ms": 47.0, "cmd": "ATSH726", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 58.437, "ms": 78.0, "cmd": "ATCRA72E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 58.515, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 58.656, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 58.718, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 58.765, "ms": 78.0, "cmd": "ATSH727", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 58.843, "ms": 63.0, "cmd": "ATCRA72F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 58.906, "ms": 172.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 59.078, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 59.14, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 59.203, "ms": 47.0, "cmd": "ATSH728", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 59.25, "ms": 62.0, "cmd": "ATCRA730", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 59.312, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 59.468, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 59.531, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 59.593, "ms": 63.0, "cmd": "ATSH729", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 59.656, "ms": 47.0, "cmd": "ATCRA731", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 59.703, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 59.859, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 59.922, "ms": 46.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 59.968, "ms": 79.0, "cmd": "ATSH72A", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 60.047, "ms": 46.0, "cmd": "ATCRA732", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 60.093, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 60.25, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 60.312, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 60.375, "ms": 47.0, "cmd": "ATSH72B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 60.422, "ms": 62.0, "cmd": "ATCRA733", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 60.484, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 60.64, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 60.687, "ms": 78.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 60.765, "ms": 47.0, "cmd": "ATSH72C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 60.812, "ms": 63.0, "cmd": "ATCRA734", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 60.875, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 61.031, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 61.093, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 61.156, "ms": 47.0, "cmd": "ATSH72D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 61.203, "ms": 62.0, "cmd": "ATCRA735", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 61.265, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 61.422, "ms": 46.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 61.484, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 61.547, "ms": 46.0, "cmd": "ATSH72E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 61.593, "ms": 63.0, "cmd": "ATCRA736", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 61.656, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 61.812, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 61.875, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 61.922, "ms": 62.0, "cmd": "ATSH72F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 61.984, "ms": 63.0, "cmd": "ATCRA737", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 62.047, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 62.203, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 62.25, "ms": 78.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 62.328, "ms": 47.0, "cmd": "ATSH730", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 62.375, "ms": 62.0, "cmd": "ATCRA738", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 62.437, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 62.593, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 62.656, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 62.703, "ms": 62.0, "cmd": "ATSH731", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 62.765, "ms": 63.0, "cmd": "ATCRA739", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 62.828, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 62.984, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 63.031, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 63.093, "ms": 47.0, "cmd": "ATSH732", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 63.14, "ms": 78.0, "cmd": "ATCRA73A", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 63.218, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 63.375, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 63.437, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 63.484, "ms": 63.0, "cmd": "ATSH733", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 63.547, "ms": 62.0, "cmd": "ATCRA73B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 63.609, "ms": 172.0, "cmd": "22F187", "resp": "73B100D62F187333530\r73B21303030454A4230\r\r>"}
+{"type": "exchange", "t": 63.781, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 63.843, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 63.906, "ms": 62.0, "cmd": "ATSH734", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 63.968, "ms": 63.0, "cmd": "ATCRA73C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 64.031, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 64.172, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 64.234, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 64.297, "ms": 62.0, "cmd": "ATSH735", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 64.359, "ms": 63.0, "cmd": "ATCRA73D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 64.422, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 64.578, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 64.625, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 64.687, "ms": 63.0, "cmd": "ATSH736", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 64.75, "ms": 62.0, "cmd": "ATCRA73E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 64.812, "ms": 172.0, "cmd": "22F187", "resp": "73E100D62F187393633\r73E2139304154353230\r\r>"}
+{"type": "exchange", "t": 64.984, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 65.047, "ms": 46.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 65.093, "ms": 63.0, "cmd": "ATSH737", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 65.156, "ms": 78.0, "cmd": "ATCRA73F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 65.234, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 65.375, "ms": 93.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 65.468, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 65.515, "ms": 63.0, "cmd": "ATSH739", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 65.578, "ms": 94.0, "cmd": "ATCRA741", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 65.672, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 65.828, "ms": 94.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 65.922, "ms": 46.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 65.968, "ms": 63.0, "cmd": "ATSH73A", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 66.031, "ms": 62.0, "cmd": "ATCRA742", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 66.093, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 66.25, "ms": 93.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 66.343, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 66.406, "ms": 47.0, "cmd": "ATSH73B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 66.453, "ms": 62.0, "cmd": "ATCRA743", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 66.515, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 66.672, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 66.734, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 66.797, "ms": 46.0, "cmd": "ATSH73C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 66.843, "ms": 63.0, "cmd": "ATCRA744", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 66.906, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 67.062, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 67.125, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 67.172, "ms": 62.0, "cmd": "ATSH73D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 67.234, "ms": 63.0, "cmd": "ATCRA745", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 67.297, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 67.453, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 67.515, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 67.578, "ms": 47.0, "cmd": "ATSH73E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 67.625, "ms": 62.0, "cmd": "ATCRA746", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 67.687, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 67.843, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 67.89, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 67.953, "ms": 62.0, "cmd": "ATSH73F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 68.015, "ms": 63.0, "cmd": "ATCRA747", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 68.078, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 68.218, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 68.281, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 68.343, "ms": 47.0, "cmd": "ATSH740", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 68.39, "ms": 78.0, "cmd": "ATCRA748", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 68.468, "ms": 172.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 68.64, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 68.703, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 68.765, "ms": 63.0, "cmd": "ATSH741", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 68.828, "ms": 47.0, "cmd": "ATCRA749", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 68.875, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 69.031, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 69.093, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 69.156, "ms": 62.0, "cmd": "ATSH742", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 69.218, "ms": 63.0, "cmd": "ATCRA74A", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 69.281, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 69.422, "ms": 78.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 69.5, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 69.547, "ms": 62.0, "cmd": "ATSH743", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 69.609, "ms": 63.0, "cmd": "ATCRA74B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 69.672, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 69.828, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 69.875, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 69.937, "ms": 63.0, "cmd": "ATSH744", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 70.0, "ms": 62.0, "cmd": "ATCRA74C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 70.062, "ms": 203.0, "cmd": "22F187", "resp": "74C100E62F187333530\r74C2130302D30454A42\r74C2230AAAAAAAAAAAA\r\r>"}
+{"type": "exchange", "t": 70.265, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 70.328, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 70.39, "ms": 63.0, "cmd": "ATSH745", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 70.453, "ms": 62.0, "cmd": "ATCRA74D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 70.515, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 70.656, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 70.718, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 70.781, "ms": 62.0, "cmd": "ATSH746", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 70.843, "ms": 47.0, "cmd": "ATCRA74E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 70.89, "ms": 188.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 71.078, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 71.14, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 71.203, "ms": 62.0, "cmd": "ATSH747", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 71.265, "ms": 63.0, "cmd": "ATCRA74F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 71.328, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 71.468, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 71.531, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 71.593, "ms": 47.0, "cmd": "ATSH749", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 71.64, "ms": 63.0, "cmd": "ATCRA751", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 71.703, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 71.859, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 71.922, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 71.984, "ms": 47.0, "cmd": "ATSH74A", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 72.031, "ms": 62.0, "cmd": "ATCRA752", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 72.093, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 72.25, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 72.312, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 72.375, "ms": 47.0, "cmd": "ATSH74B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 72.422, "ms": 62.0, "cmd": "ATCRA753", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 72.484, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 72.64, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 72.687, "ms": 78.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 72.765, "ms": 63.0, "cmd": "ATSH74D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 72.828, "ms": 47.0, "cmd": "ATCRA755", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 72.875, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 73.031, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 73.093, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 73.14, "ms": 63.0, "cmd": "ATSH74E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 73.203, "ms": 62.0, "cmd": "ATCRA756", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 73.265, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 73.422, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 73.484, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 73.547, "ms": 46.0, "cmd": "ATSH74F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 73.593, "ms": 63.0, "cmd": "ATCRA757", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 73.656, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 73.812, "ms": 94.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 73.906, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 73.953, "ms": 62.0, "cmd": "ATSH750", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 74.015, "ms": 63.0, "cmd": "ATCRA758", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 74.078, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 74.234, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 74.297, "ms": 46.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 74.343, "ms": 63.0, "cmd": "ATSH751", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 74.406, "ms": 62.0, "cmd": "ATCRA759", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 74.468, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 74.625, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 74.672, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 74.734, "ms": 63.0, "cmd": "ATSH752", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 74.797, "ms": 62.0, "cmd": "ATCRA75A", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 74.859, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 75.015, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 75.078, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 75.125, "ms": 62.0, "cmd": "ATSH753", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 75.187, "ms": 63.0, "cmd": "ATCRA75B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 75.25, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 75.406, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 75.453, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 75.515, "ms": 63.0, "cmd": "ATSH754", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 75.578, "ms": 62.0, "cmd": "ATCRA75C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 75.64, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 75.797, "ms": 46.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 75.843, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 75.906, "ms": 62.0, "cmd": "ATSH755", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 75.968, "ms": 63.0, "cmd": "ATCRA75D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 76.031, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 76.172, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 76.234, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 76.312, "ms": 47.0, "cmd": "ATSH756", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 76.359, "ms": 63.0, "cmd": "ATCRA75E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 76.422, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 76.578, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 76.625, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 76.687, "ms": 63.0, "cmd": "ATSH757", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 76.75, "ms": 62.0, "cmd": "ATCRA75F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 76.812, "ms": 172.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 76.984, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 77.047, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 77.109, "ms": 63.0, "cmd": "ATSH758", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 77.172, "ms": 46.0, "cmd": "ATCRA760", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 77.218, "ms": 188.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 77.406, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 77.468, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 77.531, "ms": 62.0, "cmd": "ATSH759", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 77.593, "ms": 63.0, "cmd": "ATCRA761", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 77.656, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 77.797, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 77.859, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 77.906, "ms": 78.0, "cmd": "ATSH75A", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 77.984, "ms": 47.0, "cmd": "ATCRA762", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 78.031, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 78.187, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 78.25, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 78.312, "ms": 63.0, "cmd": "ATSH75B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 78.375, "ms": 62.0, "cmd": "ATCRA763", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 78.437, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 78.578, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 78.625, "ms": 78.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 78.703, "ms": 62.0, "cmd": "ATSH75C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 78.765, "ms": 63.0, "cmd": "ATCRA764", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 78.828, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 78.968, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 79.031, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 79.093, "ms": 63.0, "cmd": "ATSH75D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 79.156, "ms": 47.0, "cmd": "ATCRA765", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 79.203, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 79.359, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 79.422, "ms": 46.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 79.468, "ms": 79.0, "cmd": "ATSH75E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 79.547, "ms": 62.0, "cmd": "ATCRA766", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 79.609, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 79.75, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 79.812, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 79.875, "ms": 47.0, "cmd": "ATSH75F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 79.922, "ms": 62.0, "cmd": "ATCRA767", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 79.984, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 80.14, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 80.203, "ms": 94.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 80.297, "ms": 46.0, "cmd": "ATSH760", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 80.343, "ms": 63.0, "cmd": "ATCRA768", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 80.422, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 80.562, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 80.625, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 80.672, "ms": 62.0, "cmd": "ATSH761", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 80.734, "ms": 63.0, "cmd": "ATCRA769", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 80.797, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 80.953, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 81.015, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 81.078, "ms": 47.0, "cmd": "ATSH762", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 81.125, "ms": 62.0, "cmd": "ATCRA76A", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 81.187, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 81.343, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 81.39, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 81.453, "ms": 62.0, "cmd": "ATSH763", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 81.515, "ms": 63.0, "cmd": "ATCRA76B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 81.578, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 81.734, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 81.781, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 81.843, "ms": 63.0, "cmd": "ATSH764", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 81.906, "ms": 62.0, "cmd": "ATCRA76C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 81.968, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 82.125, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 82.172, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 82.234, "ms": 63.0, "cmd": "ATSH765", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 82.297, "ms": 62.0, "cmd": "ATCRA76D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 82.359, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 82.5, "ms": 78.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 82.578, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 82.625, "ms": 62.0, "cmd": "ATSH766", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 82.687, "ms": 63.0, "cmd": "ATCRA76E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 82.75, "ms": 187.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 82.937, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 82.984, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 83.047, "ms": 62.0, "cmd": "ATSH767", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 83.109, "ms": 63.0, "cmd": "ATCRA76F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 83.172, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 83.328, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 83.39, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 83.437, "ms": 63.0, "cmd": "ATSH768", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 83.5, "ms": 62.0, "cmd": "ATCRA770", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 83.562, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 83.703, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 83.765, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 83.828, "ms": 62.0, "cmd": "ATSH769", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 83.89, "ms": 63.0, "cmd": "ATCRA771", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 83.953, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 84.093, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 84.156, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 84.218, "ms": 47.0, "cmd": "ATSH76A", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 84.265, "ms": 78.0, "cmd": "ATCRA772", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 84.343, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 84.484, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 84.547, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 84.609, "ms": 63.0, "cmd": "ATSH76B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 84.672, "ms": 62.0, "cmd": "ATCRA773", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 84.734, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 84.875, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 84.937, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 85.0, "ms": 62.0, "cmd": "ATSH76C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 85.062, "ms": 63.0, "cmd": "ATCRA774", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 85.125, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 85.265, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 85.328, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 85.39, "ms": 47.0, "cmd": "ATSH76D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 85.437, "ms": 78.0, "cmd": "ATCRA775", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 85.515, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 85.656, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 85.718, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 85.781, "ms": 62.0, "cmd": "ATSH76E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 85.843, "ms": 47.0, "cmd": "ATCRA776", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 85.89, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 86.047, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 86.109, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 86.172, "ms": 62.0, "cmd": "ATSH76F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 86.234, "ms": 63.0, "cmd": "ATCRA777", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 86.297, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 86.437, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 86.5, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 86.562, "ms": 63.0, "cmd": "ATSH770", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 86.625, "ms": 47.0, "cmd": "ATCRA778", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 86.672, "ms": 187.0, "cmd": "22F187", "resp": "778100D62F187393139\r778213530414F313231\r\r>"}
+{"type": "exchange", "t": 86.859, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 86.922, "ms": 46.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 86.968, "ms": 63.0, "cmd": "ATSH771", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 87.031, "ms": 62.0, "cmd": "ATCRA779", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 87.093, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 87.25, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 87.312, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 87.375, "ms": 47.0, "cmd": "ATSH772", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 87.422, "ms": 62.0, "cmd": "ATCRA77A", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 87.484, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 87.625, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 87.687, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 87.765, "ms": 63.0, "cmd": "ATSH773", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 87.828, "ms": 47.0, "cmd": "ATCRA77B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 87.875, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 88.031, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 88.078, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 88.14, "ms": 63.0, "cmd": "ATSH774", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 88.203, "ms": 62.0, "cmd": "ATCRA77C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 88.265, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 88.422, "ms": 46.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 88.468, "ms": 79.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 88.547, "ms": 46.0, "cmd": "ATSH775", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 88.609, "ms": 47.0, "cmd": "ATCRA77D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 88.656, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 88.812, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 88.875, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 88.937, "ms": 47.0, "cmd": "ATSH776", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 88.984, "ms": 63.0, "cmd": "ATCRA77E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 89.047, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 89.187, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 89.25, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 89.312, "ms": 63.0, "cmd": "ATSH777", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 89.375, "ms": 62.0, "cmd": "ATCRA77F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 89.437, "ms": 156.0, "cmd": "22F187", "resp": "77F100D62F187383138\r77F2137304154313030\r\r>"}
+{"type": "exchange", "t": 89.593, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 89.656, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 89.703, "ms": 62.0, "cmd": "ATSH779", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 89.765, "ms": 63.0, "cmd": "ATCRA781", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 89.828, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 89.968, "ms": 79.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 90.047, "ms": 46.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 90.093, "ms": 63.0, "cmd": "ATSH77A", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 90.156, "ms": 62.0, "cmd": "ATCRA782", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 90.218, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 90.375, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 90.422, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 90.484, "ms": 63.0, "cmd": "ATSH77B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 90.547, "ms": 62.0, "cmd": "ATCRA783", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 90.609, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 90.765, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 90.828, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 90.875, "ms": 62.0, "cmd": "ATSH77C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 90.937, "ms": 47.0, "cmd": "ATCRA784", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 90.984, "ms": 172.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 91.156, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 91.203, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 91.265, "ms": 63.0, "cmd": "ATSH77D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 91.328, "ms": 62.0, "cmd": "ATCRA785", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 91.39, "ms": 172.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 91.562, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 91.625, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 91.687, "ms": 63.0, "cmd": "ATSH77E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 91.75, "ms": 62.0, "cmd": "ATCRA786", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 91.812, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 91.953, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 92.015, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 92.078, "ms": 62.0, "cmd": "ATSH77F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 92.14, "ms": 63.0, "cmd": "ATCRA787", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 92.203, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 92.359, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 92.406, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 92.468, "ms": 63.0, "cmd": "ATSH780", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 92.531, "ms": 62.0, "cmd": "ATCRA788", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 92.593, "ms": 172.0, "cmd": "22F187", "resp": "788100D62F187393635\r788213630414F353530\r\r>"}
+{"type": "exchange", "t": 92.765, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 92.828, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 92.89, "ms": 94.0, "cmd": "ATSH781", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 92.984, "ms": 63.0, "cmd": "ATCRA789", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 93.047, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 93.187, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 93.25, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 93.312, "ms": 63.0, "cmd": "ATSH782", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 93.375, "ms": 47.0, "cmd": "ATCRA78A", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 93.422, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 93.578, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 93.64, "ms": 94.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 93.734, "ms": 47.0, "cmd": "ATSH783", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 93.781, "ms": 62.0, "cmd": "ATCRA78B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 93.843, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 94.0, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 94.062, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 94.125, "ms": 47.0, "cmd": "ATSH784", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 94.172, "ms": 62.0, "cmd": "ATCRA78C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 94.234, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 94.39, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 94.453, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 94.515, "ms": 63.0, "cmd": "ATSH785", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 94.578, "ms": 78.0, "cmd": "ATCRA78D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 94.656, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 94.797, "ms": 78.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 94.875, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 94.922, "ms": 62.0, "cmd": "ATSH786", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 94.984, "ms": 63.0, "cmd": "ATCRA78E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 95.047, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 95.203, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 95.265, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 95.312, "ms": 63.0, "cmd": "ATSH787", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 95.375, "ms": 62.0, "cmd": "ATCRA78F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 95.437, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 95.593, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 95.656, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 95.703, "ms": 62.0, "cmd": "ATSH788", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 95.765, "ms": 47.0, "cmd": "ATCRA790", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 95.812, "ms": 172.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 95.984, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 96.047, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 96.109, "ms": 78.0, "cmd": "ATSH789", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 96.187, "ms": 63.0, "cmd": "ATCRA791", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 96.25, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 96.406, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 96.468, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 96.515, "ms": 63.0, "cmd": "ATSH78A", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 96.578, "ms": 62.0, "cmd": "ATCRA792", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 96.64, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 96.797, "ms": 46.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 96.843, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 96.906, "ms": 62.0, "cmd": "ATSH78B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 96.968, "ms": 47.0, "cmd": "ATCRA793", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 97.015, "ms": 172.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 97.187, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 97.234, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 97.297, "ms": 62.0, "cmd": "ATSH78C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 97.359, "ms": 63.0, "cmd": "ATCRA794", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 97.422, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 97.578, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 97.625, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 97.687, "ms": 63.0, "cmd": "ATSH78D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 97.75, "ms": 62.0, "cmd": "ATCRA795", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 97.812, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 97.953, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 98.015, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 98.078, "ms": 62.0, "cmd": "ATSH78E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 98.14, "ms": 47.0, "cmd": "ATCRA796", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 98.187, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 98.343, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 98.406, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 98.468, "ms": 63.0, "cmd": "ATSH78F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 98.531, "ms": 62.0, "cmd": "ATCRA797", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 98.593, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 98.734, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 98.797, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 98.859, "ms": 63.0, "cmd": "ATSH790", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 98.922, "ms": 62.0, "cmd": "ATCRA798", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 98.984, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 99.125, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 99.187, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 99.25, "ms": 78.0, "cmd": "ATSH791", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 99.328, "ms": 78.0, "cmd": "ATCRA799", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 99.406, "ms": 125.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 99.531, "ms": 78.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 99.609, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 99.672, "ms": 78.0, "cmd": "ATSH792", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 99.75, "ms": 78.0, "cmd": "ATCRA79A", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 99.828, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 99.968, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 100.031, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 100.093, "ms": 47.0, "cmd": "ATSH793", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 100.14, "ms": 63.0, "cmd": "ATCRA79B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 100.203, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 100.343, "ms": 79.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 100.422, "ms": 46.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 100.468, "ms": 63.0, "cmd": "ATSH794", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 100.531, "ms": 62.0, "cmd": "ATCRA79C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 100.593, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 100.75, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 100.812, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 100.875, "ms": 47.0, "cmd": "ATSH795", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 100.922, "ms": 62.0, "cmd": "ATCRA79D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 100.984, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 101.14, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 101.203, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 101.265, "ms": 63.0, "cmd": "ATSH796", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 101.328, "ms": 47.0, "cmd": "ATCRA79E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 101.375, "ms": 187.0, "cmd": "22F187", "resp": "79E100D62F187393932\r79E2134304154333030\r\r>"}
+{"type": "exchange", "t": 101.562, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 101.625, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 101.672, "ms": 62.0, "cmd": "ATSH797", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 101.734, "ms": 63.0, "cmd": "ATCRA79F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 101.797, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 101.953, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 102.0, "ms": 78.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 102.078, "ms": 47.0, "cmd": "ATSH798", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 102.125, "ms": 62.0, "cmd": "ATCRA7A0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 102.187, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 102.343, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 102.406, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 102.468, "ms": 47.0, "cmd": "ATSH799", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 102.515, "ms": 63.0, "cmd": "ATCRA7A1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 102.578, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 102.718, "ms": 79.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 102.797, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 102.859, "ms": 47.0, "cmd": "ATSH79A", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 102.906, "ms": 62.0, "cmd": "ATCRA7A2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 102.968, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 103.125, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 103.187, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 103.234, "ms": 63.0, "cmd": "ATSH79B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 103.297, "ms": 62.0, "cmd": "ATCRA7A3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 103.359, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 103.515, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 103.578, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 103.64, "ms": 47.0, "cmd": "ATSH79C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 103.687, "ms": 47.0, "cmd": "ATCRA7A4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 103.75, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 103.906, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 103.953, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 104.015, "ms": 63.0, "cmd": "ATSH79D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 104.078, "ms": 62.0, "cmd": "ATCRA7A5", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 104.14, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 104.281, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 104.343, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 104.406, "ms": 62.0, "cmd": "ATSH79E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 104.468, "ms": 63.0, "cmd": "ATCRA7A6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 104.531, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 104.687, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 104.734, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 104.797, "ms": 62.0, "cmd": "ATSH79F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 104.859, "ms": 63.0, "cmd": "ATCRA7A7", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 104.922, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 105.062, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 105.125, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 105.187, "ms": 63.0, "cmd": "ATSH7A0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 105.25, "ms": 62.0, "cmd": "ATCRA7A8", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 105.312, "ms": 188.0, "cmd": "22F187", "resp": "7A8100D62F187393534\r7A8213030414F303230\r\r>"}
+{"type": "exchange", "t": 105.5, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 105.547, "ms": 46.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 105.609, "ms": 63.0, "cmd": "ATSH7A1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 105.672, "ms": 62.0, "cmd": "ATCRA7A9", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 105.734, "ms": 203.0, "cmd": "22F187", "resp": "7A9101062F187393335\r7A92137314154333530\r7A922000000AAAAAAAA\r\r>"}
+{"type": "exchange", "t": 105.937, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 106.0, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 106.062, "ms": 63.0, "cmd": "ATSH7A2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 106.125, "ms": 62.0, "cmd": "ATCRA7AA", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 106.187, "ms": 172.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 106.359, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 106.422, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 106.484, "ms": 63.0, "cmd": "ATSH7A3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 106.547, "ms": 46.0, "cmd": "ATCRA7AB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 106.593, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 106.75, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 106.797, "ms": 78.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 106.875, "ms": 78.0, "cmd": "ATSH7A4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 106.953, "ms": 62.0, "cmd": "ATCRA7AC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 107.015, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 107.172, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 107.234, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 107.297, "ms": 46.0, "cmd": "ATSH7A5", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 107.343, "ms": 63.0, "cmd": "ATCRA7AD", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 107.406, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 107.562, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 107.625, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 107.672, "ms": 62.0, "cmd": "ATSH7A6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 107.734, "ms": 63.0, "cmd": "ATCRA7AE", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 107.797, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 107.953, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 108.015, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 108.078, "ms": 47.0, "cmd": "ATSH7A7", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 108.125, "ms": 62.0, "cmd": "ATCRA7AF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 108.187, "ms": 188.0, "cmd": "22F187", "resp": "7AF100D62F187393637\r7AF2130304356393930\r\r>"}
+{"type": "exchange", "t": 108.375, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 108.422, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 108.484, "ms": 63.0, "cmd": "ATSH7AA", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 108.547, "ms": 62.0, "cmd": "ATCRA7B2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 108.609, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 108.75, "ms": 78.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 108.828, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 108.875, "ms": 62.0, "cmd": "ATSH7AB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 108.937, "ms": 47.0, "cmd": "ATCRA7B3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 108.984, "ms": 172.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 109.156, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 109.203, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 109.265, "ms": 63.0, "cmd": "ATSH7AC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 109.328, "ms": 62.0, "cmd": "ATCRA7B4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 109.39, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 109.547, "ms": 46.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 109.593, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 109.656, "ms": 62.0, "cmd": "ATSH7AF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 109.718, "ms": 63.0, "cmd": "ATCRA7B7", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 109.781, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 109.937, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 110.0, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 110.047, "ms": 62.0, "cmd": "ATSH7B0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 110.109, "ms": 63.0, "cmd": "ATCRA7B8", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 110.172, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 110.328, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 110.375, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 110.453, "ms": 31.0, "cmd": "ATSH7B1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 110.484, "ms": 78.0, "cmd": "ATCRA7B9", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 110.562, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 110.703, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 110.765, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 110.828, "ms": 62.0, "cmd": "ATSH7B2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 110.89, "ms": 63.0, "cmd": "ATCRA7BA", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 110.953, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 111.093, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 111.156, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 111.218, "ms": 63.0, "cmd": "ATSH7B3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 111.281, "ms": 62.0, "cmd": "ATCRA7BB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 111.343, "ms": 172.0, "cmd": "22F187", "resp": "7BB100D62F187393732\r7BB213535414F313030\r\r>"}
+{"type": "exchange", "t": 111.515, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 111.578, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 111.64, "ms": 47.0, "cmd": "ATSH7B4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 111.687, "ms": 78.0, "cmd": "ATCRA7BC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 111.765, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 111.906, "ms": 94.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 112.0, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 112.062, "ms": 63.0, "cmd": "ATSH7B5", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 112.125, "ms": 47.0, "cmd": "ATCRA7BD", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 112.172, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 112.328, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 112.39, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 112.453, "ms": 47.0, "cmd": "ATSH7B6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 112.5, "ms": 78.0, "cmd": "ATCRA7BE", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 112.578, "ms": 203.0, "cmd": "22F187", "resp": "7BE100E62F187343637\r7BE2157302D43563130\r7BE2230AAAAAAAAAAAA\r\r>"}
+{"type": "exchange", "t": 112.781, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 112.843, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 112.906, "ms": 47.0, "cmd": "ATSH7B7", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 112.953, "ms": 62.0, "cmd": "ATCRA7BF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 113.015, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 113.172, "ms": 46.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 113.218, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 113.281, "ms": 62.0, "cmd": "ATSH7B8", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 113.343, "ms": 63.0, "cmd": "ATCRA7C0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 113.406, "ms": 187.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 113.593, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 113.656, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 113.703, "ms": 62.0, "cmd": "ATSH7B9", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 113.765, "ms": 63.0, "cmd": "ATCRA7C1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 113.828, "ms": 187.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 114.015, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 114.078, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 114.125, "ms": 62.0, "cmd": "ATSH7BA", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 114.187, "ms": 63.0, "cmd": "ATCRA7C2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 114.25, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 114.406, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 114.453, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 114.515, "ms": 63.0, "cmd": "ATSH7BC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 114.578, "ms": 94.0, "cmd": "ATCRA7C4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 114.672, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 114.828, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 114.875, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 114.937, "ms": 63.0, "cmd": "ATSH7BD", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 115.0, "ms": 62.0, "cmd": "ATCRA7C5", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 115.062, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 115.203, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 115.265, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 115.328, "ms": 62.0, "cmd": "ATSH7BE", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 115.39, "ms": 63.0, "cmd": "ATCRA7C6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 115.453, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 115.593, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 115.656, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 115.718, "ms": 47.0, "cmd": "ATSH7C0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 115.765, "ms": 78.0, "cmd": "ATCRA7C8", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 115.843, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 115.984, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 116.047, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 116.109, "ms": 63.0, "cmd": "ATSH7C1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 116.172, "ms": 46.0, "cmd": "ATCRA7C9", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 116.218, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 116.375, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 116.437, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 116.5, "ms": 47.0, "cmd": "ATSH7C2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 116.547, "ms": 78.0, "cmd": "ATCRA7CA", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 116.625, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 116.765, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 116.828, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 116.89, "ms": 63.0, "cmd": "ATSH7C3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 116.953, "ms": 62.0, "cmd": "ATCRA7CB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 117.015, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 117.156, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 117.218, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 117.281, "ms": 62.0, "cmd": "ATSH7C4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 117.343, "ms": 63.0, "cmd": "ATCRA7CC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 117.406, "ms": 172.0, "cmd": "22F187", "resp": "7CC100D62F187393932\r7CC2131314154313030\r\r>"}
+{"type": "exchange", "t": 117.578, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 117.64, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 117.687, "ms": 78.0, "cmd": "ATSH7C5", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 117.765, "ms": 63.0, "cmd": "ATCRA7CD", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 117.828, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 117.968, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 118.031, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 118.093, "ms": 63.0, "cmd": "ATSH7C6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 118.156, "ms": 47.0, "cmd": "ATCRA7CE", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 118.203, "ms": 187.0, "cmd": "22F187", "resp": "7CE100D62F187393430\r7CE213133414F303031\r\r>"}
+{"type": "exchange", "t": 118.39, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 118.453, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 118.515, "ms": 47.0, "cmd": "ATSH7C7", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 118.578, "ms": 47.0, "cmd": "ATCRA7CF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 118.625, "ms": 187.0, "cmd": "22F187", "resp": "7CF100D62F187393635\r7CF213130414F303030\r\r>"}
+{"type": "exchange", "t": 118.812, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 118.875, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 118.922, "ms": 62.0, "cmd": "ATSH7C8", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 118.984, "ms": 63.0, "cmd": "ATCRA7D0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 119.047, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 119.203, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 119.265, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 119.328, "ms": 47.0, "cmd": "ATSH7C9", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 119.375, "ms": 62.0, "cmd": "ATCRA7D1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 119.437, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 119.593, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 119.656, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 119.718, "ms": 47.0, "cmd": "ATSH7CA", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 119.765, "ms": 63.0, "cmd": "ATCRA7D2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 119.828, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 119.984, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 120.047, "ms": 46.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 120.093, "ms": 63.0, "cmd": "ATSH7CB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 120.156, "ms": 62.0, "cmd": "ATCRA7D3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 120.218, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 120.375, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 120.437, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 120.484, "ms": 63.0, "cmd": "ATSH7D0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 120.547, "ms": 62.0, "cmd": "ATCRA7D8", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 120.609, "ms": 188.0, "cmd": "22F187", "resp": "7D8100D62F187393931\r7D82131304154303030\r\r>"}
+{"type": "exchange", "t": 120.797, "ms": 46.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 120.843, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 120.906, "ms": 62.0, "cmd": "ATSH7D1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 120.968, "ms": 63.0, "cmd": "ATCRA7D9", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 121.031, "ms": 141.0, "cmd": "22F187", "resp": "7D9100D62F187353835\r7D9213030414F303530\r\r>"}
+{"type": "exchange", "t": 121.172, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 121.234, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 121.297, "ms": 62.0, "cmd": "ATSH7D2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 121.359, "ms": 63.0, "cmd": "ATCRA7DA", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 121.422, "ms": 156.0, "cmd": "22F187", "resp": "7DA100D62F187393539\r7DA213130414F313130\r\r>"}
+{"type": "exchange", "t": 121.578, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 121.625, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 121.687, "ms": 63.0, "cmd": "ATSH7D3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 121.75, "ms": 62.0, "cmd": "ATCRA7DB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 121.812, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 121.953, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 122.015, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 122.078, "ms": 62.0, "cmd": "ATSH7D4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 122.14, "ms": 63.0, "cmd": "ATCRA7DC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 122.203, "ms": 172.0, "cmd": "22F187", "resp": "7DC100E62F187353633\r7DC213130414F303030\r7DC2200AAAAAAAAAAAA\r\r>"}
+{"type": "exchange", "t": 122.375, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 122.437, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 122.5, "ms": 47.0, "cmd": "ATSH7D5", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 122.547, "ms": 78.0, "cmd": "ATCRA7DD", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 122.625, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 122.765, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 122.828, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 122.89, "ms": 47.0, "cmd": "ATSH7D6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 122.937, "ms": 63.0, "cmd": "ATCRA7DE", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 123.0, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 123.156, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 123.218, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 123.281, "ms": 62.0, "cmd": "ATSH7D7", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 123.343, "ms": 63.0, "cmd": "ATCRA7DF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 123.406, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 123.547, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 123.609, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 123.672, "ms": 62.0, "cmd": "ATSH7DB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 123.734, "ms": 63.0, "cmd": "ATCRA7E3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 123.797, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 123.937, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 124.0, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 124.047, "ms": 78.0, "cmd": "ATSH7DD", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 124.125, "ms": 47.0, "cmd": "ATCRA7E5", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 124.172, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 124.328, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 124.39, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 124.453, "ms": 62.0, "cmd": "ATSH7E0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 124.515, "ms": 47.0, "cmd": "ATCRA7E8", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 124.578, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 124.718, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 124.781, "ms": 94.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 124.875, "ms": 62.0, "cmd": "ATSH7E1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 124.937, "ms": 47.0, "cmd": "ATCRA7E9", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 124.984, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 125.125, "ms": 78.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 125.203, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 125.265, "ms": 63.0, "cmd": "ATSH7E2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 125.328, "ms": 47.0, "cmd": "ATCRA7EA", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 125.375, "ms": 218.0, "cmd": "22F187", "resp": "7EA100D62F187333937\r7EA2135313045534531\r\r>"}
+{"type": "exchange", "t": 125.593, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 125.656, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 125.703, "ms": 62.0, "cmd": "ATSH7E3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 125.765, "ms": 63.0, "cmd": "ATCRA7EB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 125.828, "ms": 219.0, "cmd": "22F187", "resp": "7EB100E62F187333636\r7EB2130312D30454A41\r7EB2231AAAAAAAAAAAA\r\r>"}
+{"type": "exchange", "t": 126.047, "ms": 46.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 126.093, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 126.156, "ms": 62.0, "cmd": "ATSH7E4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 126.218, "ms": 63.0, "cmd": "ATCRA7EC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 126.281, "ms": 187.0, "cmd": "22F187", "resp": "7EC100D62F187333735\r7EC214130414F303530\r\r>"}
+{"type": "exchange", "t": 126.468, "ms": 47.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 126.515, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 126.578, "ms": 62.0, "cmd": "ATSH7E5", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 126.64, "ms": 63.0, "cmd": "ATCRA7ED", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 126.703, "ms": 172.0, "cmd": "22F187", "resp": "7ED100D62F187333634\r7ED21303130454A4131\r\r>"}
+{"type": "exchange", "t": 126.875, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 126.937, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 127.0, "ms": 62.0, "cmd": "ATSH7E6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 127.062, "ms": 63.0, "cmd": "ATCRA7EE", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 127.125, "ms": 172.0, "cmd": "22F187", "resp": "7EE100F62F187414F33\r7EE2136303330303031\r7EE220000AAAAAAAAAA\r\r>"}
+{"type": "exchange", "t": 127.297, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 127.359, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 127.422, "ms": 62.0, "cmd": "ATSH7E7", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 127.484, "ms": 63.0, "cmd": "ATCRA7EF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 127.547, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 127.687, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 127.75, "ms": 47.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 127.797, "ms": 78.0, "cmd": "ATSH7F0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 127.875, "ms": 62.0, "cmd": "ATCRA7F8", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 127.937, "ms": 141.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 128.078, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 128.14, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 128.203, "ms": 47.0, "cmd": "ATSH7F1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 128.25, "ms": 78.0, "cmd": "ATCRA7F9", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 128.328, "ms": 140.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 128.468, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 128.531, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 128.593, "ms": 47.0, "cmd": "ATSH7F2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 128.64, "ms": 63.0, "cmd": "ATCRA7FA", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 128.703, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 128.859, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 128.922, "ms": 46.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 128.968, "ms": 63.0, "cmd": "ATSH7F3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 129.031, "ms": 62.0, "cmd": "ATCRA7FB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 129.093, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 129.25, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 129.312, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 129.375, "ms": 47.0, "cmd": "ATSH7F4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 129.422, "ms": 62.0, "cmd": "ATCRA7FC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 129.484, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 129.64, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 129.703, "ms": 62.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 129.765, "ms": 47.0, "cmd": "ATSH7F5", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 129.828, "ms": 47.0, "cmd": "ATCRA7FD", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 129.875, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 130.031, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 130.093, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 130.156, "ms": 47.0, "cmd": "ATSH7F6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 130.203, "ms": 62.0, "cmd": "ATCRA7FE", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 130.265, "ms": 157.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 130.422, "ms": 62.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 130.484, "ms": 63.0, "cmd": "ATST19", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 130.547, "ms": 46.0, "cmd": "ATSH7F7", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 130.593, "ms": 63.0, "cmd": "ATCRA7FF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 130.656, "ms": 156.0, "cmd": "22F187", "resp": "NO DATA\r\r>"}
+{"type": "exchange", "t": 130.812, "ms": 63.0, "cmd": "ATST4B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 130.875, "ms": 62.0, "cmd": "ATSH703", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 130.937, "ms": 63.0, "cmd": "ATCRA70B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 131.0, "ms": 343.0, "cmd": "22F189", "resp": "70B037F2231\r\r>"}
+{"type": "exchange", "t": 131.343, "ms": 360.0, "cmd": "22F191", "resp": "70B0662F191313030\r\r>"}
+{"type": "exchange", "t": 131.703, "ms": 375.0, "cmd": "22F197", "resp": "70B037F2231\r\r>"}
+{"type": "exchange", "t": 132.078, "ms": 47.0, "cmd": "ATSH705", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 132.125, "ms": 93.0, "cmd": "ATCRA70D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 132.218, "ms": 360.0, "cmd": "22F189", "resp": "70D0662F189303136\r\r>"}
+{"type": "exchange", "t": 132.578, "ms": 359.0, "cmd": "22F191", "resp": "70D0762F191312E3030\r\r>"}
+{"type": "exchange", "t": 132.937, "ms": 360.0, "cmd": "22F197", "resp": "70D037F2231\r\r>"}
+{"type": "exchange", "t": 133.297, "ms": 62.0, "cmd": "ATSH706", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 133.359, "ms": 63.0, "cmd": "ATCRA70E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 133.422, "ms": 359.0, "cmd": "22F189", "resp": "70E037F2231\r\r>"}
+{"type": "exchange", "t": 133.781, "ms": 344.0, "cmd": "22F191", "resp": "70E0762F191312E3031\r\r>"}
+{"type": "exchange", "t": 134.125, "ms": 375.0, "cmd": "22F197", "resp": "70E037F2231\r\r>"}
+{"type": "exchange", "t": 134.5, "ms": 62.0, "cmd": "ATSH725", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 134.562, "ms": 47.0, "cmd": "ATCRA72D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 134.625, "ms": 359.0, "cmd": "22F189", "resp": "72D037F2231\r\r>"}
+{"type": "exchange", "t": 134.984, "ms": 359.0, "cmd": "22F191", "resp": "72D0762F191312E3030\r\r>"}
+{"type": "exchange", "t": 135.343, "ms": 360.0, "cmd": "22F197", "resp": "72D037F2231\r\r>"}
+{"type": "exchange", "t": 135.703, "ms": 62.0, "cmd": "ATSH733", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 135.765, "ms": 63.0, "cmd": "ATCRA73B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 135.828, "ms": 359.0, "cmd": "22F189", "resp": "73B037F2231\r\r>"}
+{"type": "exchange", "t": 136.187, "ms": 344.0, "cmd": "22F191", "resp": "73B037F2231\r\r>"}
+{"type": "exchange", "t": 136.531, "ms": 375.0, "cmd": "22F197", "resp": "73B037F2231\r\r>"}
+{"type": "exchange", "t": 136.906, "ms": 62.0, "cmd": "ATSH736", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 136.968, "ms": 47.0, "cmd": "ATCRA73E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 137.031, "ms": 344.0, "cmd": "22F189", "resp": "73E0762F18931303030\r\r>"}
+{"type": "exchange", "t": 137.375, "ms": 359.0, "cmd": "22F191", "resp": "73E0662F191313030\r\r>"}
+{"type": "exchange", "t": 137.734, "ms": 359.0, "cmd": "22F197", "resp": "73E037F2231\r\r>"}
+{"type": "exchange", "t": 138.093, "ms": 63.0, "cmd": "ATSH744", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 138.156, "ms": 62.0, "cmd": "ATCRA74C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 138.218, "ms": 360.0, "cmd": "22F189", "resp": "74C037F2212\r\r>"}
+{"type": "exchange", "t": 138.578, "ms": 422.0, "cmd": "22F191", "resp": "74C100E62F191333530\r74C2130302D30454A42\r74C2230AAAAAAAAAAAA\r\r>"}
+{"type": "exchange", "t": 139.0, "ms": 390.0, "cmd": "22F197", "resp": "74C0762F19756434D53\r\r>"}
+{"type": "exchange", "t": 139.39, "ms": 63.0, "cmd": "ATSH770", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 139.453, "ms": 62.0, "cmd": "ATCRA778", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 139.515, "ms": 375.0, "cmd": "22F189", "resp": "778101462F189003139\r778213530414F313231\r7782200000000000000\r\r>"}
+{"type": "exchange", "t": 139.89, "ms": 360.0, "cmd": "22F191", "resp": "7780662F191363130\r\r>"}
+{"type": "exchange", "t": 140.25, "ms": 406.0, "cmd": "22F197", "resp": "7780662F197494355\r\r>"}
+{"type": "exchange", "t": 140.656, "ms": 47.0, "cmd": "ATSH777", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 140.703, "ms": 62.0, "cmd": "ATCRA77F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 140.765, "ms": 360.0, "cmd": "22F189", "resp": "77F0662F189313034\r\r>"}
+{"type": "exchange", "t": 141.125, "ms": 375.0, "cmd": "22F191", "resp": "77F0662F191313031\r\r>"}
+{"type": "exchange", "t": 141.5, "ms": 359.0, "cmd": "22F197", "resp": "77F037F2231\r\r>"}
+{"type": "exchange", "t": 141.859, "ms": 47.0, "cmd": "ATSH780", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 141.906, "ms": 62.0, "cmd": "ATCRA788", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 141.968, "ms": 360.0, "cmd": "22F189", "resp": "788037F2231\r\r>"}
+{"type": "exchange", "t": 142.328, "ms": 359.0, "cmd": "22F191", "resp": "788100A62F191303130\r788212E303235AAAAAA\r\r>"}
+{"type": "exchange", "t": 142.687, "ms": 391.0, "cmd": "22F197", "resp": "788101F62F19741564E\r78821202847656E3557\r78822205374616E6472\r78823616420436C6173\r78824735F4C29AAAAAA\r\r>"}
+{"type": "exchange", "t": 143.078, "ms": 62.0, "cmd": "ATSH796", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 143.14, "ms": 63.0, "cmd": "ATCRA79E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 143.203, "ms": 359.0, "cmd": "22F189", "resp": "79E037F2231\r\r>"}
+{"type": "exchange", "t": 143.562, "ms": 360.0, "cmd": "22F191", "resp": "79E037F2231\r\r>"}
+{"type": "exchange", "t": 143.922, "ms": 359.0, "cmd": "22F197", "resp": "79E037F2231\r\r>"}
+{"type": "exchange", "t": 144.281, "ms": 62.0, "cmd": "ATSH7A0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 144.343, "ms": 63.0, "cmd": "ATCRA7A8", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 144.406, "ms": 359.0, "cmd": "22F189", "resp": "7A8037F2231\r\r>"}
+{"type": "exchange", "t": 144.765, "ms": 360.0, "cmd": "22F191", "resp": "7A80762F191312E3030\r\r>"}
+{"type": "exchange", "t": 145.125, "ms": 343.0, "cmd": "22F197", "resp": "7A80662F197494255\r\r>"}
+{"type": "exchange", "t": 145.484, "ms": 63.0, "cmd": "ATSH7A1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 145.547, "ms": 46.0, "cmd": "ATCRA7A9", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 145.609, "ms": 344.0, "cmd": "22F189", "resp": "7A9037F2231\r\r>"}
+{"type": "exchange", "t": 145.953, "ms": 375.0, "cmd": "22F191", "resp": "7A90662F191333030\r\r>"}
+{"type": "exchange", "t": 146.328, "ms": 359.0, "cmd": "22F197", "resp": "7A9037F2231\r\r>"}
+{"type": "exchange", "t": 146.687, "ms": 47.0, "cmd": "ATSH7A7", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 146.734, "ms": 63.0, "cmd": "ATCRA7AF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 146.797, "ms": 359.0, "cmd": "22F189", "resp": "7AF0662F189303034\r\r>"}
+{"type": "exchange", "t": 147.156, "ms": 359.0, "cmd": "22F191", "resp": "7AF0662F191313030\r\r>"}
+{"type": "exchange", "t": 147.515, "ms": 360.0, "cmd": "22F197", "resp": "7AF037F2231\r\r>"}
+{"type": "exchange", "t": 147.875, "ms": 62.0, "cmd": "ATSH7B3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 147.937, "ms": 63.0, "cmd": "ATCRA7BB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 148.0, "ms": 359.0, "cmd": "22F189", "resp": "7BB100762F189312E30\r7BB2131000000000000\r\r>"}
+{"type": "exchange", "t": 148.515, "ms": 360.0, "cmd": "22F191", "resp": "7BB100762F191312E30\r7BB2130000000000000\r\r>"}
+{"type": "exchange", "t": 149.047, "ms": 328.0, "cmd": "22F197", "resp": "7BB037F2212\r\r>"}
+{"type": "exchange", "t": 149.375, "ms": 62.0, "cmd": "ATSH7B6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 149.437, "ms": 63.0, "cmd": "ATCRA7BE", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 149.5, "ms": 359.0, "cmd": "22F189", "resp": "7BE037F2231\r\r>"}
+{"type": "exchange", "t": 149.859, "ms": 359.0, "cmd": "22F191", "resp": "7BE0762F191312E3030\r\r>"}
+{"type": "exchange", "t": 150.218, "ms": 391.0, "cmd": "22F197", "resp": "7BE037F2231\r\r>"}
+{"type": "exchange", "t": 150.609, "ms": 94.0, "cmd": "ATSH7C4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 150.703, "ms": 62.0, "cmd": "ATCRA7CC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 150.765, "ms": 360.0, "cmd": "22F189", "resp": "7CC037F2231\r\r>"}
+{"type": "exchange", "t": 151.125, "ms": 343.0, "cmd": "22F191", "resp": "7CC0762F191312E3030\r\r>"}
+{"type": "exchange", "t": 151.468, "ms": 375.0, "cmd": "22F197", "resp": "7CC037F2231\r\r>"}
+{"type": "exchange", "t": 151.843, "ms": 47.0, "cmd": "ATSH7C6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 151.89, "ms": 63.0, "cmd": "ATCRA7CE", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 151.953, "ms": 359.0, "cmd": "22F189", "resp": "7CE037F2222\r\r>"}
+{"type": "exchange", "t": 152.328, "ms": 344.0, "cmd": "22F191", "resp": "7CE0762F19130313030\r\r>"}
+{"type": "exchange", "t": 152.672, "ms": 375.0, "cmd": "22F197", "resp": "7CE037F2222\r\r>"}
+{"type": "exchange", "t": 153.047, "ms": 46.0, "cmd": "ATSH7C7", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 153.093, "ms": 63.0, "cmd": "ATCRA7CF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 153.156, "ms": 359.0, "cmd": "22F189", "resp": "7CF037F2231\r\r>"}
+{"type": "exchange", "t": 153.515, "ms": 360.0, "cmd": "22F191", "resp": "7CF0662F191202033\r\r>"}
+{"type": "exchange", "t": 153.875, "ms": 359.0, "cmd": "22F197", "resp": "7CF037F2231\r\r>"}
+{"type": "exchange", "t": 154.234, "ms": 63.0, "cmd": "ATSH7D0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 154.297, "ms": 62.0, "cmd": "ATCRA7D8", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 154.359, "ms": 359.0, "cmd": "22F189", "resp": "7D8037F2231\r\r>"}
+{"type": "exchange", "t": 154.718, "ms": 360.0, "cmd": "22F191", "resp": "7D80762F191312E3030\r\r>"}
+{"type": "exchange", "t": 155.078, "ms": 390.0, "cmd": "22F197", "resp": "7D8037F2231\r\r>"}
+{"type": "exchange", "t": 155.468, "ms": 94.0, "cmd": "ATSH7D1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 155.562, "ms": 63.0, "cmd": "ATCRA7D9", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 155.625, "ms": 359.0, "cmd": "22F189", "resp": "7D9100D62F189473136\r7D9212D203243303201\r\r>"}
+{"type": "exchange", "t": 155.984, "ms": 359.0, "cmd": "22F191", "resp": "7D90762F191332E3036\r\r>"}
+{"type": "exchange", "t": 156.343, "ms": 360.0, "cmd": "22F197", "resp": "7D9037F2231\r\r>"}
+{"type": "exchange", "t": 156.703, "ms": 62.0, "cmd": "ATSH7D2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 156.765, "ms": 94.0, "cmd": "ATCRA7DA", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 156.859, "ms": 344.0, "cmd": "22F189", "resp": "7DA037F2231\r\r>"}
+{"type": "exchange", "t": 157.203, "ms": 375.0, "cmd": "22F191", "resp": "7DA0762F191312E3030\r\r>"}
+{"type": "exchange", "t": 157.578, "ms": 359.0, "cmd": "22F197", "resp": "7DA037F2231\r\r>"}
+{"type": "exchange", "t": 157.937, "ms": 47.0, "cmd": "ATSH7D4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 157.984, "ms": 63.0, "cmd": "ATCRA7DC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 158.047, "ms": 359.0, "cmd": "22F189", "resp": "7DC037F2231\r\r>"}
+{"type": "exchange", "t": 158.406, "ms": 359.0, "cmd": "22F191", "resp": "7DC0762F191412E3030\r\r>"}
+{"type": "exchange", "t": 158.765, "ms": 360.0, "cmd": "22F197", "resp": "7DC037F2231\r\r>"}
+{"type": "exchange", "t": 159.125, "ms": 62.0, "cmd": "ATSH7E2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 159.187, "ms": 63.0, "cmd": "ATCRA7EA", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 159.25, "ms": 359.0, "cmd": "22F189", "resp": "7EA037F2231\r\r>"}
+{"type": "exchange", "t": 159.609, "ms": 391.0, "cmd": "22F191", "resp": "7EA100D62F191333937\r7EA2135313045534531\r\r>"}
+{"type": "exchange", "t": 160.0, "ms": 359.0, "cmd": "22F197", "resp": "7EA037F2231\r\r>"}
+{"type": "exchange", "t": 160.359, "ms": 63.0, "cmd": "ATSH7E3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 160.422, "ms": 46.0, "cmd": "ATCRA7EB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 160.468, "ms": 375.0, "cmd": "22F189", "resp": "7EB037F2231\r\r>"}
+{"type": "exchange", "t": 160.843, "ms": 344.0, "cmd": "22F191", "resp": "7EB0762F191412E3030\r\r>"}
+{"type": "exchange", "t": 161.187, "ms": 406.0, "cmd": "22F197", "resp": "7EB037F2231\r\r>"}
+{"type": "exchange", "t": 161.593, "ms": 47.0, "cmd": "ATSH7E4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 161.64, "ms": 63.0, "cmd": "ATCRA7EC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 161.703, "ms": 375.0, "cmd": "22F189", "resp": "7EC037F2231\r\r>"}
+{"type": "exchange", "t": 162.078, "ms": 375.0, "cmd": "22F191", "resp": "7EC100F62F191564552\r7EC212E302E31202020\r7EC222020AAAAAAAAAA\r\r>"}
+{"type": "exchange", "t": 162.453, "ms": 375.0, "cmd": "22F197", "resp": "7EC037F2231\r\r>"}
+{"type": "exchange", "t": 162.828, "ms": 47.0, "cmd": "ATSH7E5", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 162.875, "ms": 62.0, "cmd": "ATCRA7ED", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 162.937, "ms": 360.0, "cmd": "22F189", "resp": "7ED037F2231\r\r>"}
+{"type": "exchange", "t": 163.297, "ms": 359.0, "cmd": "22F191", "resp": "7ED100D62F191333634\r7ED21303130454A4131\r\r>"}
+{"type": "exchange", "t": 163.656, "ms": 359.0, "cmd": "22F197", "resp": "7ED037F2231\r\r>"}
+{"type": "exchange", "t": 164.015, "ms": 63.0, "cmd": "ATSH7E6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 164.078, "ms": 62.0, "cmd": "ATCRA7EE", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 164.14, "ms": 360.0, "cmd": "22F189", "resp": "7EE100D62F189463231\r7EE21305F4153313000\r\r>"}
+{"type": "exchange", "t": 164.5, "ms": 359.0, "cmd": "22F191", "resp": "7EE100F62F191414F33\r7EE2136303330303031\r7EE220000AAAAAAAAAA\r\r>"}
+{"type": "exchange", "t": 164.859, "ms": 359.0, "cmd": "22F197", "resp": "7EE037F2231\r\r>"}
+{"type": "exchange", "t": 165.218, "ms": 63.0, "cmd": "ATSH703", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 165.281, "ms": 62.0, "cmd": "ATCRA70B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 165.343, "ms": 360.0, "cmd": "1902FF", "resp": "70B037F1911\r\r>"}
+{"type": "exchange", "t": 165.703, "ms": 62.0, "cmd": "ATSH705", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 165.765, "ms": 63.0, "cmd": "ATCRA70D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 165.828, "ms": 344.0, "cmd": "1902FF", "resp": "70D03590209\r\r>"}
+{"type": "exchange", "t": 166.172, "ms": 62.0, "cmd": "ATSH706", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 166.234, "ms": 63.0, "cmd": "ATCRA70E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 166.297, "ms": 359.0, "cmd": "1902FF", "resp": "70E037F1931\r\r>"}
+{"type": "exchange", "t": 166.656, "ms": 62.0, "cmd": "ATSH725", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 166.718, "ms": 63.0, "cmd": "ATCRA72D", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 166.781, "ms": 344.0, "cmd": "1902FF", "resp": "72D03590209\r\r>"}
+{"type": "exchange", "t": 167.125, "ms": 78.0, "cmd": "ATSH733", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 167.203, "ms": 62.0, "cmd": "ATCRA73B", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 167.265, "ms": 391.0, "cmd": "1902FF", "resp": "73B07590209583F0008\r\r>"}
+{"type": "exchange", "t": 167.656, "ms": 47.0, "cmd": "ATSH736", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 167.703, "ms": 62.0, "cmd": "ATCRA73E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 167.765, "ms": 360.0, "cmd": "1902FF", "resp": "73E03590209\r\r>"}
+{"type": "exchange", "t": 168.125, "ms": 62.0, "cmd": "ATSH744", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 168.187, "ms": 47.0, "cmd": "ATCRA74C", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 168.234, "ms": 375.0, "cmd": "1902FF", "resp": "74C035902FF\r\r>"}
+{"type": "exchange", "t": 168.609, "ms": 63.0, "cmd": "ATSH770", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 168.672, "ms": 46.0, "cmd": "ATCRA778", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 168.718, "ms": 375.0, "cmd": "1902FF", "resp": "77803590209\r\r>"}
+{"type": "exchange", "t": 169.093, "ms": 47.0, "cmd": "ATSH777", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 169.14, "ms": 63.0, "cmd": "ATCRA77F", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 169.203, "ms": 375.0, "cmd": "1902FF", "resp": "77F03590209\r\r>"}
+{"type": "exchange", "t": 169.578, "ms": 47.0, "cmd": "ATSH780", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 169.625, "ms": 62.0, "cmd": "ATCRA788", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 169.687, "ms": 360.0, "cmd": "1902FF", "resp": "78803590209\r\r>"}
+{"type": "exchange", "t": 170.047, "ms": 62.0, "cmd": "ATSH796", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 170.109, "ms": 63.0, "cmd": "ATCRA79E", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 170.172, "ms": 359.0, "cmd": "1902FF", "resp": "79E037F1931\r\r>"}
+{"type": "exchange", "t": 170.531, "ms": 62.0, "cmd": "ATSH7A0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 170.593, "ms": 63.0, "cmd": "ATCRA7A8", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 170.656, "ms": 594.0, "cmd": "1902FF", "resp": "7A8037F1978\r7A803590289\r\r>"}
+{"type": "exchange", "t": 171.25, "ms": 62.0, "cmd": "ATSH7A1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 171.312, "ms": 63.0, "cmd": "ATCRA7A9", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 171.375, "ms": 390.0, "cmd": "1902FF", "resp": "7A903590209\r\r>"}
+{"type": "exchange", "t": 171.765, "ms": 63.0, "cmd": "ATSH7A7", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 171.828, "ms": 47.0, "cmd": "ATCRA7AF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 171.875, "ms": 375.0, "cmd": "1902FF", "resp": "7AF03590209\r\r>"}
+{"type": "exchange", "t": 172.25, "ms": 47.0, "cmd": "ATSH7B3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 172.297, "ms": 62.0, "cmd": "ATCRA7BB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 172.359, "ms": 359.0, "cmd": "1902FF", "resp": "7BB03590209\r\r>"}
+{"type": "exchange", "t": 172.718, "ms": 63.0, "cmd": "ATSH7B6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 172.781, "ms": 62.0, "cmd": "ATCRA7BE", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 172.843, "ms": 391.0, "cmd": "1902FF", "resp": "7BE03590289\r\r>"}
+{"type": "exchange", "t": 173.234, "ms": 47.0, "cmd": "ATSH7C4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 173.281, "ms": 62.0, "cmd": "ATCRA7CC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 173.343, "ms": 360.0, "cmd": "1902FF", "resp": "7CC035902FF\r\r>"}
+{"type": "exchange", "t": 173.703, "ms": 62.0, "cmd": "ATSH7C6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 173.765, "ms": 63.0, "cmd": "ATCRA7CE", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 173.828, "ms": 359.0, "cmd": "1902FF", "resp": "7CE0159\r\r>"}
+{"type": "exchange", "t": 174.187, "ms": 63.0, "cmd": "ATSH7C7", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 174.25, "ms": 62.0, "cmd": "ATCRA7CF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 174.312, "ms": 360.0, "cmd": "1902FF", "resp": "7CF03590229\r\r>"}
+{"type": "exchange", "t": 174.672, "ms": 62.0, "cmd": "ATSH7D0", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 174.734, "ms": 94.0, "cmd": "ATCRA7D8", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 174.828, "ms": 344.0, "cmd": "1902FF", "resp": "7D803590289\r\r>"}
+{"type": "exchange", "t": 175.172, "ms": 62.0, "cmd": "ATSH7D1", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 175.234, "ms": 63.0, "cmd": "ATCRA7D9", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 175.297, "ms": 359.0, "cmd": "1902FF", "resp": "7D903590289\r\r>"}
+{"type": "exchange", "t": 175.656, "ms": 62.0, "cmd": "ATSH7D2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 175.718, "ms": 63.0, "cmd": "ATCRA7DA", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 175.781, "ms": 359.0, "cmd": "1902FF", "resp": "7DA037F1911\r\r>"}
+{"type": "exchange", "t": 176.14, "ms": 63.0, "cmd": "ATSH7D4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 176.203, "ms": 62.0, "cmd": "ATCRA7DC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 176.265, "ms": 360.0, "cmd": "1902FF", "resp": "7DC0359028D\r\r>"}
+{"type": "exchange", "t": 176.625, "ms": 47.0, "cmd": "ATSH7E2", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 176.672, "ms": 62.0, "cmd": "ATCRA7EA", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 176.734, "ms": 359.0, "cmd": "1902FF", "resp": "7EA035902FF\r\r>"}
+{"type": "exchange", "t": 177.093, "ms": 63.0, "cmd": "ATSH7E3", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 177.156, "ms": 62.0, "cmd": "ATCRA7EB", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 177.218, "ms": 360.0, "cmd": "1902FF", "resp": "7EB035902FF\r\r>"}
+{"type": "exchange", "t": 177.578, "ms": 62.0, "cmd": "ATSH7E4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 177.64, "ms": 63.0, "cmd": "ATCRA7EC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 177.703, "ms": 359.0, "cmd": "1902FF", "resp": "7EC035902FF\r\r>"}
+{"type": "exchange", "t": 178.062, "ms": 63.0, "cmd": "ATSH7E5", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 178.125, "ms": 47.0, "cmd": "ATCRA7ED", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 178.172, "ms": 375.0, "cmd": "1902FF", "resp": "7ED0359028F\r\r>"}
+{"type": "exchange", "t": 178.547, "ms": 62.0, "cmd": "ATSH7E6", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 178.609, "ms": 47.0, "cmd": "ATCRA7EE", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 178.656, "ms": 359.0, "cmd": "1902FF", "resp": "7EE035902FF\r\r>"}
+{"type": "exchange", "t": 179.015, "ms": 63.0, "cmd": "ATSH7DF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 179.078, "ms": 94.0, "cmd": "ATAR", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 179.172, "ms": 359.0, "cmd": "03", "resp": "7EE024300\r7EC024300\r7EA024300\r7EB024300\r\r>"}
+{"type": "exchange", "t": 179.531, "ms": 359.0, "cmd": "07", "resp": "7EE024700\r7EC024700\r7EA024700\r7EB024700\r\r>"}
+{"type": "exchange", "t": 179.89, "ms": 360.0, "cmd": "0A", "resp": "7EE024A00\r7EA024A00\r7EB024A00\r\r>"}
+{"type": "exchange", "t": 180.25, "ms": 359.0, "cmd": "020200", "resp": "7EE054202000000\r7EC054202000000\r7EA054202000000\r7EB054202000000\r\r>"}
+{"type": "event", "t": 180.609, "kind": "diagnostics", "ecus": ["703", "705", "706", "725", "733", "736", "744", "770", "777", "780", "796", "7A0", "7A1", "7A7", "7B3", "7B6", "7C4", "7C6", "7C7", "7D0", "7D1", "7D2", "7D4", "7E2", "7E3", "7E4", "7E5", "7E6"], "dtcs": 1}
+{"type": "exchange", "t": 180.609, "ms": 94.0, "cmd": "ATRV", "resp": "13.7V\r\r>"}
+{"type": "exchange", "t": 180.703, "ms": 359.0, "cmd": "03", "resp": "7EE024300\r7EC024300\r7EA024300\r7EB024300\r\r>"}
+{"type": "exchange", "t": 181.062, "ms": 360.0, "cmd": "07", "resp": "7EE024700\r7EC024700\r7EA024700\r7EB024700\r\r>"}
+{"type": "exchange", "t": 181.422, "ms": 62.0, "cmd": "ATSH7E4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 181.484, "ms": 47.0, "cmd": "ATCRA7EC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 181.531, "ms": 453.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000E0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE490001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 181.984, "ms": 422.0, "cmd": "220105", "resp": "7EC102E620105FFFB74\r7EC210F012C01012C0E\r7EC220D0D0D0D0E0E1D\r7EC23E3471800005011\r7EC240003E855678C00\r7EC25B6000000000000\r7EC26000E0E0F0EAAAA\r\r>"}
+{"type": "exchange", "t": 182.984, "ms": 438.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE4B0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 184.437, "ms": 438.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200200F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2455CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE4C0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 185.875, "ms": 437.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200200F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE4D0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 187.328, "ms": 453.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE4F0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 188.781, "ms": 437.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE500001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 190.218, "ms": 438.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200210F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE520001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 190.656, "ms": 62.0, "cmd": "ATRV", "resp": "13.8V\r\r>"}
+{"type": "exchange", "t": 190.718, "ms": 422.0, "cmd": "220105", "resp": "7EC102E620105FFFB74\r7EC210F012C01012C0E\r7EC220D0D0D0D0E0E1D\r7EC23E3471800005011\r7EC240003E855678C00\r7EC25B6000000000000\r7EC26000E0E0F0EAAAA\r\r>"}
+{"type": "exchange", "t": 191.656, "ms": 453.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200210F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE530001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 193.125, "ms": 437.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE550001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 194.593, "ms": 454.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE560001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 196.062, "ms": 453.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200210F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE580001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 197.515, "ms": 438.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200220F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2455CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE590001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 198.953, "ms": 437.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE5B0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 199.39, "ms": 422.0, "cmd": "220105", "resp": "7EC102E620105FFFB74\r7EC210F012C01012C0E\r7EC220D0D0D0D0E0E1D\r7EC23E3471800005011\r7EC240003E855678C00\r7EC25B6000000000000\r7EC26000E0E0F0EAAAA\r\r>"}
+{"type": "exchange", "t": 200.39, "ms": 438.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2455CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE5C0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 200.828, "ms": 62.0, "cmd": "ATRV", "resp": "13.7V\r\r>"}
+{"type": "exchange", "t": 201.828, "ms": 437.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200220F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE5D0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 203.265, "ms": 438.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200220F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE5F0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 204.734, "ms": 438.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE600001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 206.172, "ms": 437.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE620001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 207.609, "ms": 453.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200220F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE630001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 208.062, "ms": 406.0, "cmd": "220105", "resp": "7EC102E620105FFFB74\r7EC210F012C01012C0E\r7EC220D0D0D0D0E0E1D\r7EC23E3471800005011\r7EC240003E855678C00\r7EC25B6000000000000\r7EC26000E0E0F0EAAAA\r\r>"}
+{"type": "exchange", "t": 209.062, "ms": 438.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200220F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE650001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 210.5, "ms": 437.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200220F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE660001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 210.937, "ms": 63.0, "cmd": "ATRV", "resp": "13.8V\r\r>"}
+{"type": "exchange", "t": 211.937, "ms": 438.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE680001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 213.39, "ms": 422.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE690001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 214.828, "ms": 437.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200220F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2406CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE6A0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 216.281, "ms": 437.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200220F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE6C0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 216.718, "ms": 438.0, "cmd": "220105", "resp": "7EC102E620105FFFB74\r7EC210F012C01012C0E\r7EC220D0D0D0D0E0E1D\r7EC23E3471800005011\r7EC240003E855678C00\r7EC25B6000000000000\r7EC26000E0E0F0EAAAA\r\r>"}
+{"type": "exchange", "t": 217.718, "ms": 454.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2418CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE6D0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 219.187, "ms": 453.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2418CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE6F0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 220.64, "ms": 438.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200230F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE700001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 221.078, "ms": 62.0, "cmd": "ATRV", "resp": "13.8V\r\r>"}
+{"type": "exchange", "t": 222.093, "ms": 422.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200220F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE720001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 223.515, "ms": 438.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE730001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 224.968, "ms": 438.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC240FCF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE750001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 225.406, "ms": 422.0, "cmd": "220105", "resp": "7EC102E620105FFFB74\r7EC210F012C01012C0E\r7EC220D0D0D0D0E0E1D\r7EC23E3471800005011\r7EC240003E855678C00\r7EC25B6000000000000\r7EC26000E0E0F0EAAAA\r\r>"}
+{"type": "exchange", "t": 226.406, "ms": 437.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE760001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 227.859, "ms": 453.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200230F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE770001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 229.328, "ms": 484.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2455CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE790001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 230.812, "ms": 438.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE7A0001\r7EC288E000000000A74\r\r>"}
+{"type": "exchange", "t": 231.25, "ms": 62.0, "cmd": "ATRV", "resp": "13.6V\r\r>"}
+{"type": "exchange", "t": 232.265, "ms": 422.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200230F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE7C0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 233.703, "ms": 422.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200240F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE7D0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 234.14, "ms": 407.0, "cmd": "220105", "resp": "7EC102E620105FFFB74\r7EC210F012C01012C0E\r7EC220D0D0D0D0E0E1D\r7EC23E3471800005011\r7EC240003E855678C00\r7EC25B6000000000000\r7EC26000E0E0F0EAAAA\r\r>"}
+{"type": "exchange", "t": 235.14, "ms": 438.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2448CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE7F0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 236.578, "ms": 437.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE800001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 238.031, "ms": 453.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200240F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE820001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 239.5, "ms": 422.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200240F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2418CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE830001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 240.922, "ms": 468.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC245FCF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE850001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 241.39, "ms": 63.0, "cmd": "ATRV", "resp": "13.7V\r\r>"}
+{"type": "exchange", "t": 241.484, "ms": 47.0, "cmd": "ATSH7DF", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 241.531, "ms": 94.0, "cmd": "ATAR", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 241.625, "ms": 375.0, "cmd": "03", "resp": "7EC024300\r7EE024300\r7EA024300\r7EB024300\r\r>"}
+{"type": "exchange", "t": 242.0, "ms": 359.0, "cmd": "07", "resp": "7EE024700\r7EC024700\r7EA024700\r7EB024700\r\r>"}
+{"type": "exchange", "t": 242.39, "ms": 47.0, "cmd": "ATSH7E4", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 242.437, "ms": 63.0, "cmd": "ATCRA7EC", "resp": "OK\r\r>"}
+{"type": "exchange", "t": 242.5, "ms": 422.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200240F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE860001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 242.922, "ms": 406.0, "cmd": "220105", "resp": "7EC102E620105FFFB74\r7EC210F012C01012C0E\r7EC220D0D0D0D0D0E1D\r7EC23E3471800005011\r7EC240003E855678C00\r7EC25B6000000000000\r7EC26000E0E0F0EAAAA\r\r>"}
+{"type": "exchange", "t": 243.937, "ms": 422.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE880001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 245.375, "ms": 406.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2455CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE890001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 246.797, "ms": 421.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC240FCF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE8A0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 248.218, "ms": 407.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2455CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE8C0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 249.75, "ms": 437.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2455CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE8D0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 251.187, "ms": 391.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE8F0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 251.578, "ms": 62.0, "cmd": "ATRV", "resp": "13.7V\r\r>"}
+{"type": "exchange", "t": 251.64, "ms": 438.0, "cmd": "220105", "resp": "7EC102E620105FFFB74\r7EC210F012C01012C0E\r7EC220D0D0D0D0E0E1D\r7EC23E3471800005011\r7EC240003E855678C00\r7EC25B6000000000000\r7EC26000E0E0F0EAAAA\r\r>"}
+{"type": "exchange", "t": 252.578, "ms": 453.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE900001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 254.047, "ms": 421.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200230F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE920001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 255.484, "ms": 391.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200230F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE930001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 256.89, "ms": 407.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200230F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2418CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE940001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 258.312, "ms": 422.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE960001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 259.75, "ms": 422.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2455CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE970001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 260.172, "ms": 421.0, "cmd": "220105", "resp": "7EC102E620105FFFB74\r7EC210F012C01012C0E\r7EC220D0D0D0D0E0E1D\r7EC23E3471800005011\r7EC240003E855678C00\r7EC25B6000000000000\r7EC26000E0E0F0EAAAA\r\r>"}
+{"type": "exchange", "t": 261.172, "ms": 406.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2455CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE990001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 261.578, "ms": 62.0, "cmd": "ATRV", "resp": "13.8V\r\r>"}
+{"type": "exchange", "t": 262.578, "ms": 406.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC22000C0F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE9A0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 264.0, "ms": 437.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200240F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE9C0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 265.437, "ms": 406.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200230F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2403CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE9D0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 266.859, "ms": 422.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200230F940F0D0E\r7EC230E0E0E0E0037CF\r7EC245FCF2500008D00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAE9E0001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 268.281, "ms": 406.0, "cmd": "220101", "resp": "7EC103E620101EFFBE7\r7EC21EDAE0000000000\r7EC2200230F940F0D0E\r7EC230E0E0E0E0037CF\r7EC2455CF2500008E00\r7EC25012C82000121FF\r7EC260000714F00006A\r7EC275200AFAEA00001\r7EC288F000000000A74\r\r>"}
+{"type": "exchange", "t": 268.687, "ms": 422.0, "cmd": "220105", "resp": "7EC102E620105FFFB74\r7EC210F012C01012C0E\r7EC220D0D0D0D0E0E1D\r7EC23E3471800005011\r7EC240003E855678C00\r7EC25B6000000000000\r7EC26000E0E0F0EAAAA\r\r>"}

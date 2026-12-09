@@ -38,6 +38,19 @@ def ecu_name(e: EcuInfo) -> str:
     return e.name if tr.lang == "pt_PT" else e.name_en
 
 
+def result_text(res) -> str:
+    """Per-ECU DTC read outcome in plain words."""
+    if res is None:
+        return "—"
+    if res.error:
+        if res.nrc == 0x11:
+            return tr("diag.not_readable")
+        if res.error == "no response":
+            return tr("diag.no_response")
+        return res.error
+    return tr("rep.n_codes", n=len(res.dtcs))
+
+
 def rows(rep: DiagReport) -> list[dict[str, str]]:
     names = {e.rx: ecu_name(e) for e in rep.ecus}
     out = []
@@ -64,11 +77,11 @@ def write_csv(rep: DiagReport, path: Path, hide_vin: bool = True) -> None:
         w.writerow([])
         w.writerow([tr("rep.ecus")])
         w.writerow([tr("rep.col.ecu"), tr("rep.col.ecu_name"), tr("rep.col.part"), tr("rep.col.sw"),
-                    tr("rep.col.result")])
+                    tr("rep.col.hw"), tr("rep.col.result")])
         for e in rep.ecus:
             res = rep.uds.get(e.tx)
             w.writerow([e.tx, ecu_name(e), e.ident.get("part_number", ""), e.ident.get("software", ""),
-                        (res.error if res and res.error else str(len(res.dtcs)) if res else "")])
+                        e.ident.get("hardware", ""), result_text(res)])
 
 
 def build_html(rep: DiagReport, hide_vin: bool = True) -> str:
@@ -112,12 +125,13 @@ th{background:#eef1f5;font-size:9pt} .meta td{border:none;padding:1px 8px 1px 0}
             f"<tr><td>{e(k)}</td><td><code>{e(v)}</code></td></tr>" for k, v in rep.obd.freeze_frame.items())
             + "</table>")
     out.append(f"<h2>{e(tr('rep.ecus'))}</h2><table><tr>" + "".join(
-        f"<th>{e(tr('rep.col.' + c))}</th>" for c in ("ecu", "ecu_name", "part", "sw", "result")) + "</tr>")
+        f"<th>{e(tr('rep.col.' + c))}</th>" for c in ("ecu", "ecu_name", "part", "sw", "hw", "result")) + "</tr>")
     for ecu in rep.ecus:
         res = rep.uds.get(ecu.tx)
-        result = (res.error if res and res.error else tr("rep.n_codes", n=len(res.dtcs))) if res else "—"
+        result = result_text(res)
         out.append(f"<tr><td><code>{e(ecu.tx)}</code></td><td>{e(ecu_name(ecu))}</td>"
                    f"<td>{e(ecu.ident.get('part_number', ''))}</td><td>{e(ecu.ident.get('software', ''))}</td>"
+                   f"<td>{e(ecu.ident.get('hardware', ''))}</td>"
                    f"<td>{e(result)}</td></tr>")
     out.append("</table>")
     out.append(f"<p class='muted'>{e(tr('rep.footer', version=__version__))}</p></body></html>")
