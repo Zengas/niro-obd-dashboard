@@ -1,4 +1,4 @@
-﻿# PyInstaller spec for NiroDash (portable one-folder build). Build with: .\scripts\build.ps1
+# PyInstaller spec for NiroDash (portable one-folder build). Build with: .\scripts\build.ps1
 # -*- mode: python ; coding: utf-8 -*-
 from pathlib import Path
 
@@ -6,6 +6,13 @@ from PyInstaller.utils.hooks import collect_data_files
 
 ROOT = Path(SPECPATH).parent
 datas = collect_data_files("nirodash")          # i18n JSON, PID YAML, DTC table, simulator templates, icon
+
+# Optional personal icon: assets/local/nirodash.ico (git-ignored) replaces the default icon in YOUR build only.
+LOCAL_ICON = ROOT / "assets" / "local" / "nirodash.ico"
+ICON = LOCAL_ICON if LOCAL_ICON.is_file() else ROOT / "assets" / "nirodash.ico"
+if LOCAL_ICON.is_file():
+    datas = [d for d in datas if not d[0].replace("\\", "/").endswith("assets/nirodash.ico")]
+    datas.append((str(LOCAL_ICON), "nirodash/assets"))
 
 EXCLUDES = [
     "tkinter", "matplotlib", "scipy", "pandas", "IPython", "pytest", "hypothesis", "pytestqt",
@@ -34,7 +41,7 @@ exe = EXE(
     [],
     exclude_binaries=True,
     name="NiroDash",
-    icon=str(ROOT / "assets" / "nirodash.ico"),
+    icon=str(ICON),
     version=str(ROOT / "packaging" / "version_info.txt"),
     console=False,
     upx=False,

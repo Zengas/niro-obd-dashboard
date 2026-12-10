@@ -149,6 +149,8 @@ py -3.12 -m venv .venv
 .\scripts\build.ps1        # tests -> icon -> PyInstaller -> self-test of the exe -> dist\NiroDash-portable-<version>.zip
 ```
 
+Personal icon: put your own `nirodash.ico` in `assets\local\` (ignored by git) and run `.\scripts\build.ps1`; your build uses it instead of the default icon. Don't commit or redistribute trademarked logos.
+
 Helper scripts:
 - `scripts\make_icon.py` generates the icon.
 - `scripts\make_sim_templates.py` builds the simulator data from the test captures.
