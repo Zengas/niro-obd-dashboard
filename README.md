@@ -158,7 +158,7 @@ Project rules (safety, verification of PIDs, privacy) are in `CLAUDE.md`. PID de
 
 ## 12. Credits and licences
 
-- **NiroDash source code:** MIT licence, see [LICENSE](LICENSE). The data files listed below keep their own licences.
+- **NiroDash source code:** MIT licence, see [LICENSE](LICENSE). The data files listed below keep their own licences (see [NOTICE.md](NOTICE.md)).
 
 - **PID data:**
   - [OBDb](https://github.com/OBDb) (Kia-Niro-EV, Kia-Niro), CC BY-SA 4.0. The definitions in `src/nirodash/data/pids/` are adapted from OBDb and verified/corrected against captures of a 2024 Niro EV. As derived data they are shared under **CC BY-SA 4.0**.
