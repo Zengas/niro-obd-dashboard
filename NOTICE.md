@@ -1,7 +1,6 @@
 # NOTICE: licence scope and third-party data
 
-
-The MIT licence above applies to the NiroDash source code. The following data
+The MIT licence in [LICENSE](LICENSE) applies to the NiroDash source code. The following data
 files are NOT covered by it and keep their own licences:
 
 * src/nirodash/data/pids/*.yaml - PID definitions adapted from OBDb
