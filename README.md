@@ -129,7 +129,7 @@ These are the defaults; they can be changed in Definições.
 | Odometer missing in READY | The instrument cluster sometimes answers late; the app retries and keeps the last value. |
 | Diagnostics: "não legível em modo só de leitura" | That module (e.g. airbags) only reports codes in a special session that the app will never open. |
 | SmartScreen warning | Click *More info → Run anyway* (see §1). |
-| Text too large or cut | Compact mode switches on automatically below ~1450 px width (e.g. 1920×1080 at 150 %). Maximise the window. |
+| Text too large or cut | Compact mode switches on automatically below ~1400 px width (e.g. 1920×1080 at 150 %). Maximise the window. |
 
 Application log: *Definições → Abrir registos da aplicação*, or `%LOCALAPPDATA%\NiroDash\Logs\nirodash.log`.
 

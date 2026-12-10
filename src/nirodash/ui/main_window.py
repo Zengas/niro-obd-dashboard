@@ -278,7 +278,7 @@ class MainWindow(QMainWindow):
             if hasattr(page, "retranslate"):
                 page.retranslate()
 
-    COMPACT_BELOW = 1450      # logical px; 1920x1080 at 150 % gives ~1280
+    COMPACT_BELOW = 1400      # logical px; 1920x1080 at 150 % gives ~1280; 2880 px at 200 % gives 1440 (normal)
 
     def resizeEvent(self, event) -> None:  # noqa: N802 - Qt API
         super().resizeEvent(event)
