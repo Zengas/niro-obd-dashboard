@@ -1,4 +1,4 @@
-﻿<#
+<#
   Build the portable NiroDash package.
   Usage (from the project folder):   .\scripts\build.ps1
   Result: dist\NiroDash\NiroDash.exe  and  dist\NiroDash-portable-<version>.zip
@@ -28,6 +28,5 @@ $p = Start-Process -FilePath "dist\NiroDash\NiroDash.exe" -ArgumentList "--selft
 if ($p.ExitCode -ne 0) { throw "Self-test of the built exe failed (exit $($p.ExitCode)). See the app log." }
 $version = (& $py -c "import sys; sys.path.insert(0,'src'); import nirodash; print(nirodash.__version__)").Trim()
 $zip = "dist\NiroDash-portable-$version.zip"
-if (Test-Path $zip) { Remove-Item $zip }
-Compress-Archive -Path "dist\NiroDash" -DestinationPath $zip
+Compress-Archive -Path "dist\NiroDash" -DestinationPath $zip -Force
 Write-Host "Done: $zip"
