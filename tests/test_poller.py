@@ -23,6 +23,8 @@ def test_classify_rules():
     assert classify(11.9, True, 0.0) is CarState.OFF
     assert classify(12.4, False, None) is CarState.ASLEEP
     assert classify(None, True, 0.0) is CarState.UNKNOWN
+    assert classify(13.6, True, -200.1, 2500) is CarState.READY        # regen while driving
+    assert classify(13.1, True, -7.2, 0) is CarState.CHARGING
 
 
 def test_derive():
@@ -85,3 +87,63 @@ async def test_poller_stops_when_car_asleep():
     await asyncio.wait_for(p.run(), 5)
     assert p.stopped_for_sleep and p.state is CarState.ASLEEP
     await s.close()
+
+
+def _drive_samples():
+    import json
+
+    from nirodash.elm.isotp import reassemble
+    from nirodash.elm.parser import parse_response
+    from nirodash.obd.pids import decode
+
+    req = next(r for r in load_all()["BMS"].requests if r.id == "bms_0101")
+    hdr, out = "7DF", []
+    for line in (FIX / "sg2_drive_8km_20261209.jsonl").read_text(encoding="utf-8").splitlines():
+        r = json.loads(line)
+        if r["type"] != "exchange":
+            continue
+        if r["cmd"].startswith("ATSH"):
+            hdr = r["cmd"][4:]
+        if (hdr, r["cmd"]) != ("7E4", "220101"):
+            continue
+        for items in reassemble(parse_response(r["resp"]).frames).values():
+            out += [(r["t"], decode(req, m[3:]).values) for m in items if isinstance(m, bytes) and m[0] == 0x62]
+    return out
+
+
+def test_regen_while_driving_is_never_charging():
+    samples = _drive_samples()
+    regen = [v for _, v in samples if v["hv_current"] < -0.5]
+    assert len(regen) > 40 and min(v["hv_current"] for v in regen) <= -200      # real -200 A regen
+    for v in regen:
+        assert classify(13.6, True, v["hv_current"], v.get("motor_rpm")) is CarState.READY
+
+
+def test_drive_energy_matches_bms_counters():
+    """Integrated V*I must agree with the BMS cumulative counters (verifies current scale and sign)."""
+    s = _drive_samples()
+    out = inn = 0.0
+    for (t0, a), (t1, b) in zip(s, s[1:]):
+        if t1 - t0 > 5:
+            continue
+        p = (a["hv_voltage"] * a["hv_current"] + b["hv_voltage"] * b["hv_current"]) / 2000
+        e = p * (t1 - t0) / 3600
+        out, inn = (out + e, inn) if e > 0 else (out, inn - e)
+    d_out = s[-1][1]["cum_discharge_kwh"] - s[0][1]["cum_discharge_kwh"]
+    d_in = s[-1][1]["cum_charge_kwh"] - s[0][1]["cum_charge_kwh"]
+    assert abs(out - d_out) < 0.2 and abs(inn - d_in) < 0.2       # 2.06 vs 2.0 kWh, 0.55 vs 0.5 kWh
+    assert s[0][1]["motor_rpm"] != 0 or any(v["motor_rpm"] for _, v in s)
+
+
+def test_charging_needs_consecutive_samples():
+    p = Poller.__new__(Poller)
+    from nirodash.poller import Snapshot
+
+    p.snapshot, p._state, p._bms_answered, p._charge_votes = Snapshot(adapter_v=13.1), CarState.READY, True, 0
+    p.on_state, p.on_log, p.publish = (lambda s: None), (lambda m: None), (lambda s: None)
+    p.snapshot.values.update({"hv_current": -7.0, "motor_rpm": 0})
+    import asyncio
+
+    for expected in (CarState.READY, CarState.READY, CarState.CHARGING):
+        asyncio.run(p._update_state(read_voltage=False))
+        assert p.state is expected

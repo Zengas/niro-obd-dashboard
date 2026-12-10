@@ -71,6 +71,9 @@ requests:
       - {key: op_time_h, byte: 46, length: 4, scale: 0.000277777778, unit: h, min: 0, max: 1000000, verified: true,
          source: "https://github.com/JejuSoul/OBD-PIDs-for-HKMC-EVs (BMS operating time, seconds)",
          notes: "Increments 1 per second across repeated reads in CAP-ON."}
+      - {key: motor_rpm, byte: 53, length: 2, signed: true, unit: rpm, min: -12000, max: 12000, decimals: 0, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_DRIVE_MOTOR_SPD_1, bix 424)",
+         notes: "0 in every stationary sample (CAP-ON, CAP-AC); -442..8393 in the drive capture of 2026-12-09 (negative while reversing). Used to tell regen from charging."}
       - {key: isolation_kohm, byte: 57, length: 2, unit: "kΩ", min: 0, max: 65000, decimals: 0, verified: false,
          source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_ISOLATION_RES, bix 456)",
          notes: "CAP-ON 2654, CAP-AC 2640 - plausible, not independently confirmed."}

@@ -158,7 +158,7 @@
   "bat.life.isolation": "Isolation resistance",
   "bat.life.aux": "12 V (measured by BMS)",
   "conn.sim.asleep": "Asleep",
-  "ov.aux_sub_off": "under load (modules awake) — not the resting voltage",
+  "ov.aux_sub_off": "under load, not resting",
   "diag.scan_title": "Fault scan",
   "diag.intro": "Finds the car's modules (ECUs) and reads each one's fault codes, plus the standard OBD codes. Read-only: nothing is cleared or changed. Use with the car in READY.",
   "diag.quick": "Scan (quick)",

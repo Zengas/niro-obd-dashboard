@@ -158,7 +158,7 @@
   "bat.life.isolation": "Resistência de isolamento",
   "bat.life.aux": "12 V (medido pelo BMS)",
   "conn.sim.asleep": "A dormir",
-  "ov.aux_sub_off": "sob carga (módulos acordados) — não é a tensão em repouso",
+  "ov.aux_sub_off": "sob carga, não em repouso",
   "diag.scan_title": "Análise de avarias",
   "diag.intro": "Procura os módulos (ECUs) do carro e lê os códigos de avaria de cada um, mais os códigos OBD normalizados. Só leitura: nada é apagado ou alterado. Use com o carro em READY.",
   "diag.quick": "Analisar (rápido)",

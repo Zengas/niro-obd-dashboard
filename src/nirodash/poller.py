@@ -28,6 +28,7 @@ log = logging.getLogger(__name__)
 
 BMS_PRIMARY = "bms_0101"
 DTC_REQUEST_ID = "obd_dtc_count"
+CHARGE_CONFIRM_SAMPLES = 3     # consecutive "charging" evaluations before switching state
 
 
 @dataclass
@@ -80,6 +81,7 @@ class Poller:
         self._idle_since: float | None = None
         self._bms_answered = True
         self.stopped_for_sleep = False
+        self._charge_votes = 0
 
     # ------------------------------------------------------------ control
     def set_wanted(self, ids: set[str]) -> None:
@@ -110,11 +112,12 @@ class Poller:
                 await self._update_state(read_voltage=True)
                 next_state = now + self.config.state_s
             idle = self._state in (CarState.OFF, CarState.ASLEEP)
+            wall = time.time()        # wall clock: survives laptop sleep, unlike monotonic on Windows
             if idle:
                 if self._idle_since is None:
-                    self._idle_since = now
+                    self._idle_since = wall
                     self.on_log(f"Carro {self._state.value}: leituras reduzidas (uma a cada {self.config.idle_probe_s:.0f} s)")
-                elif now - self._idle_since >= self.config.sleep_stop_s:
+                elif wall - self._idle_since >= self.config.sleep_stop_s:
                     self.on_log("Carro inativo há demasiado tempo: leituras paradas para poupar a bateria de 12 V")
                     self.stopped_for_sleep = True
                     self._running = False
@@ -209,8 +212,16 @@ class Poller:
                 self.snapshot.adapter_v = v
                 self.snapshot.values["adapter_v"] = v
                 self.snapshot.stamps["adapter_v"] = time.monotonic()
-        new = classify(self.snapshot.adapter_v, self._bms_answered, self.snapshot.values.get("hv_current")
-                       if self._bms_answered else None)
+        v = self.snapshot.values
+        new = classify(self.snapshot.adapter_v, self._bms_answered,
+                       v.get("hv_current") if self._bms_answered else None,
+                       v.get("motor_rpm") if self._bms_answered else None)
+        if new is CarState.CHARGING and self._state is not CarState.CHARGING:
+            self._charge_votes += 1
+            if self._charge_votes < CHARGE_CONFIRM_SAMPLES:
+                return                    # debounce: a single negative sample (end of regen) is not charging
+        else:
+            self._charge_votes = 0
         if new != self._state:
             self._state = new
             self.snapshot.state = new.value
