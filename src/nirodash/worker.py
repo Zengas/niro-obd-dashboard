@@ -19,6 +19,7 @@ from PySide6.QtCore import QObject, Signal
 from nirodash.elm.session import Elm327Session, SessionError
 from nirodash.obd.pids import load_all
 from nirodash.poller import DTC_REQUEST_ID, PollConfig, Poller, Snapshot
+from nirodash.obd.uds import Negative, Positive
 from nirodash.safety.guard import ForbiddenCommandError, SafeCommandGuard
 from nirodash.transport.base import Transport, TransportError
 from nirodash.transport.capture import CaptureWriter
@@ -30,10 +31,12 @@ log = logging.getLogger(__name__)
 # essentials are always included so the top bar and state stay current.
 ESSENTIALS = {"bms_0101", "bms_0105", "clu_b002", DTC_REQUEST_ID}   # clu_b002 is slow (60 s)
 TAB_REQUESTS: dict[str, set[str]] = {
-    "overview": {"clu_b002", "bcm_c00b"},
+    "overview": {"bcm_c00b"},
     "battery": {"bms_0102", "bms_0103", "bms_0104"},
-    "charging": {"chg_e003", "chg_e004"},
+    "charging": {"chg_e001", "chg_e003", "chg_e004"},
+    "drive": {"vcu_e004"},
     "tyres": {"bcm_c00b"},
+    "climate": {"hvac_0100", "hvac_0101", "hvac_0102"},
 }
 
 
@@ -55,6 +58,10 @@ class Backend(QObject):
     diag_progress = Signal(int, int, str)       # done, total, "phase|address"
     diag_report = Signal(object)                # obd.diagnostics.DiagReport
     diag_running = Signal(bool)
+    history_changed = Signal()
+    explorer_result = Signal(dict)              # one request: tx, req, raw, responses, error
+    explorer_scan_row = Signal(int, int, dict)  # done, total, row
+    explorer_scan_running = Signal(bool)
 
     def __init__(self) -> None:
         super().__init__()
@@ -77,6 +84,10 @@ class Backend(QObject):
         self._tab = "overview"
         self._diag = None
         self.last_snapshot: Snapshot | None = None
+        self.db_path: Path | None = None          # set by the app; None = no logging
+        self.logging_enabled = True
+        self._logger = None
+        self._scan_cancel = False
 
     # ------------------------------------------------------------ infra
     def _run(self) -> None:
@@ -160,6 +171,21 @@ class Backend(QObject):
     def restart_polling(self) -> None:
         self._submit(self._start_polling())
 
+    def explorer_request(self, tx: str, req: str) -> None:
+        self._submit(self._explorer_request(tx, req))
+
+    def explorer_scan(self, tx: str, start: int, end: int) -> None:
+        self._submit(self._explorer_scan(tx, start, end))
+
+    def cancel_explorer_scan(self) -> None:
+        self._scan_cancel = True
+
+    def reset_trip(self) -> None:
+        def _reset():
+            if self._poller is not None:
+                self._poller.trip.reset()
+        self._loop.call_soon_threadsafe(_reset)
+
     def run_diagnostics(self, full: bool = False) -> None:
         self._submit(self._run_diagnostics(full))
 
@@ -202,7 +228,27 @@ class Backend(QObject):
 
     def _publish_snapshot(self, snap: Snapshot) -> None:
         self.last_snapshot = snap
+        if self._logger is not None:
+            try:
+                self._logger.log(snap.values, snap.derived, snap.updated)
+            except Exception:  # noqa: BLE001 - logging must never break polling
+                log.exception("Session logging failed")
         self.snapshot.emit(snap)
+
+    def _start_logging(self, transport_desc: str) -> None:
+        if not (self.logging_enabled and self.db_path):
+            return
+        from nirodash.storage.db import SessionLogger
+
+        if self._logger is None:
+            self._logger = SessionLogger(self.db_path)
+        self._logger.start(transport_desc)
+        self.history_changed.emit()
+
+    def _end_logging(self) -> None:
+        if self._logger is not None:
+            self._logger.end()
+            self.history_changed.emit()
 
     async def _run_diagnostics(self, full: bool) -> None:
         from nirodash.obd.diagnostics import Diagnostics
@@ -224,6 +270,59 @@ class Backend(QObject):
         finally:
             self._diag = None
             self.diag_running.emit(False)
+            if self._session is not None:
+                await self._start_polling()
+
+    async def _explorer_request(self, tx: str, req: str) -> None:
+        s = self._require()
+        out = {"tx": tx.upper(), "req": req.replace(" ", "").upper(), "raw": "", "responses": [], "error": ""}
+        try:
+            r = await s.request(tx, req, timeout=2.5, retries=0, atst="C8")
+        except ForbiddenCommandError as exc:
+            out["error"] = f"BLOQUEADO: {exc.reason}"
+            self.explorer_result.emit(out)
+            return
+        out["raw"] = r.raw
+        for hdr, resp in sorted(r.responses.items()):
+            item = {"rx": hdr, "kind": type(resp).__name__}
+            if isinstance(resp, Positive):
+                item.update(raw=resp.raw.hex(" ").upper(), data=resp.data.hex(" ").upper())
+            elif isinstance(resp, Negative):
+                item.update(nrc=f"0x{resp.nrc:02X} {resp.name}")
+            else:
+                item.update(reason=getattr(resp, "reason", ""))
+            out["responses"].append(item)
+        if not r.responses:
+            out["error"] = ", ".join(e.value for e in r.errors) or "sem resposta"
+        if self._capture:
+            self._capture.event("explorer", tx=out["tx"], req=out["req"])
+        self.explorer_result.emit(out)
+
+    async def _explorer_scan(self, tx: str, start: int, end: int) -> None:
+        """Read-only DID range scan with UDS 22 (max 256 DIDs). Polling pauses meanwhile."""
+        s = self._require()
+        end = min(end, start + 255, 0xFFFF)
+        self._scan_cancel = False
+        await self._stop_polling()
+        self.explorer_scan_running.emit(True)
+        rx = f"{int(tx, 16) + 8:03X}"
+        try:
+            total = end - start + 1
+            for n, did in enumerate(range(start, end + 1), 1):
+                if self._scan_cancel:
+                    break
+                r = await s.request(tx, f"22{did:04X}", timeout=1.0, retries=0, atst="19")
+                resp = r.responses.get(rx)
+                row = {"did": f"{did:04X}", "result": "", "length": None}
+                if isinstance(resp, Positive):
+                    row.update(result="ok", length=len(resp.data), data=resp.data.hex(" ").upper())
+                elif isinstance(resp, Negative):
+                    row.update(result=f"NRC 0x{resp.nrc:02X}")
+                else:
+                    row.update(result="-")
+                self.explorer_scan_row.emit(n, total, row)
+        finally:
+            self.explorer_scan_running.emit(False)
             if self._session is not None:
                 await self._start_polling()
 
@@ -339,12 +438,14 @@ class Backend(QObject):
         self.state_changed.emit("connected")
         if self._capture:
             self._capture.event("connected", transport=transport.description, adapter=info.version)
+        self._start_logging(transport.description)
         await self._start_polling()
 
     async def _disconnect(self, user: bool = True) -> None:
         if user:
             self._user_disconnect = True
         await self._stop_polling()
+        self._end_logging()
         s, self._session = self._session, None
         if s is not None:
             await s.close()

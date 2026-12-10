@@ -11,6 +11,12 @@ from PySide6.QtWidgets import (
 from nirodash import __version__
 from nirodash.i18n import LANGUAGES, tr
 from nirodash.ui.pages.battery import BatteryPage
+from nirodash.ui.pages.charging import ChargingPage
+from nirodash.ui.pages.climate import ClimatePage
+from nirodash.ui.pages.drive import DrivePage
+from nirodash.ui.pages.explorer import ExplorerPage
+from nirodash.ui.pages.history import HistoryPage
+from nirodash.ui.pages.tyres import TyresPage
 from nirodash.ui.pages.connection import ConnectionPage
 from nirodash.ui.pages.diagnostics import DiagnosticsPage
 from nirodash.ui.pages.overview import OverviewPage
@@ -20,10 +26,12 @@ from nirodash.ui.widgets import Card, pill, set_status, styled
 from nirodash.worker import Backend
 
 NAV = [
-    ("connection", None), ("overview", None), ("battery", None), ("charging", "M5"), ("drive", "M5"),
-    ("tyres", "M5"), ("climate", "M5"), ("diagnostics", None), ("history", "M5"), ("explorer", "M5"),
+    ("connection", None), ("overview", None), ("battery", None), ("charging", None), ("drive", None),
+    ("tyres", None), ("climate", None), ("diagnostics", None), ("history", None), ("explorer", None),
     ("settings", None),
 ]
+
+LIVE_PAGES = ("overview", "battery", "charging", "drive", "tyres", "climate")
 
 STATE_STATUS = {"connected": "ok", "connecting": "info", "scanning": "info", "reconnecting": "warn",
                 "disconnected": ""}
@@ -180,6 +188,18 @@ class MainWindow(QMainWindow):
                 page = BatteryPage(backend)
             elif key == "diagnostics":
                 page = DiagnosticsPage(backend, settings)
+            elif key == "charging":
+                page = ChargingPage(backend)
+            elif key == "drive":
+                page = DrivePage(backend)
+            elif key == "tyres":
+                page = TyresPage(backend)
+            elif key == "climate":
+                page = ClimatePage(backend)
+            elif key == "history":
+                page = HistoryPage(backend, settings)
+            elif key == "explorer":
+                page = ExplorerPage(backend)
             elif key == "settings":
                 page = SettingsPage(self)
             else:
@@ -213,7 +233,7 @@ class MainWindow(QMainWindow):
         set_status(self.pill_state, STATE_STATUS.get(state, ""))
 
     def _on_snapshot(self, snap) -> None:
-        for key in ("overview", "battery"):
+        for key in LIVE_PAGES:
             self.pages[key].update_snapshot(snap)
         av = snap.values.get("adapter_v")
         if isinstance(av, (int, float)):
@@ -258,6 +278,9 @@ class MainWindow(QMainWindow):
         QApplication.instance().setStyleSheet(stylesheet(pal))
         for chart in self.findChildren(TrendChart):
             chart.apply_palette()
+        for page in getattr(self, "pages", {}).values():
+            if hasattr(page, "apply_palette"):
+                page.apply_palette()
         self.update()
 
     def retranslate(self) -> None:

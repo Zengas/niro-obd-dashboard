@@ -110,6 +110,10 @@ class SimulatedCar:
             m[28], m[29] = base, next(n for n in range(96) if not self._bump(n)) + 1
             op = int.from_bytes(m[49:53], "big") + int(time.monotonic() - self.t0)
             m[49:53] = op.to_bytes(4, "big")
+            rpm = int(self._speed() * 66) if self.state == "ready" else 0     # d53-54 motor rpm
+            m[56:58] = rpm.to_bytes(2, "big", signed=True)
+        elif key == "7E2|22E004" and len(m) >= 17 and self.state == "ready":
+            m[13:15] = int(self._speed() / 0.015625).to_bytes(2, "little", signed=True)   # d10-11 speed
         elif key in ("7E4|220102", "7E4|220103", "7E4|220104") and len(m) >= 39:
             first = {"2": 0, "3": 32, "4": 64}[key[-1]]
             for k in range(32):
@@ -125,6 +129,11 @@ class SimulatedCar:
             hdrs = {k.split("|")[0] for st in cls._TEMPLATES.values() if isinstance(st, dict) for k in st}
             cls._PRESENT = (hdrs - {"7DF"}) | {"7E5"}
         return cls._PRESENT
+
+    def _speed(self) -> float:
+        """Simulated urban drive cycle (km/h), consistent with the simulated current."""
+        t = time.monotonic() - self.t0
+        return max(0.0, 32 + 22 * math.sin(t / 6.0) + 6 * math.sin(t / 1.7))
 
     @staticmethod
     def _bump(n: int) -> bool:

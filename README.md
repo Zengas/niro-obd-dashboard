@@ -5,7 +5,7 @@ A Windows 11 application that connects over **Bluetooth Low Energy** to a **Vgat
 > ⚠️ **Read-only and use at your own risk.** NiroDash only *reads* data. It cannot clear fault codes, reset ECUs, write parameters or activate anything. This is enforced in code by an allow-list with automated tests (see "Safety").
 > This software is not affiliated with Kia or Vgate. Using diagnostic tools is your own responsibility and can have consequences for your warranty. **Use it only while parked or as a passenger**: never operate the dashboard while driving.
 
-**Status:** milestone 3: connection, sample read and capture, live **Overview** and **Battery** tabs with automatic polling and car-state detection. Battery data is verified on a real 2024 Niro EV (SG2). Milestone 4 adds **Diagnostics**: ECU discovery, fault codes from every module (UDS) and standard OBD, and a PDF/HTML/CSV report.
+**Status:** milestone 3: connection, sample read and capture, live **Overview** and **Battery** tabs with automatic polling and car-state detection. Battery data is verified on a real 2024 Niro EV (SG2). Milestone 5 adds Charging, Drive & motor, Tyres, Climate, History (SQLite) and Explorer. Milestone 4 added **Diagnostics**: ECU discovery, fault codes from every module (UDS) and standard OBD, and a PDF/HTML/CSV report.
 
 ---
 
@@ -92,6 +92,13 @@ A hollow circle "○" next to a value means it is decoded with a borrowed defini
 - Code descriptions: generic codes use the OBDex table (English). Kia-specific codes show "manufacturer-specific – description not available" because no reliable public source exists.
 - The report (PDF/HTML/CSV) is saved in `Documents\NiroDash\reports`. "Hide part of the VIN" is on by default.
 - Polling pauses during a scan and resumes afterwards.
+## 7d. The other tabs (milestone 5)
+- **Carregamento:** charging state (AC/DC/plugged), power into the battery, energy added in this session, time to 100 % (estimate), charger power, AC current, station limit from the pilot signal (J1772), inlet temperatures, power-vs-SOC curve, lifetime charge counts and hours.
+- **Condução e motor:** speed (VCU), battery power (regen shown as "A regenerar"), motor rpm, accelerator, and a trip computer since connecting: distance, energy used/regenerated, consumption, peak power. "Repor" resets the trip.
+- **Pneus:** pressures (confirmed against the car) and temperatures (unverified) on a car outline.
+- **Climatização:** cabin, outside and vent temperatures, heater loop.
+- **Histórico e registos:** every connection is logged to `Documents\NiroDash\nirodash.db` (about one value per second per signal). Pick a session, chart any value, export CSV/Excel, delete a session, or replay a capture file.
+- **Explorador:** send any allowed read request to a module and see the raw reply with numbered bytes and known values; scan a range of identifiers (UDS 22, max 256) to discover data. Everything passes the safety guard; write/clear requests are blocked.
 ## 8. Troubleshooting
 | Symptom | Likely cause / fix |
 |---|---|

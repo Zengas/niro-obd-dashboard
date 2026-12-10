@@ -39,6 +39,10 @@ def test_every_literal_key_used_in_code_exists():
     used |= {f"diag.phase.{p}" for p in ("discover", "identify", "dtc", "obd")}
     used |= {f"rep.scan.{m}" for m in ("quick", "full")}
     used |= {f"rep.col.{c}" for c in ("ecu", "ecu_name", "code", "ftb", "description", "status", "status_byte", "source", "part", "sw", "result")}
+    from nirodash.storage.db import LOG_KEYS
+
+    used |= {f"key.{k}" for k in LOG_KEYS}
+    used |= {f"chg.kind.{k}" for k in ("ac", "dc", "plugged", "none")} | {f"tyr.{w}" for w in ("fl", "fr", "rl", "rr")}
     used = {k for k in used if not k.endswith(".")}   # prefixes such as tr("rep.col." + c)
     missing = sorted(k for k in used if k not in pt or k not in en)
     assert not missing, missing
@@ -142,6 +146,42 @@ def test_diagnostics_page_quick_scan(qtbot, window):
     assert page.lbl_empty.isVisible() or page.lbl_empty.text()
     assert page.tbl_ecu.rowCount() == len(rep.ecus)
     qtbot.waitUntil(lambda: page.btn_quick.isEnabled(), timeout=5000)
+
+
+def test_m5_pages_live_data_explorer_and_history(qtbot, window, tmp_path):
+    win, backend = window
+    backend.db_path = tmp_path / "hist.db"
+    with qtbot.waitSignal(backend.state_changed, timeout=5000, check_params_cb=lambda s: s == "connected"):
+        backend.connect_simulator("ready")
+    for tab in ("drive", "tyres", "climate", "charging"):
+        win.nav.setCurrentRow([k for k, _ in __import__("nirodash.ui.main_window", fromlist=["NAV"]).NAV].index(tab))
+        qtbot.wait(300)
+    win.nav.setCurrentRow(5)            # tyres
+    qtbot.waitUntil(lambda: win.pages["tyres"].car.data["fl"][0] is not None, timeout=15000)
+    win.nav.setCurrentRow(6)            # climate
+    qtbot.waitUntil(lambda: backend.last_snapshot and backend.last_snapshot.values.get("cabin_t") == 22.0, timeout=15000)
+    win.nav.setCurrentRow(4)            # drive
+    qtbot.waitUntil(lambda: "vehicle_speed_kmh" in backend.last_snapshot.values, timeout=15000)
+    assert "trip_kwh_out" in backend.last_snapshot.derived
+    exp = win.pages["explorer"]
+    exp.txt_req.setText("220105")
+    with qtbot.waitSignal(backend.explorer_result, timeout=8000) as blocker:
+        exp._send()
+    assert blocker.args[0]["responses"][0]["kind"] == "Positive"
+    assert "soh = 100.0" in exp.out.toPlainText()
+    exp.txt_req.setText("2E010100")
+    assert not exp.btn_send.isEnabled() and "BLOQUEADO" in exp.lbl_guard.text().upper()
+    rows = []
+    backend.explorer_scan_row.connect(lambda d, n, r: rows.append(r))
+    with qtbot.waitSignal(backend.explorer_scan_running, timeout=20000, check_params_cb=lambda r: not r):
+        backend.explorer_scan("7E4", 0x0100, 0x0106)
+    assert {r["did"] for r in rows if r["result"] == "ok"} >= {"0101", "0105"}
+    hist = win.pages["history"]
+    qtbot.waitUntil(lambda: backend._logger is not None and backend._logger.session_id is not None, timeout=5000)
+    backend._loop.call_soon_threadsafe(backend._logger.flush)
+    qtbot.wait(500)
+    hist.refresh()
+    assert hist.table.rowCount() >= 1
 
 
 def test_language_and_theme_switch(qtbot, window):

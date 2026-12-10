@@ -1,0 +1,22 @@
+# VCU (7E2 -> 7EA), Kia Niro EV 2023-24 (SG2). Byte = OBDb bix / 8 (data after "62 E0 04").
+# OBDb "blsb" = little-endian. Captures: CAP-ON (READY idle), CAP-MOVE (sg2_ready_moving: 20 m drive).
+ecu: VCU
+name: Vehicle control unit
+request_header: "7E2"
+response_header: "7EA"
+requests:
+  - id: vcu_e004
+    service: "22"
+    did: "E004"
+    group: fast
+    min_length: 14
+    signals:
+      - {key: accel_pedal_pct, byte: 8, length: 2, endian: little, scale: 0.001953125, unit: "%", min: 0, max: 100, decimals: 0, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_ACCELERATOR_PEDAL_POSITION, bix 64, blsb, /512)",
+         notes: "0 in CAP-ON."}
+      - {key: vehicle_speed_kmh, byte: 10, length: 2, endian: little, signed: true, scale: 0.015625, unit: "km/h", min: -60, max: 200, decimals: 1, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_VSS_HD, bix 80, blsb, x156.25/10000)",
+         notes: "CAP-ON 0; CAP-MOVE 15.4 km/h during a 20 m acceleration - plausible, not yet compared with the speedometer."}
+      - {key: aux_v_vcu, byte: 12, length: 2, endian: little, scale: 0.0004883, unit: V, min: 8, max: 16, decimals: 2, zero_is_null: true, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_12V_V, bix 96, blsb, x4.883/10000, nullmin 0)",
+         notes: "CAP-ON 13.84 V (BMS 13.5 V, charger 13.79 V, adapter 13.1 V)."}

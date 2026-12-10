@@ -22,6 +22,7 @@ from nirodash.elm.session import Elm327Session
 from nirodash.obd.carstate import CarState, classify
 from nirodash.obd.derived import derive
 from nirodash.obd.pids import EcuFile, Request, decode
+from nirodash.obd.trip import TripComputer
 from nirodash.obd.uds import Positive
 
 log = logging.getLogger(__name__)
@@ -82,6 +83,7 @@ class Poller:
         self._bms_answered = True
         self.stopped_for_sleep = False
         self._charge_votes = 0
+        self.trip = TripComputer()
 
     # ------------------------------------------------------------ control
     def set_wanted(self, ids: set[str]) -> None:
@@ -186,6 +188,11 @@ class Poller:
         self.snapshot.rejected.update(dec.rejected)
         if rid == BMS_PRIMARY:
             await self._update_state(read_voltage=False)
+            v, i = self.snapshot.values.get("hv_voltage"), self.snapshot.values.get("hv_current")
+            if "hv_current" in updated and isinstance(v, (int, float)) and isinstance(i, (int, float)):
+                self.trip.add_power(now, v * i / 1000.0, self._state is CarState.CHARGING)
+        if "vehicle_speed_kmh" in updated:
+            self.trip.add_speed(now, float(self.snapshot.values["vehicle_speed_kmh"]))
         self._publish(updated)
 
     async def _dtc_count(self) -> None:
@@ -232,6 +239,7 @@ class Poller:
     def _publish(self, updated: set) -> None:
         s = self.snapshot
         s.derived = derive(s.values, s.arrays)
+        s.derived.update(self.trip.as_values())
         s.updated = set(updated)
         self.publish(Snapshot(dict(s.values), {k: dict(v) for k, v in s.arrays.items()}, dict(s.derived),
                               dict(s.stamps), dict(s.rejected), s.state, s.adapter_v, set(updated)))

@@ -1,35 +1,70 @@
-# On-board charger / charge control (744 -> 74C), Kia Niro EV 2023-24 (SG2)
-# Byte convention: 0-based index after "62 E0 0x".
-# 7E5 (OBC on DE) answers requestOutOfRange on SG2; charging data lives at 744.
+# Charging management VCMS (744 -> 74C; the car reports system name "VCMS"), Kia Niro EV 2023-24 (SG2).
+# Byte = OBDb bix / 8 (data after "62 E0 0x"). 1-bit OBDb signals: bix counts from the MSB, so
+# bit (LSB numbering) = 7 - (bix % 8).
+# 7E5 (OBC) answers requestOutOfRange to the DE requests on SG2; charging data lives here.
+# Captures: CAP-ON (READY, not charging), CAP-AC (AC charging ~2.9 kW into the pack, 16 A EVSE).
 ecu: CHG
-name: Charger
+name: Charging management (VCMS)
 request_header: "744"
 response_header: "74C"
 requests:
   - id: chg_e001
     service: "22"
     did: "E001"
-    group: slow
-    min_length: 13
+    group: medium
+    min_length: 30
     signals:
       - {key: aux_v_charger, byte: 11, length: 2, scale: 0.01, unit: V, min: 8, max: 16, decimals: 2, verified: false,
          source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_AUX_BATTERY_VOLTAGE, bix 88)",
          notes: "CAP-ON 13.79 V, CAP-AC 13.78 V."}
+      - {key: dc_charging, byte: 17, bit: 3, enum: {0: "off", 1: "on"}, source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_DC_CHRG_STATE, bix 140)",
+         verified: false, notes: "0 in CAP-ON and CAP-AC (no DC capture yet)."}
+      - {key: ac_charging, byte: 17, bit: 2, enum: {0: "off", 1: "on"}, source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_AC_CHRG_STATE, bix 141)",
+         verified: false, notes: "CAP-AC 1, CAP-ON 0."}
+      - {key: ac_input_current, byte: 23, length: 2, scale: 0.1, unit: A, min: 0, max: 80, decimals: 1, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_OBC_CHRG_AC_CURRENT, bix 184)",
+         notes: "CAP-AC 16.0 A (EVSE pilot says 16 A), CAP-ON 0."}
+      - {key: est_charge_power_w, byte: 28, length: 2, scale: 10, offset: -50, unit: W, min: 0, max: 400000, decimals: 0, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_ESTIMATED_CHRG_POWER, bix 224, x10 -50)",
+         notes: "CAP-AC 3150 W (pack received ~2.9 kW incl. losses/heating). Raw 0 -> -50 W -> discarded by min."}
   - id: chg_e003
     service: "22"
     did: "E003"
     group: medium
-    min_length: 15
+    min_length: 38
     signals:
+      - {key: cp_voltage, byte: 6, scale: 0.1, unit: V, min: 0, max: 15, decimals: 1, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_CP_VOLTAGE, bix 48)",
+         notes: "CAP-AC 5.7 V = J1772 state C (charging) nominal 6 V."}
+      - {key: cp_duty_pct, byte: 7, length: 2, scale: 0.1, unit: "%", min: 0, max: 100, decimals: 1, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_CP_DUTY_CYCLE, bix 56)",
+         notes: "CAP-AC 26.7 % -> J1772: 0.6 A per % = 16.0 A, matches ac_input_current."}
       - {key: chg_dc_v, byte: 13, length: 2, scale: 0.1, unit: V, min: 0, max: 460, verified: false,
-         source: "observed in CAP-AC (0x0F9F = 399.9 V = pack voltage)",
-         notes: "HV-side voltage while charging; meaning when not charging unknown."}
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_HV_BATTERY_VOLTAGE, bix 104)",
+         notes: "CAP-AC 399.9 V = BMS pack voltage."}
+      - {key: soc_vcms, byte: 15, scale: 0.5, unit: "%", min: 0, max: 100, verified: true,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_SOC_VCMS, bix 120)",
+         notes: "CAP-AC 91.5 % = BMS soc_display 91.5 % (dashboard 91 %, user confirmed 2026-12-09)."}
+      - {key: ac_charge_count, byte: 30, length: 2, min: 0, max: 65535, decimals: 0, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_AC_CHARGING_COUNTER, bix 240)", notes: "CAP-AC 83"}
+      - {key: dc_charge_count, byte: 32, length: 2, min: 0, max: 65535, decimals: 0, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_CHRG_CNT, bix 256)", notes: "CAP-AC 53"}
+      - {key: ac_charge_hours, byte: 34, length: 2, unit: h, min: 0, max: 65535, decimals: 0, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_VCMS__AC_CHARGING_TIME, bix 272)", notes: "CAP-AC 604 h"}
+      - {key: dc_charge_hours, byte: 36, length: 2, unit: h, min: 0, max: 65535, decimals: 0, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_DC_CHRG_TIME, bix 288)", notes: "CAP-AC 38 h"}
   - id: chg_e004
     service: "22"
     did: "E004"
     group: slow
     min_length: 11
     signals:
+      - {key: main_relay, byte: 4, bit: 2, enum: {0: "off", 1: "on"}, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_BATTERY_MAIN_RELAY_STATUS, bix 37)",
+         notes: "1 in CAP-ON (READY) and CAP-AC."}
+      - {key: plug_connected, byte: 4, bit: 0, enum: {0: "no", 1: "yes"}, verified: false,
+         source: "observed on SG2: CAP-AC 0x05 vs CAP-ON 0x04 (OBDb DE puts 'socket connected' at bix 38 = bit 1, which is 0 in both)",
+         notes: "Bit 0 differs between charging and not charging; bit 1 does not."}
       - {key: dc_inlet_t1, byte: 8, offset: -50, unit: "°C", min: -40, max: 150, decimals: 0, verified: false,
          source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_DC_INLET_T_1, bix 64)", notes: "CAP-ON 20 °C"}
       - {key: dc_inlet_t2, byte: 9, offset: -50, unit: "°C", min: -40, max: 150, decimals: 0, verified: false,

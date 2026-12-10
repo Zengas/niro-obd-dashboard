@@ -184,3 +184,34 @@ def test_fixtures_have_no_vin_serial():
     for p in FIX.glob("*.jsonl"):
         meta = json.loads(p.read_text(encoding="utf-8").splitlines()[0])
         assert meta["vin_masked"] is True
+
+
+CAP_MOVE = FIX / "sg2_ready_moving_20261209.jsonl"
+
+
+def test_vcu_speed_and_12v(files):
+    idle = dec(files, "VCU", "vcu_e004", CAP_ON).values
+    assert idle["vehicle_speed_kmh"] == 0 and idle["aux_v_vcu"] == pytest.approx(13.84, abs=0.01)
+    assert dec(files, "VCU", "vcu_e004", CAP_MOVE).values["vehicle_speed_kmh"] == pytest.approx(15.4, abs=0.1)
+
+
+def test_hvac_temperatures(files):
+    v = dec(files, "HVAC", "hvac_0100", CAP_ON).values
+    assert (v["cabin_t"], v["ambient_t"], v["hvac_speed_kmh"]) == (22.0, 14.0, 0)
+    assert dec(files, "HVAC", "hvac_0100", CAP_AC).values["ambient_t"] == 14.5
+    assert dec(files, "HVAC", "hvac_0101", CAP_ON).values["vent_t"] == 21.5
+
+
+def test_charging_signals_ac_vs_idle(files):
+    ac = dec(files, "CHG", "chg_e001", CAP_AC).values
+    idle = dec(files, "CHG", "chg_e001", CAP_ON).values
+    assert (ac["ac_charging"], idle["ac_charging"]) == ("on", "off")
+    assert ac["dc_charging"] == "off" and ac["ac_input_current"] == 16.0 and ac["est_charge_power_w"] == 3150
+    assert idle["est_charge_power_w"] is None                                    # raw 0 -> -50 W -> discarded
+    e3 = dec(files, "CHG", "chg_e003", CAP_AC).values
+    assert (e3["cp_voltage"], e3["cp_duty_pct"], e3["soc_vcms"]) == (5.7, 26.7, 91.5)
+    assert round(e3["cp_duty_pct"] * 0.6, 1) == ac["ac_input_current"]            # J1772: 0.6 A per % duty
+    assert (e3["ac_charge_count"], e3["dc_charge_count"], e3["ac_charge_hours"], e3["dc_charge_hours"]) == (83, 53, 604, 38)
+    e4ac, e4on = dec(files, "CHG", "chg_e004", CAP_AC).values, dec(files, "CHG", "chg_e004", CAP_ON).values
+    assert (e4ac["plug_connected"], e4on["plug_connected"]) == ("yes", "no")
+    assert e4ac["main_relay"] == e4on["main_relay"] == "on"

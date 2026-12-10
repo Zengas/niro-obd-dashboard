@@ -141,9 +141,39 @@ def test_charging_needs_consecutive_samples():
 
     p.snapshot, p._state, p._bms_answered, p._charge_votes = Snapshot(adapter_v=13.1), CarState.READY, True, 0
     p.on_state, p.on_log, p.publish = (lambda s: None), (lambda m: None), (lambda s: None)
+    from nirodash.obd.trip import TripComputer
+
+    p.trip = TripComputer()
     p.snapshot.values.update({"hv_current": -7.0, "motor_rpm": 0})
     import asyncio
 
     for expected in (CarState.READY, CarState.READY, CarState.CHARGING):
         asyncio.run(p._update_state(read_voltage=False))
         assert p.state is expected
+
+
+def test_trip_computer_on_real_drive():
+    from nirodash.obd.trip import TripComputer
+
+    tc = TripComputer()
+    for t, v in _drive_samples():
+        tc.add_power(t, v["hv_voltage"] * v["hv_current"] / 1000, charging=False)
+    vals = tc.as_values()
+    assert vals["trip_kwh_out"] == pytest.approx(2.06, abs=0.02)
+    assert vals["trip_kwh_regen"] == pytest.approx(0.55, abs=0.02)
+    assert vals["trip_max_power_kw"] == pytest.approx(59.7, abs=0.1) and vals["trip_max_regen_kw"] == pytest.approx(-81.9, abs=0.1)
+    tc.add_speed(0, 50)
+    tc.add_speed(3.6, 50)          # 3.6 s at 50 km/h = 50 m
+    assert tc.trip.km == pytest.approx(0.05)
+    tc.add_speed(100, 50)          # 96 s gap -> not integrated
+    assert tc.trip.km == pytest.approx(0.05)
+
+
+def test_trip_charging_energy():
+    from nirodash.obd.trip import TripComputer
+
+    tc = TripComputer()
+    for k in range(0, 3601, 2):
+        tc.add_power(float(k), -7.0, charging=True)
+    assert tc.as_values()["charge_session_kwh"] == pytest.approx(7.0, abs=0.01)
+    assert tc.trip.kwh_regen == 0

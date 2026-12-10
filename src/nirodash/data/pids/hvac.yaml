@@ -1,0 +1,40 @@
+# HVAC / climate (7B3 -> 7BB), Kia Niro EV 2023-24 (SG2). Byte = OBDb bix / 8 (data after "62 01 0x").
+# Formula raw/2 - 40 (OBDb div 2, add -40). Captures: CAP-ON (READY, heating on), CAP-AC (charging).
+ecu: HVAC
+name: Climate control
+request_header: "7B3"
+response_header: "7BB"
+requests:
+  - id: hvac_0100
+    service: "22"
+    did: "0100"
+    group: medium
+    min_length: 30
+    signals:
+      - {key: cabin_t, byte: 5, scale: 0.5, offset: -40, unit: "°C", min: -40, max: 80, decimals: 1, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_TEMP_INT, bix 40)",
+         notes: "CAP-ON 22.0 °C, CAP-AC 21.5 °C (cabin heated)."}
+      - {key: ambient_t, byte: 6, scale: 0.5, offset: -40, unit: "°C", min: -40, max: 80, decimals: 1, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_TEMP_EXT, bix 48)",
+         notes: "CAP-ON 14.0 °C, CAP-AC 14.5 °C (battery 13-14 °C, December evening)."}
+      - {key: hvac_speed_kmh, byte: 29, unit: "km/h", min: 0, max: 255, decimals: 0, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_VSS_7B3, bix 232)", notes: "0 when parked."}
+  - id: hvac_0101
+    service: "22"
+    did: "0101"
+    group: medium
+    min_length: 10
+    signals:
+      - {key: vent_t, byte: 8, scale: 0.5, offset: -40, unit: "°C", min: -40, max: 87.5, decimals: 1, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVAC_IAT_PASSENGER_VENT, bix 64)", notes: "CAP-ON 21.5 °C"}
+      - {key: vent_legs_t, byte: 9, scale: 0.5, offset: -40, unit: "°C", min: -40, max: 87.5, decimals: 1, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVAC_IAT_PASSENGER_LEGS_VENT, bix 72)", notes: "CAP-ON 21.5 °C"}
+  - id: hvac_0102
+    service: "22"
+    did: "0102"
+    group: slow
+    min_length: 5
+    signals:
+      - {key: hvac_coolant_t, byte: 4, scale: 0.5, offset: -40, unit: "°C", min: -40, max: 87.5, decimals: 1, verified: false,
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVAC_COOLANT_T, bix 32)",
+         notes: "CAP-ON 54.5 °C with heating on - plausible for the heater loop, unconfirmed. (OBDb 'inverter T' at bix 96 reads -26.5 °C on SG2: omitted.)"}

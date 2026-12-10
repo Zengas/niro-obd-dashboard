@@ -50,6 +50,7 @@ def main(argv: list[str] | None = None) -> int:
     backend.auto_reconnect = settings.auto_reconnect
     backend.captures_dir = settings.captures_dir
     backend.mask_vin = settings.mask_vin_in_captures
+    backend.db_path = settings.documents_dir / "nirodash.db"
 
     win = MainWindow(backend, settings)
     win.show()
