@@ -2,7 +2,7 @@
 
 NiroDash is a read-only OBD-II/UDS desktop dashboard for a **Kia Niro EV 2023–2024 (2nd gen, EU spec)** on **Windows 11**. It talks to a **Vgate iCar Pro BLE 4.0** ELM327 clone over **BLE GATT** (not SPP, so there is no COM port).
 
-Stack: Python 3.12, PySide6 (Qt 6), bleak (WinRT BLE), pyqtgraph, pydantic and YAML PID files, SQLite. Approved plan: `C:\Users\RicardoCarvalho\.claude\plans\floating-orbiting-spindle-*.md`.
+Stack: Python 3.12, PySide6 (Qt 6), bleak (WinRT BLE), pyqtgraph, pydantic and YAML PID files, SQLite. The approved plan is summarised in `docs/plan.html`.
 
 ## 1. READ-ONLY SAFETY: non-negotiable, never weaken
 

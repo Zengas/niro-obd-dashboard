@@ -13,6 +13,7 @@ in replies to ``0902`` / ``22F190`` is replaced with '0' in the hex text.
 from __future__ import annotations
 
 import json
+import re
 import threading
 import time
 from datetime import datetime, timezone
@@ -22,6 +23,12 @@ from nirodash import __version__
 
 _VIN_CMDS = {"0902": 3, "22F190": 3}   # cmd -> payload index where VIN starts
 _SERIAL_FROM = 11                      # VIN chars 12..17 are the serial number
+_MAC = re.compile(r"\b([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}\b")
+
+
+def mask_mac(text: str) -> str:
+    """Hide the first four octets of a Bluetooth address (captures may be shared)."""
+    return _MAC.sub(lambda m: "XX:XX:XX:XX:" + m.group(0)[-5:], text)
 
 
 def mask_vin_in_reply(cmd: str, reply: str) -> str:
@@ -80,7 +87,7 @@ class CaptureWriter:
             "type": "meta",
             "app": "NiroDash",
             "version": __version__,
-            "transport": transport_desc,
+            "transport": mask_mac(transport_desc),
             "started": datetime.now(timezone.utc).isoformat(),
             "vin_masked": mask_vin,
         })

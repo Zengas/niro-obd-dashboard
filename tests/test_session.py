@@ -144,3 +144,12 @@ async def test_cancelled_request_does_not_poison_next_command():
     r = await s.request("7E4", "22F187")       # must not receive the late VIN frames
     assert isinstance(r.responses.get("7EC"), Positive)
     await s.close()
+
+
+def test_capture_meta_masks_bluetooth_address(tmp_path):
+    from nirodash.transport.capture import CaptureWriter, mask_mac
+
+    assert mask_mac("BLE XX:XX:XX:XX:5B:94 (svc 18f0)") == "BLE XX:XX:XX:XX:5B:94 (svc 18f0)"
+    cw = CaptureWriter(tmp_path / "c.jsonl", "BLE XX:XX:XX:XX:5B:94", mask_vin=True)
+    cw.close()
+    assert "F5:88" not in (tmp_path / "c.jsonl").read_text()
