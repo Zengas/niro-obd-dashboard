@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nirodash"
-version = "0.9.0"
+version = "1.0.0"
 description = "Read-only OBD-II / UDS dashboard for the Kia Niro EV (2023-2024) over a BLE ELM327 adapter"
 requires-python = ">=3.12"
 license = "MIT"

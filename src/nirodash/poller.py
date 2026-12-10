@@ -31,6 +31,7 @@ log = logging.getLogger(__name__)
 BMS_PRIMARY = "bms_0101"
 DTC_REQUEST_ID = "obd_dtc_count"
 CHARGE_CONFIRM_SAMPLES = 3     # consecutive "charging" evaluations before switching state
+ASLEEP_AFTER_MISSES = 2        # consecutive silent BMS polls before the state becomes ASLEEP
 
 
 @dataclass
@@ -82,6 +83,7 @@ class Poller:
         self._state = CarState.UNKNOWN
         self._idle_since: float | None = None
         self._bms_answered = True
+        self._bms_miss = 0
         self.stopped_for_sleep = False
         self._charge_votes = 0
         self.trip = TripComputer()
@@ -165,7 +167,14 @@ class Poller:
                                             atst=req.atst.upper() if req.atst else None)
         pos = result.positive(job.ecu.response_header)
         if rid == BMS_PRIMARY:
-            self._bms_answered = pos is not None
+            # The BMS counts as awake if it sent anything at all - an incomplete multi-frame reply
+            # (only the first frame, seen while the car wakes up, capture 2026-12-10 14:58) or a
+            # negative response. Only two silent polls in a row mean ASLEEP.
+            hdr = job.ecu.response_header
+            heard = (pos is not None or hdr in result.responses
+                     or any(e.header == hdr for e in result.isotp_errors))
+            self._bms_miss = 0 if heard else self._bms_miss + 1
+            self._bms_answered = self._bms_miss < ASLEEP_AFTER_MISSES
         if pos is None:
             for s in req.signals:
                 self.snapshot.rejected[s.key] = "no response" if not result.responses else "negative response"

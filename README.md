@@ -64,7 +64,7 @@ A hollow circle **○** next to a value means it is decoded with a definition bo
 
 | Verified (captures + cross-checks + your confirmation) | Decoded, plausible, not yet confirmed (○) |
 |---|---|
-| Pack voltage (= sum of 96 cells), current and sign, power, BMS SOC, dashboard SOC (91.5 % vs 91 % shown), SOH (= Car Scanner and dealer), 96 cell voltages, min/max cell, 16 temperatures, 12 V (BMS), lifetime kWh/Ah counters (match the energy integrated over an 8 km drive), operating time, odometer (= dashboard), tyre pressures (= cluster), VCMS SOC, fault codes per module | Speed, accelerator, motor rpm, climate temperatures, charging state / AC current / charger power / pilot signal, charge counters, tyre temperatures, isolation resistance, the 4 extra temperature sensors |
+| Pack voltage (= sum of 96 cells), current and sign, power, BMS SOC, dashboard SOC (91.5 % vs 91 % shown), SOH (= Car Scanner and dealer), 96 cell voltages, min/max cell, 16 temperatures, 12 V (BMS), lifetime kWh/Ah counters (match the energy integrated over an 8 km drive), operating time, odometer (= dashboard), tyre pressures (= cluster), VCMS SOC, fault codes per module, **speed** (integrated distance = odometer), **AC charging state, AC current, charger power, pilot signal, plug, AC charge counter** (two different chargers, 16 A and 24 A) | Accelerator, motor rpm (absolute scale), climate temperatures, DC charging values, charge hours, tyre temperatures, isolation resistance, the 4 extra temperature sensors |
 
 Values that do not match this car are **not shown**: available charge/discharge power, "inlet temperature", and the first-generation motor/inverter temperature blocks.
 

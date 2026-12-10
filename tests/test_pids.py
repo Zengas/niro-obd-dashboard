@@ -215,3 +215,43 @@ def test_charging_signals_ac_vs_idle(files):
     e4ac, e4on = dec(files, "CHG", "chg_e004", CAP_AC).values, dec(files, "CHG", "chg_e004", CAP_ON).values
     assert (e4ac["plug_connected"], e4on["plug_connected"]) == ("yes", "no")
     assert e4ac["main_relay"] == e4on["main_relay"] == "on"
+
+
+CAP_DRIVE2 = FIX / "sg2_drive_7km_ac_20261210.jsonl"
+CAP_AC24 = FIX / "sg2_charging_ac24a_wakeup_20261210.jsonl"
+
+
+def test_second_ac_charger_24a(files):
+    e1 = dec(files, "CHG", "chg_e001", CAP_AC24).values
+    e3 = dec(files, "CHG", "chg_e003", CAP_AC24).values
+    assert e1["ac_charging"] == "on" and e1["ac_input_current"] == 24.1 and e1["est_charge_power_w"] == 4750
+    assert e3["cp_duty_pct"] == 40.1 and round(e3["cp_duty_pct"] * 0.6, 1) == 24.1   # J1772
+    assert e3["ac_charge_count"] == 84                                            # 83 the day before
+    assert dec(files, "CHG", "chg_e004", CAP_AC24).values["plug_connected"] == "yes"
+
+
+def test_speed_integral_matches_odometer():
+    import json as _json
+
+    from nirodash.elm.isotp import reassemble as _re
+    from nirodash.elm.parser import parse_response as _pr
+
+    files_ = load_all()
+    vreq = next(r for r in files_["VCU"].requests if r.id == "vcu_e004")
+    creq = next(r for r in files_["CLU"].requests if r.id == "clu_b002")
+    hdr, sp, odo = "7DF", [], []
+    for line in CAP_DRIVE2.read_text(encoding="utf-8").splitlines():
+        rec = _json.loads(line)
+        if rec["type"] != "exchange":
+            continue
+        if rec["cmd"].startswith("ATSH"):
+            hdr = rec["cmd"][4:]
+        for items in _re(_pr(rec["resp"]).frames).values():
+            for m in items:
+                if isinstance(m, bytes) and m[0] == 0x62:
+                    if (hdr, rec["cmd"]) == ("7E2", "22E004"):
+                        sp.append((rec["t"], decode(vreq, m[3:]).values["vehicle_speed_kmh"]))
+                    elif (hdr, rec["cmd"]) == ("7C6", "22B002"):
+                        odo.append(decode(creq, m[3:]).values["odometer_km"])
+    km = sum(abs(a[1] + b[1]) / 2 * (b[0] - a[0]) / 3600 for a, b in zip(sp, sp[1:]) if b[0] - a[0] <= 5)
+    assert odo[-1] - odo[0] == 7 and 6.0 <= km <= 8.0            # 7.26 km integrated, integer odometer

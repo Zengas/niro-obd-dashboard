@@ -110,7 +110,7 @@ class Diagnostics:
                 break
             self.progress(n, len(addrs), f"discover|{tx}")
             info = known.get(tx) or EcuInfo(tx=tx, name=f"ECU {tx}", name_en=f"ECU {tx}")
-            r = await self.s.request(tx, PROBE_DID, timeout=1.0, retries=0,
+            r = await self.s.request(tx, PROBE_DID, timeout=1.0, retries=0 if full else 1,
                                      atst=DISCOVERY_ATST if full else None)
             resp = r.responses.get(info.rx)
             if isinstance(resp, Positive):

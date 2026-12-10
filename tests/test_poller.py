@@ -177,3 +177,33 @@ def test_trip_charging_energy():
         tc.add_power(float(k), -7.0, charging=True)
     assert tc.as_values()["charge_session_kwh"] == pytest.approx(7.0, abs=0.01)
     assert tc.trip.kwh_regen == 0
+
+
+async def test_incomplete_bms_reply_is_not_asleep():
+    """Real capture 2026-12-10 (sg2_charging_ac24a_wakeup): while the car woke up the BMS sent only
+    the first frame ('incomplete message: 6/62 bytes'). That is an answer, not ASLEEP."""
+    from nirodash.elm.isotp import IsoTpError
+    from nirodash.elm.session import RequestResult
+
+    class StubSession:
+        async def request(self, tx, req, **_kw):
+            return RequestResult(tx, req, isotp_errors=[IsoTpError("7EC", "incomplete message: 6/62 bytes")])
+
+        async def read_voltage(self):
+            return 13.6
+
+    p = Poller(StubSession(), load_all())
+    for _ in range(3):
+        await p._execute("bms_0101")
+        assert p._bms_answered and p.state is not CarState.ASLEEP
+
+async def test_asleep_needs_two_silent_polls():
+    t, car = simulator_transport("asleep", latency=0.001)
+    s = Elm327Session(t)
+    await s.connect()
+    p = Poller(s, load_all())
+    await p._execute("bms_0101")
+    assert p._bms_answered            # one silent poll is not enough
+    await p._execute("bms_0101")
+    assert not p._bms_answered and p.state is CarState.ASLEEP
+    await s.close()

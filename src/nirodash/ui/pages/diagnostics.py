@@ -215,8 +215,12 @@ class DiagnosticsPage(QWidget):
                                    e.ident.get("hardware", ""), result]):
                 self.tbl_ecu.setItem(i, c, QTableWidgetItem(v))
         eh = self.tbl_ecu.horizontalHeader()
-        for c in range(5):
+        eh.setStretchLastSection(False)
+        for c in range(6):
             eh.setSectionResizeMode(c, QHeaderView.ResizeMode.ResizeToContents)
+        eh.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)   # module name absorbs the width; result stays visible
+        for i, e in enumerate(rep.ecus):
+            self.tbl_ecu.item(i, 1).setToolTip(ecu_name(e))
 
         o = rep.obd
         lines = [tr("rep.obd_line", s=len(o.stored), p=len(o.pending), m=len(o.permanent)),
