@@ -14,7 +14,7 @@ The interface is in **European Portuguese** by default; English can be selected 
 
 ## 1. Quick start (portable app)
 
-1. Unzip `NiroDash-portable-<version>.zip` anywhere (for example `C:\Programs\NiroDash`). Keep the whole `NiroDash` folder together.
+1. Download the latest `NiroDash-portable-<version>.zip` from [**Releases**](https://github.com/Zengas/niro-obd-dashboard/releases/latest), then unzip it anywhere (for example `C:\Programs\NiroDash`). Keep the whole `NiroDash` folder together.
 2. Run `NiroDash.exe`.
 3. The first time, Windows SmartScreen may say *"Windows protected your PC"*. Click **More info → Run anyway**. This happens because the app isn't code-signed, which costs a few hundred euros a year. The app makes no network connections.
 4. Optional: *Definições → Criar atalhos* creates Desktop and Start-menu shortcuts.
