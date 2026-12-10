@@ -13,6 +13,3 @@ captures/
 *.egg-info/
 capture-*.jsonl
 *.log
-
-# Personal icon override (never committed; e.g. a trademarked logo for private use only)
-assets/local/
