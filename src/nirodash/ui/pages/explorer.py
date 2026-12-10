@@ -41,8 +41,8 @@ class ExplorerPage(QWidget):
         root.setContentsMargins(0, 0, 0, 0)
         root.addWidget(scroll)
         g = QGridLayout(inner)
-        g.setContentsMargins(24, 20, 24, 24)
-        g.setSpacing(16)
+        g.setContentsMargins(32, 22, 32, 24)
+        g.setSpacing(18)
 
         # request card
         self.req_card = Card()

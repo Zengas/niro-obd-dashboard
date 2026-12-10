@@ -17,7 +17,7 @@ from nirodash import __version__
 from nirodash.i18n import LANGUAGES, tr
 from nirodash.logging_setup import log_dir
 from nirodash.ui.thresholds import DEFAULTS, THRESHOLDS
-from nirodash.ui.widgets import Card, styled
+from nirodash.ui.widgets import Card, equalize_columns, styled
 
 THRESHOLD_EDITABLE = ("aux_v", "cell_delta_mv", "batt_t", "soc_display", "soh", "tyre_bar")
 
@@ -67,8 +67,8 @@ class SettingsPage(QWidget):
         root.setContentsMargins(0, 0, 0, 0)
         root.addWidget(scroll)
         g = QGridLayout(inner)
-        g.setContentsMargins(24, 20, 24, 24)
-        g.setSpacing(16)
+        g.setContentsMargins(32, 22, 32, 24)
+        g.setSpacing(18)
         self.labels: dict[str, QLabel] = {}
 
         def lab(key: str) -> QLabel:
@@ -79,6 +79,7 @@ class SettingsPage(QWidget):
         # --- appearance
         self.c_look = Card()
         f = QFormLayout()
+        f.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
         self.cmb_lang = QComboBox()
         for code, name in LANGUAGES.items():
             self.cmb_lang.addItem(name, code)
@@ -87,11 +88,12 @@ class SettingsPage(QWidget):
         f.addRow(lab("settings.language"), self.cmb_lang)
         f.addRow(lab("settings.theme"), self.cmb_theme)
         self.c_look.body.addLayout(f)
-        g.addWidget(self.c_look, 0, 0)
+        g.addWidget(self.c_look, 0, 0, 1, 2)
 
         # --- polling & connection
         self.c_poll = Card()
         f = QFormLayout()
+        f.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
         self.sp_fast, self.sp_med, self.sp_slow = _spin(0.5, 10, 0.5, 1), _spin(2, 120, 1, 0), _spin(10, 600, 10, 0)
         self.sp_stop = _spin(1, 120, 1, 0)
         self.sp_fast.setValue(self.s.poll_fast_s)
@@ -109,11 +111,12 @@ class SettingsPage(QWidget):
         self.lbl_poll_hint = styled(QLabel(), "muted")
         self.lbl_poll_hint.setWordWrap(True)
         self.c_poll.body.addWidget(self.lbl_poll_hint)
-        g.addWidget(self.c_poll, 0, 1)
+        g.addWidget(self.c_poll, 0, 2, 1, 2)
 
         # --- data & privacy
         self.c_data = Card()
         f = QFormLayout()
+        f.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
         self.lbl_folder = QLabel(str(self.s.documents_dir))
         self.lbl_folder.setWordWrap(True)
         self.lbl_folder.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
@@ -125,16 +128,17 @@ class SettingsPage(QWidget):
         f.addRow(lab("set.logging"), self.chk_log)
         f.addRow(lab("set.mask"), self.chk_mask)
         self.c_data.body.addLayout(f)
-        row = QHBoxLayout()
+        row = QGridLayout()                                   # 2 + 1 buttons: the card is one third wide
+        row.setSpacing(8)
         self.btn_folder, self.btn_open, self.btn_logs = QPushButton(), QPushButton(), QPushButton()
-        for b in (self.btn_folder, self.btn_open, self.btn_logs):
-            row.addWidget(b)
-        row.addStretch(1)
+        row.addWidget(self.btn_folder, 0, 0)
+        row.addWidget(self.btn_open, 0, 1)
+        row.addWidget(self.btn_logs, 1, 0, 1, 2)
         self.c_data.body.addLayout(row)
         self.lbl_privacy = styled(QLabel(), "muted")
         self.lbl_privacy.setWordWrap(True)
         self.c_data.body.addWidget(self.lbl_privacy)
-        g.addWidget(self.c_data, 1, 0)
+        g.addWidget(self.c_data, 0, 4, 1, 2)
 
         # --- thresholds
         self.c_thr = Card()
@@ -162,7 +166,7 @@ class SettingsPage(QWidget):
         self.btn_thr_reset = QPushButton()
         self.btn_thr_reset.clicked.connect(self._thresholds_reset)
         self.c_thr.body.addWidget(self.btn_thr_reset, 0, Qt.AlignmentFlag.AlignLeft)
-        g.addWidget(self.c_thr, 2, 0, 1, 2)
+        g.addWidget(self.c_thr, 1, 0, 1, 4)
 
         # --- shortcuts & about
         self.c_about = Card()
@@ -179,9 +183,10 @@ class SettingsPage(QWidget):
         self.lbl_status = styled(QLabel(""), "muted")
         self.lbl_status.setWordWrap(True)
         self.c_about.body.addWidget(self.lbl_status)
-        g.addWidget(self.c_about, 1, 1)
-        g.setColumnStretch(0, 1)
-        g.setColumnStretch(1, 1)
+        g.addWidget(self.c_about, 1, 4, 1, 2)
+        equalize_columns(g)
+        for _c in range(6):
+            g.setColumnStretch(_c, 1)
         g.setRowStretch(3, 1)
 
         self.cmb_lang.currentIndexChanged.connect(lambda _i: self.win.set_language(self.cmb_lang.currentData()))

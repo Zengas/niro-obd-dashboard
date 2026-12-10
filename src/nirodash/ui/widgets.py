@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QLabel, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QLabel, QSizePolicy, QVBoxLayout, QWidget
 
 
 def styled(widget, cls: str):
@@ -30,8 +30,8 @@ class Card(QFrame):
         super().__init__(parent)
         styled(self, "card")
         self.outer = QVBoxLayout(self)
-        self.outer.setContentsMargins(16, 14, 16, 16)
-        self.outer.setSpacing(10)
+        self.outer.setContentsMargins(20, 18, 20, 18)
+        self.outer.setSpacing(12)
         self.header = QHBoxLayout()
         self.title = styled(QLabel(title), "cardTitle")
         self.header.addWidget(self.title)
@@ -43,6 +43,30 @@ class Card(QFrame):
 
     def set_title(self, text: str) -> None:
         self.title.setText(text)
+        self.title.setVisible(bool(text) or self.header.count() > 2)
+
+
+def equalize_columns(grid) -> None:
+    """Make a grid's columns exactly equal: widths come only from the column stretch, not from content."""
+    for i in range(grid.count()):
+        item = grid.itemAt(i)
+        w = item.widget() if item is not None else None
+        if w is not None:
+            pol = w.sizePolicy()
+            pol.setHorizontalPolicy(QSizePolicy.Policy.Ignored)
+            w.setSizePolicy(pol)
+
+
+def side_column(*cards: QWidget) -> QWidget:
+    """Cards stacked vertically; the last one stretches so the column ends level with its row."""
+    w = QWidget()
+    w.setObjectName("page")
+    lay = QVBoxLayout(w)
+    lay.setContentsMargins(0, 0, 0, 0)
+    lay.setSpacing(18)
+    for i, c in enumerate(cards):
+        lay.addWidget(c, 1 if i == len(cards) - 1 else 0)
+    return w
 
 
 class KeyValueGrid(QWidget):

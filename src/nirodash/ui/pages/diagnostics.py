@@ -16,7 +16,7 @@ from PySide6.QtWidgets import (
 from nirodash.export.report import build_html, description, ecu_name, flags_text, result_text, write_csv, write_html
 from nirodash.i18n import tr
 from nirodash.obd.diagnostics import DiagReport
-from nirodash.ui.widgets import Card, pill, set_status, styled
+from nirodash.ui.widgets import Card, pill, set_status, styled, equalize_columns
 
 
 def _table(cols: int) -> QTableWidget:
@@ -50,8 +50,10 @@ class DiagnosticsPage(QWidget):
         root.setContentsMargins(0, 0, 0, 0)
         root.addWidget(scroll)
         g = QGridLayout(inner)
-        g.setContentsMargins(24, 20, 24, 24)
-        g.setSpacing(16)
+        g.setContentsMargins(32, 22, 32, 24)
+        g.setSpacing(18)
+        for c in range(6):
+            g.setColumnStretch(c, 1)
 
         # --- scan card
         self.scan = Card()
@@ -75,7 +77,7 @@ class DiagnosticsPage(QWidget):
         self.lbl_phase = styled(QLabel(""), "muted")
         self.scan.body.addWidget(self.progress)
         self.scan.body.addWidget(self.lbl_phase)
-        g.addWidget(self.scan, 0, 0, 1, 2)
+        g.addWidget(self.scan, 0, 0, 1, 6)
 
         # --- DTC card
         self.codes = Card()
@@ -85,14 +87,14 @@ class DiagnosticsPage(QWidget):
         self.tbl_dtc = _table(5)
         self.tbl_dtc.setMinimumHeight(180)
         self.codes.body.addWidget(self.tbl_dtc)
-        g.addWidget(self.codes, 1, 0, 1, 2)
+        g.addWidget(self.codes, 1, 0, 1, 6)
 
         # --- ECU card
         self.ecus = Card()
         self.tbl_ecu = _table(6)
         self.tbl_ecu.setMinimumHeight(260)
         self.ecus.body.addWidget(self.tbl_ecu)
-        g.addWidget(self.ecus, 2, 0)
+        g.addWidget(self.ecus, 2, 0, 1, 4)
 
         # --- OBD + export card
         side = QVBoxLayout()
@@ -100,6 +102,7 @@ class DiagnosticsPage(QWidget):
         self.lbl_obd = QLabel("")
         self.lbl_obd.setWordWrap(True)
         self.obd.body.addWidget(self.lbl_obd)
+        side.setSpacing(18)
         side.addWidget(self.obd)
         self.export = Card()
         self.chk_hide_vin = QCheckBox()
@@ -114,11 +117,10 @@ class DiagnosticsPage(QWidget):
         self.lbl_saved.setWordWrap(True)
         self.lbl_saved.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         self.export.body.addWidget(self.lbl_saved)
-        side.addWidget(self.export)
-        side.addStretch(1)
-        g.addLayout(side, 2, 1)
-        g.setColumnStretch(0, 3)
-        g.setColumnStretch(1, 2)
+        self.export.body.addStretch(1)
+        side.addWidget(self.export, 1)          # last card stretches: column ends level with the modules table
+        g.addLayout(side, 2, 4, 1, 2)
+        equalize_columns(g)
         g.setRowStretch(3, 1)
 
         self.btn_quick.clicked.connect(lambda: backend.run_diagnostics(False))

@@ -25,7 +25,7 @@ class Palette:
 
 DARK = Palette(
     name="dark",
-    bg="#0E1116", surface="#161A21", surface2="#1E232C", border="#2A303B",
+    bg="#0E1116", surface="#151A21", surface2="#1C222B", border="#232A35",
     text="#E7EAF0", muted="#8A93A6", accent="#2EC4B6", accent_text="#05211E",
     ok="#3DD68C", warn="#F5B83D", crit="#FF5C5C", info="#5AA9FF", chart_grid="#262C36",
 )
@@ -53,11 +53,11 @@ def stylesheet(p: Palette, compact: bool = False) -> str:
 def _compact() -> str:
     """Smaller type and padding for narrow windows (e.g. 1920x1080 at 150 % scaling)."""
     return """
-QLabel[cls="bigValue"] { font-size: 19pt; }
+QLabel[cls="bigValue"] { font-size: 17pt; }
 QLabel[cls="heroValue"] { font-size: 30pt; }
 QLabel[cls="unit"] { font-size: 9.5pt; }
 QLabel#pageTitle { font-size: 14pt; }
-QListWidget#nav::item { padding: 7px 10px; }
+QListWidget#nav::item { padding: 7px 8px; }
 QPushButton { padding: 6px 10px; }
 """
 
@@ -70,13 +70,13 @@ QWidget#page {{ background: {p.bg}; }}
 QToolTip {{ background: {p.surface2}; color: {p.text}; border: 1px solid {p.border}; padding: 4px 6px; }}
 
 /* Sidebar navigation */
-QListWidget#nav {{ background: {p.surface}; border: none; border-right: 1px solid {p.border};
-    padding: 8px 6px; outline: none; }}
-QListWidget#nav::item {{ padding: 9px 12px; margin: 1px 0; border-radius: 8px; color: {p.muted}; }}
+QWidget#sidebar {{ background: {rgba(p.bg, 255) if p.name == "light" else "#0A0D11"}; border-right: 1px solid {p.border}; }}
+QListWidget#nav {{ background: transparent; border: none; padding: 6px 12px; outline: none; }}
+QListWidget#nav::item {{ padding: 10px 12px; margin: 1px 0; border-radius: 10px; color: {p.muted}; }}
 QListWidget#nav::item:hover {{ background: {p.surface2}; color: {p.text}; }}
 QListWidget#nav::item:selected {{ background: {p.surface2}; color: {p.accent}; font-weight: 600; }}
-QLabel#brand {{ font-size: 15pt; font-weight: 700; color: {p.text}; padding: 14px 16px 6px 16px; }}
-QLabel#brandSub {{ color: {p.muted}; padding: 0 16px 10px 16px; font-size: 8.5pt; }}
+QLabel#brand {{ font-size: 16pt; font-weight: 700; color: {p.text}; padding: 20px 24px 2px 24px; }}
+QLabel#brandSub {{ color: {p.muted}; padding: 0 24px 14px 24px; font-size: 8.5pt; }}
 
 /* Top bar */
 QFrame#topbar {{ background: {p.bg}; border-bottom: 1px solid {p.border}; }}
@@ -89,12 +89,12 @@ QLabel[cls="pill"][status="crit"] {{ background: {rgba(p.crit, 0x22)}; color: {p
 QLabel[cls="pill"][status="info"] {{ background: {rgba(p.info, 0x22)}; color: {p.info}; }}
 
 /* Cards */
-QFrame[cls="card"] {{ background: {p.surface}; border: 1px solid {p.border}; border-radius: 12px; }}
-QLabel[cls="cardTitle"] {{ font-size: 11pt; font-weight: 650; }}
+QFrame[cls="card"] {{ background: {p.surface}; border: 1px solid {p.border}; border-radius: 16px; }}
+QLabel[cls="cardTitle"] {{ font-size: 11pt; font-weight: 600; }}
 QLabel[cls="muted"] {{ color: {p.muted}; }}
 QLabel[cls="key"] {{ color: {p.muted}; }}
 QLabel[cls="value"] {{ font-weight: 600; }}
-QLabel[cls="bigValue"] {{ font-size: 26pt; font-weight: 650; }}
+QLabel[cls="bigValue"] {{ font-size: 22pt; font-weight: 700; }}
 QLabel[cls="unit"] {{ color: {p.muted}; font-size: 11pt; padding-bottom: 4px; }}
 QLabel[cls="heroValue"] {{ font-size: 40pt; font-weight: 650; }}
 QLabel[cls="bigValue"][status="warn"], QLabel[cls="heroValue"][status="warn"] {{ color: {p.warn}; }}

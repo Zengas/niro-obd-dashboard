@@ -32,11 +32,11 @@ log = logging.getLogger(__name__)
 # essentials are always included so the top bar and state stay current.
 ESSENTIALS = {"bms_0101", "bms_0105", "clu_b002", DTC_REQUEST_ID}   # clu_b002 is slow (60 s)
 TAB_REQUESTS: dict[str, set[str]] = {
-    "overview": {"bcm_c00b"},
+    "overview": {"bcm_c00b", "vcu_e004"},          # vcu_e004: speed for the trip tile
     "battery": {"bms_0102", "bms_0103", "bms_0104", "chg_e003"},   # chg_e003: lifetime charge counters
     "charging": {"chg_e001", "chg_e003", "chg_e004"},
     "drive": {"vcu_e004"},
-    "tyres": {"bcm_c00b"},
+    "tyres": {"bcm_c00b", "hvac_0100"},            # hvac_0100: outside temperature
     "climate": {"hvac_0100", "hvac_0101", "hvac_0102"},
 }
 

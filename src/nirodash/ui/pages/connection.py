@@ -11,7 +11,7 @@ from PySide6.QtWidgets import (
 )
 
 from nirodash.i18n import tr
-from nirodash.ui.widgets import Card, KeyValueGrid, styled
+from nirodash.ui.widgets import Card, KeyValueGrid, equalize_columns, styled
 from nirodash.worker import Backend
 
 CONSOLE_HEADERS = ["", "7DF", "7E4", "7E2", "7E3", "7E5", "7A0", "7B3", "7C6", "7D1", "7D4", "770", "744"]
@@ -39,11 +39,11 @@ class ConnectionPage(QWidget):
         root.addWidget(scroll)
 
         grid = QGridLayout(inner)
-        grid.setContentsMargins(24, 20, 24, 24)
-        grid.setHorizontalSpacing(16)
-        grid.setVerticalSpacing(16)
-        grid.setColumnStretch(0, 1)
-        grid.setColumnStretch(1, 1)
+        grid.setContentsMargins(32, 22, 32, 24)
+        grid.setHorizontalSpacing(18)
+        grid.setVerticalSpacing(18)
+        for _c in range(6):
+            grid.setColumnStretch(_c, 1)
 
         # ---------------------------------------------------------- adapter card
         self.adapter = Card()
@@ -73,7 +73,7 @@ class ConnectionPage(QWidget):
         btns.addWidget(self.btn_disconnect)
         btns.addWidget(self.btn_connect)
         self.adapter.body.addLayout(btns)
-        grid.addWidget(self.adapter, 0, 0)
+        grid.addWidget(self.adapter, 0, 0, 1, 2)
 
         # ---------------------------------------------------------- info card
         self.info = Card()
@@ -90,7 +90,7 @@ class ConnectionPage(QWidget):
         ib.addWidget(self.btn_volt)
         ib.addStretch(1)
         self.info.body.addLayout(ib)
-        grid.addWidget(self.info, 0, 1)
+        grid.addWidget(self.info, 0, 2, 1, 2)
 
         # ---------------------------------------------------------- capture card
         self.capture = Card()
@@ -108,13 +108,12 @@ class ConnectionPage(QWidget):
         self.btn_sweep = styled(QPushButton(), "primary")
         self.btn_capture = QPushButton()
         self.btn_folder = QPushButton()
-        cb.addWidget(self.btn_sweep)
-        cb.addWidget(self.btn_capture)
-        cb.addWidget(self.btn_folder)
-        cb.addStretch(1)
+        cb.addWidget(self.btn_capture, 1)
+        cb.addWidget(self.btn_folder, 1)
+        self.capture.body.addWidget(self.btn_sweep)          # own row: the card is one third wide
         self.capture.body.addLayout(cb)
         self.capture.body.addStretch(1)
-        grid.addWidget(self.capture, 1, 0)
+        grid.addWidget(self.capture, 0, 4, 1, 2)
 
         # ---------------------------------------------------------- console card
         self.console = Card()
@@ -138,7 +137,7 @@ class ConnectionPage(QWidget):
         self.out_console.setReadOnly(True)
         self.out_console.setMinimumHeight(120)
         self.console.body.addWidget(self.out_console)
-        grid.addWidget(self.console, 1, 1)
+        grid.addWidget(self.console, 1, 0, 1, 2)
 
         # ---------------------------------------------------------- log card
         self.logcard = Card()
@@ -147,7 +146,8 @@ class ConnectionPage(QWidget):
         self.out_log.setMaximumBlockCount(2000)
         self.out_log.setMinimumHeight(160)
         self.logcard.body.addWidget(self.out_log)
-        grid.addWidget(self.logcard, 2, 0, 1, 2)
+        grid.addWidget(self.logcard, 1, 2, 1, 4)
+        equalize_columns(grid)
 
         # ---------------------------------------------------------- wiring
         self.cmb_source.currentIndexChanged.connect(self._source_changed)

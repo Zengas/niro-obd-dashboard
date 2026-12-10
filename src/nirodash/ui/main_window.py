@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QSize, Qt
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QFormLayout, QFrame, QHBoxLayout, QLabel, QListWidget, QMainWindow,
     QPushButton, QStackedWidget, QVBoxLayout, QWidget,
@@ -21,6 +21,7 @@ from nirodash.ui.pages.tyres import TyresPage
 from nirodash.ui.pages.connection import ConnectionPage
 from nirodash.ui.pages.diagnostics import DiagnosticsPage
 from nirodash.ui.pages.overview import OverviewPage
+from nirodash.ui.icons import nav_icon
 from nirodash.ui.theme import PALETTES, stylesheet
 from nirodash.ui.viz import TrendChart, set_viz_palette
 from nirodash.ui.widgets import Card, pill, set_status, styled
@@ -76,6 +77,8 @@ class MainWindow(QMainWindow):
 
         # Sidebar
         side = QWidget()
+        side.setObjectName("sidebar")
+        side.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         side.setFixedWidth(232)
         self.side = side
         self._compact = False
@@ -89,6 +92,7 @@ class MainWindow(QMainWindow):
         self.brand_sub.setWordWrap(True)
         self.nav = QListWidget()
         self.nav.setObjectName("nav")
+        self.nav.setIconSize(QSize(20, 20))
         sv.addWidget(brand)
         sv.addWidget(self.brand_sub)
         sv.addWidget(self.nav, 1)
@@ -256,6 +260,9 @@ class MainWindow(QMainWindow):
         pal = PALETTES.get(self.settings.theme, PALETTES["dark"])
         set_viz_palette(pal)
         QApplication.instance().setStyleSheet(stylesheet(pal, self._compact))
+        for i, (key, _m) in enumerate(NAV):
+            if self.nav.item(i) is not None:
+                self.nav.item(i).setIcon(nav_icon(key, pal.muted, pal.accent))
         for chart in self.findChildren(TrendChart):
             chart.apply_palette()
         for page in getattr(self, "pages", {}).values():

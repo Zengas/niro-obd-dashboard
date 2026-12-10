@@ -5,10 +5,13 @@ from __future__ import annotations
 import time
 
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QGridLayout, QScrollArea, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QGridLayout, QScrollArea, QSizePolicy, QSpacerItem, QVBoxLayout, QWidget
 
 from nirodash.i18n import tr
 from nirodash.obd.pids import signal_index
+
+
+GRID_COLUMNS = 6
 
 
 class LivePage(QWidget):
@@ -31,10 +34,25 @@ class LivePage(QWidget):
         root.setContentsMargins(0, 0, 0, 0)
         root.addWidget(scroll)
         self.grid = QGridLayout(inner)
-        self.grid.setContentsMargins(24, 20, 24, 24)
-        self.grid.setHorizontalSpacing(16)
-        self.grid.setVerticalSpacing(16)
+        self.grid.setContentsMargins(32, 22, 32, 24)
+        self.grid.setHorizontalSpacing(18)
+        self.grid.setVerticalSpacing(18)
+        for c in range(GRID_COLUMNS):
+            self.grid.setColumnStretch(c, 1)
         self.last = None
+
+    def place(self, widget: QWidget, row: int, col: int, span: int = 1) -> QWidget:
+        """Put a widget on the page's 6-column grid (mockup 6 layout)."""
+        pol = widget.sizePolicy()
+        pol.setHorizontalPolicy(QSizePolicy.Policy.Ignored)      # equal columns: width from stretch only
+        widget.setSizePolicy(pol)
+        self.grid.addWidget(widget, row, col, 1, span)
+        return widget
+
+    def end_rows(self, after: int) -> None:
+        """Spare height goes below the last row (Qt ignores stretch on empty rows, so use a spacer)."""
+        self.grid.addItem(QSpacerItem(0, 0, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding), after, 0, 1, GRID_COLUMNS)
+        self.grid.setRowStretch(after, 1)
 
     def verified(self, key: str) -> bool:
         entry = self.sig.get(key)

@@ -7,7 +7,7 @@ from collections import deque
 
 import pyqtgraph as pg
 from PySide6.QtCore import QPointF, QRectF, QSize, Qt
-from PySide6.QtGui import QColor, QFont, QPainter, QPen
+from PySide6.QtGui import QColor, QFont, QFontMetricsF, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QSizePolicy, QToolTip, QVBoxLayout, QWidget
 
 from nirodash.ui.theme import DARK, Palette
@@ -36,7 +36,7 @@ class StatTile(QFrame):
         super().__init__(parent)
         styled(self, "card")
         lay = QVBoxLayout(self)
-        lay.setContentsMargins(16, 12, 16, 14)
+        lay.setContentsMargins(20, 16, 20, 16)
         lay.setSpacing(2)
         top = QHBoxLayout()
         self.title = styled(QLabel(title), "key")
@@ -57,7 +57,8 @@ class StatTile(QFrame):
         self.sub = styled(QLabel(""), "muted")
         self.sub.setWordWrap(True)
         lay.addWidget(self.sub)
-        self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Maximum)
+        self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Preferred)
+        lay.addStretch(1)
 
     def set(self, value: str, unit: str = "", sub: str | None = None, status: str = "",
             verified: bool = True, unverified_tip: str = "") -> None:
@@ -210,6 +211,8 @@ class TrendChart(QWidget):
         self.plot.setMouseEnabled(x=False, y=False)
         self.plot.hideButtons()
         self.plot.setMinimumHeight(150)
+        self.plot.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         lay.addWidget(self.plot)
         self.curve = self.plot.plot([], [])
         self.zero = pg.InfiniteLine(pos=0, angle=0) if zero_line else None
@@ -223,6 +226,9 @@ class TrendChart(QWidget):
         self.plot.addItem(self.readout)
         self.plot.scene().sigMouseMoved.connect(self._hover)
         self.apply_palette()
+
+    def sizeHint(self) -> QSize:  # noqa: N802 - ask only for the minimum height; rows size from their content
+        return QSize(400, max(self.minimumHeight(), 150))
 
     def apply_palette(self) -> None:
         pal = palette()
@@ -286,3 +292,206 @@ class TrendChart(QWidget):
         self.readout.setText(f"{nearest[1]:.{self.decimals}f} {self.unit}  ({-nx:.0f} s)")
         self.readout.setPos(nx, nearest[1])
         self.readout.show()
+
+
+# ---------------------------------------------------------------- ring gauge (mockup 6)
+class RingGauge(QWidget):
+    """Large ring: value arc (full circle, or 270° speedometer) + optional inner arc, text in the centre."""
+
+    def __init__(self, speedo: bool = False, parent: QWidget | None = None):
+        super().__init__(parent)
+        self.speedo = speedo
+        self.pct = 0.0
+        self.color = None
+        self.arc_pct = None
+        self.arc_color = None
+        self.label = self.value = self.unit = self.sub = self.sub2 = ""
+        self.sub2_color = None
+        self.setMinimumSize(260, 290)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+
+    def sizeHint(self) -> QSize:  # noqa: N802
+        return QSize(320, 300)
+
+    def set(self, pct, value: str, unit: str = "", label: str | None = None, sub: str = "", sub2: str = "",
+            sub2_color: str | None = None, arc_pct=None, arc_color: str | None = None, color: str | None = None) -> None:
+        self.pct = max(0.0, min(1.0, pct)) if isinstance(pct, (int, float)) else 0.0
+        self.value, self.unit, self.sub, self.sub2 = value, unit, sub, sub2
+        if label is not None:
+            self.label = label
+        self.sub2_color, self.color = sub2_color, color
+        self.arc_pct = max(0.0, min(1.0, arc_pct)) if isinstance(arc_pct, (int, float)) else None
+        self.arc_color = arc_color
+        self.update()
+
+    def paintEvent(self, _e) -> None:  # noqa: N802
+        pal = palette()
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        side = min(self.width(), self.height()) - 8
+        thick = max(10.0, side * 0.053)
+        r = QRectF((self.width() - side) / 2 + thick / 2, (self.height() - side) / 2 + thick / 2, side - thick, side - thick)
+        start, span = (225 * 16, -270 * 16) if self.speedo else (90 * 16, -360 * 16)
+        p.setPen(QPen(QColor(pal.surface2), thick, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap if self.speedo else Qt.PenCapStyle.FlatCap))
+        p.drawArc(r, start, span)
+        if self.pct > 0:
+            p.setPen(QPen(QColor(self.color or pal.accent), thick, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
+            p.drawArc(r, start, int(span * self.pct))
+        if self.arc_pct is not None:
+            inner_t = thick * 0.45
+            ir = r.adjusted(thick * 1.6, thick * 1.6, -thick * 1.6, -thick * 1.6)
+            p.setPen(QPen(QColor(pal.surface2), inner_t))
+            p.drawArc(ir, 90 * 16, -360 * 16)
+            if self.arc_pct > 0:
+                p.setPen(QPen(QColor(self.arc_color or pal.warn), inner_t, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
+                p.drawArc(ir, 90 * 16, int(-360 * 16 * self.arc_pct))
+        # centre text
+        base = self.font().pointSizeF()
+        lines = [(self.label, base, pal.muted, False), (self.value + self.unit, base * max(2.6, side / 95), pal.text, True),
+                 (self.sub, base, pal.muted, False)]
+        if self.sub2:
+            lines.append((self.sub2, base * 1.7, self.sub2_color or pal.text, True))
+        metrics = []
+        for text, size, color, bold in lines:
+            f = QFont(self.font())
+            f.setPointSizeF(size)
+            f.setWeight(QFont.Weight.Bold if bold else QFont.Weight.Normal)
+            metrics.append((text, f, color, QFontMetricsF(f).height()))
+        total = sum(m[3] for m in metrics) + 4 * (len(metrics) - 1)
+        y = self.height() / 2 - total / 2
+        for text, f, color, h in metrics:
+            p.setFont(f)
+            p.setPen(QColor(color))
+            p.drawText(QRectF(0, y, self.width(), h), Qt.AlignmentFlag.AlignCenter, text)
+            y += h + 4
+        p.end()
+
+
+class RingCard(QFrame):
+    """A card holding only a RingGauge."""
+
+    def __init__(self, speedo: bool = False, parent: QWidget | None = None):
+        super().__init__(parent)
+        styled(self, "card")
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(16, 16, 16, 16)
+        self.gauge = RingGauge(speedo)
+        lay.addWidget(self.gauge)
+
+
+# ---------------------------------------------------------------- car drawing (Pneus / Climatização)
+class CarSketch(QWidget):
+    """Top view of the car (same proportions as mockup 6) with an 'Exterior' box.
+
+    mode "tyres": pressures beside each wheel (self.data = {fl: (bar, °C), ...}).
+    mode "climate": temperature tags joined to the car by leader lines (self.tags).
+    """
+
+    WHEELS = ("fl", "fr", "rl", "rr")
+
+    def __init__(self, mode: str = "tyres", parent: QWidget | None = None):
+        super().__init__(parent)
+        self.mode = mode
+        self.data: dict[str, tuple[float | None, float | None]] = {w: (None, None) for w in self.WHEELS}
+        self.exterior: tuple[str, str] = ("—", "")       # value text, sub text
+        self.ext_label = "Exterior"
+        self.front = "FRENTE"
+        self.wheel_names = {w: w.upper() for w in self.WHEELS}
+        self.cabin: tuple[str, str] = ("", "—")             # label, value (climate mode)
+        self.tags: list[tuple[str, int, str, str, int]] = []  # side, y, label, value, dot_x
+        self.status_fn = None
+        self.setMinimumHeight(440)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+
+    def _font(self, scale: float, bold: bool = False) -> QFont:
+        f = QFont(self.font())
+        f.setPointSizeF(self.font().pointSizeF() * scale)
+        f.setWeight(QFont.Weight.DemiBold if bold else QFont.Weight.Normal)
+        return f
+
+    def _label(self, p, side: str, cx: float, y: float, value: str, label: str) -> None:
+        pal = palette()
+        w = 220
+        x = cx - 148 - w if side == "l" else cx + 148
+        align = (Qt.AlignmentFlag.AlignRight if side == "l" else Qt.AlignmentFlag.AlignLeft) | Qt.AlignmentFlag.AlignTop
+        p.setFont(self._font(2.0, True))
+        p.setPen(QColor(pal.text))
+        p.drawText(QRectF(x, y, w, 40), align, value)
+        p.setFont(self._font(1.0))
+        p.setPen(QColor(pal.muted))
+        p.drawText(QRectF(x, y + 38, w, 22), align, label)
+
+    def paintEvent(self, _e) -> None:  # noqa: N802
+        pal = palette()
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        cx = self.width() / 2
+        top = 40 + max(0.0, (self.height() - 440) / 2)
+        # exterior box
+        box = QRectF(0, top - 32, 128, 80)
+        p.setPen(QPen(QColor(pal.border), 1))
+        p.setBrush(QColor(pal.surface2))
+        p.drawRoundedRect(box, 12, 12)
+        p.setPen(QColor(pal.muted))
+        p.setFont(self._font(0.85))
+        p.drawText(box.adjusted(14, 8, -8, 0), Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop, self.ext_label)
+        p.setPen(QColor(pal.text))
+        p.setFont(self._font(1.8, True))
+        p.drawText(box.adjusted(14, 24, -8, 0), Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop, self.exterior[0])
+        p.setPen(QColor(pal.muted))
+        p.setFont(self._font(0.85))
+        p.drawText(box.adjusted(14, 56, -8, 0), Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop, self.exterior[1])
+        p.drawText(QRectF(cx - 60, top - 28, 120, 20), Qt.AlignmentFlag.AlignCenter, self.front)
+        # body
+        body = QRectF(cx - 100, top, 200, 370)
+        p.setPen(QPen(QColor(pal.border), 2))
+        p.setBrush(QColor(pal.surface2))
+        path = QPainterPath()
+        path.addRoundedRect(body, 90, 80)
+        p.drawPath(path)
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(QColor(pal.bg))
+        p.drawRoundedRect(QRectF(cx - 74, top + 70, 148, 56), 14, 14)
+        p.drawRoundedRect(QRectF(cx - 70, top + 282, 140, 44), 14, 14)
+        if self.mode == "climate":
+            cab = QRectF(cx - 82, top + 134, 164, 140)
+            p.setPen(QPen(QColor("#5A3A1A"), 1))
+            p.setBrush(QColor("#2A1F17") if pal.name == "dark" else QColor("#F6E7D8"))
+            p.drawRoundedRect(cab, 14, 14)
+            p.setPen(QColor(pal.muted))
+            p.setFont(self._font(0.85))
+            p.drawText(cab.adjusted(0, 36, 0, 0), Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop, self.cabin[0])
+            p.setPen(QColor(pal.text))
+            p.setFont(self._font(2.4, True))
+            p.drawText(cab.adjusted(0, 56, 0, 0), Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop, self.cabin[1])
+        # leader lines (behind the wheels)
+        if self.mode == "climate":
+            p.setPen(QPen(QColor(pal.border), 1))
+            for side, y, _label, _val, dx in self.tags:
+                ly = top - 40 + y + 22
+                x1, x2 = (cx + dx, cx + 140) if side == "r" else (cx - 140, cx + dx)
+                p.drawLine(QPointF(x1, ly), QPointF(x2, ly))
+        # wheels
+        for key, (wx, wy) in zip(self.WHEELS, ((-128, 50), (82, 50), (-128, 240), (82, 240))):
+            col = QColor(pal.border)
+            if self.mode == "tyres":
+                pres = self.data.get(key, (None, None))[0]
+                st = self.status_fn(pres) if (self.status_fn and pres is not None) else ""
+                col = QColor({"warn": pal.warn, "crit": pal.crit}.get(st, pal.accent)) if pres is not None else QColor(pal.border)
+            p.setPen(Qt.PenStyle.NoPen)
+            p.setBrush(col)
+            p.drawRoundedRect(QRectF(cx + wx, top + wy, 46, 96), 12, 12)
+        if self.mode == "tyres":
+            from nirodash.ui import fmt
+
+            for key, side, y in (("fl", "l", 64), ("fr", "r", 64), ("rl", "l", 254), ("rr", "r", 254)):
+                pres, temp = self.data.get(key, (None, None))
+                self._label(p, side, cx, top + y, f"{fmt.num(pres, 2)} bar", f"{self.wheel_names[key]} · {fmt.num(temp, 0)} °C ○")
+        else:
+            for side, y, label, val, dx in self.tags:
+                ly = top - 40 + y
+                p.setPen(QPen(QColor(pal.surface), 2))
+                p.setBrush(QColor(pal.warn))
+                p.drawEllipse(QPointF(cx + dx, ly + 22), 5, 5)
+                self._label(p, side, cx, ly, val, label)
+        p.end()
