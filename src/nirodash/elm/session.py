@@ -17,6 +17,8 @@ from nirodash.safety.guard import SafeCommandGuard
 from nirodash.transport.base import Transport, TransportError
 from nirodash.transport.capture import CaptureWriter
 
+from nirodash.i18n import tr
+
 from .isotp import IsoTpError, reassemble
 from .parser import ElmError, ParsedResponse, parse_response, parse_voltage
 
@@ -189,7 +191,7 @@ class Elm327Session:
         candidates = getattr(self.transport, "candidates", None)
         if candidates:
             for cand in candidates:
-                self._log(f"GATT: a testar {cand.label()}")
+                self._log(tr("log.gatt_try", c=cand.label()))
                 try:
                     await self.transport.use_candidate(cand)  # type: ignore[attr-defined]
                     ex = await self.send("ATI", timeout=2.5)
@@ -198,7 +200,7 @@ class Elm327Session:
                     continue
                 if not ex.timed_out:
                     self.info.gatt = cand.label()
-                    self._log(f"GATT OK: {cand.label()}")
+                    self._log(tr("log.gatt_ok", c=cand.label()))
                     break
             else:
                 await self.transport.close()
@@ -216,7 +218,7 @@ class Elm327Session:
         self.info.description = " ".join((await self.send("AT@1")).parsed.text_lines)
         self.info.voltage = await self.read_voltage()
         self._header = "7DF"   # after ATZ/ATSP the adapter uses the functional header
-        self._log(f"Adaptador: {self.info.version} | {self.info.description} | protocolo {self.info.protocol_desc}")
+        self._log(tr("log.adapter", v=self.info.version, d=self.info.description, p=self.info.protocol_desc))
         return self.info
 
     async def close(self) -> None:
@@ -282,7 +284,7 @@ class Elm327Session:
             retry = (set(result.errors) & RETRYABLE) or (result.isotp_errors and not result.responses)
             if not retry:
                 break
-            self._log(f"{tx} {req_hex}: {[e.value for e in result.errors]} {result.isotp_errors[:1]} - nova tentativa {attempt}")
+            self._log(tr("log.retry", tx=tx, req=req_hex, err=[e.value for e in result.errors] + result.isotp_errors[:1], n=attempt))
             await asyncio.sleep(0.15 * attempt)
         return result
 

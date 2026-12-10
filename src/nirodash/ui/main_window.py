@@ -16,6 +16,7 @@ from nirodash.ui.pages.climate import ClimatePage
 from nirodash.ui.pages.drive import DrivePage
 from nirodash.ui.pages.explorer import ExplorerPage
 from nirodash.ui.pages.history import HistoryPage
+from nirodash.ui.pages.settings import SettingsPage
 from nirodash.ui.pages.tyres import TyresPage
 from nirodash.ui.pages.connection import ConnectionPage
 from nirodash.ui.pages.diagnostics import DiagnosticsPage
@@ -57,50 +58,6 @@ class PlaceholderPage(QWidget):
         self.body.setText(tr("placeholder.body", milestone=self.milestone))
 
 
-class SettingsPage(QWidget):
-    def __init__(self, window: MainWindow):
-        super().__init__()
-        self.setObjectName("page")
-        self.window_ = window
-        lay = QVBoxLayout(self)
-        lay.setContentsMargins(24, 20, 24, 24)
-        self.card = Card()
-        form = QFormLayout()
-        form.setHorizontalSpacing(18)
-        self.lbl_lang = styled(QLabel(), "key")
-        self.lbl_theme = styled(QLabel(), "key")
-        self.cmb_lang = QComboBox()
-        for code, name in LANGUAGES.items():
-            self.cmb_lang.addItem(name, code)
-        self.cmb_lang.setCurrentIndex(list(LANGUAGES).index(window.settings.language)
-                                      if window.settings.language in LANGUAGES else 0)
-        self.cmb_theme = QComboBox()
-        form.addRow(self.lbl_lang, self.cmb_lang)
-        form.addRow(self.lbl_theme, self.cmb_theme)
-        self.card.body.addLayout(form)
-        lay.addWidget(self.card)
-        lay.addStretch(1)
-        self.cmb_lang.currentIndexChanged.connect(lambda _i: window.set_language(self.cmb_lang.currentData()))
-        self.cmb_theme.currentIndexChanged.connect(self._theme_changed)
-        self.retranslate()
-
-    def _theme_changed(self, _i: int) -> None:
-        theme = self.cmb_theme.currentData()
-        if theme:
-            self.window_.set_theme(theme)
-
-    def retranslate(self) -> None:
-        self.card.set_title(tr("nav.settings"))
-        self.lbl_lang.setText(tr("settings.language"))
-        self.lbl_theme.setText(tr("settings.theme"))
-        self.cmb_theme.blockSignals(True)
-        self.cmb_theme.clear()
-        for t in ("dark", "light"):
-            self.cmb_theme.addItem(tr(f"settings.theme.{t}"), t)
-        self.cmb_theme.setCurrentIndex(0 if self.window_.settings.theme == "dark" else 1)
-        self.cmb_theme.blockSignals(False)
-
-
 class MainWindow(QMainWindow):
     def __init__(self, backend: Backend, settings):
         super().__init__()
@@ -120,6 +77,8 @@ class MainWindow(QMainWindow):
         # Sidebar
         side = QWidget()
         side.setFixedWidth(232)
+        self.side = side
+        self._compact = False
         sv = QVBoxLayout(side)
         sv.setContentsMargins(0, 0, 0, 0)
         sv.setSpacing(0)
@@ -261,6 +220,27 @@ class MainWindow(QMainWindow):
         self.pill_volt.setText(f"12 V  {v:.1f} V")
         set_status(self.pill_volt, "crit" if v < 11.8 else "warn" if v < 12.2 else "ok")
 
+    def apply_runtime_settings(self) -> None:
+        """Push Settings into the backend (polling rates, logging, paths) and restart polling if connected."""
+        from nirodash.poller import PollConfig
+
+        s, b = self.settings, self.backend
+        b.poll_config = PollConfig(fast_s=s.poll_fast_s, medium_s=s.poll_medium_s, slow_s=s.poll_slow_s,
+                                   sleep_stop_s=s.sleep_stop_minutes * 60)
+        b.auto_reconnect = s.auto_reconnect
+        b.logging_enabled = s.extra.get("logging_enabled", True)
+        b.mask_vin = s.mask_vin_in_captures
+        b.captures_dir = s.captures_dir
+        new_db = s.documents_dir / "nirodash.db"
+        if b.db_path != new_db:
+            b.db_path = new_db
+            hist = self.pages.get("history")
+            if hist is not None and hist.store is not None:
+                hist.store.close()
+                hist.store = None
+        if b.connected:
+            b.restart_polling()
+
     def set_language(self, lang: str) -> None:
         tr.set_language(lang)
         self.settings.language = tr.lang
@@ -275,7 +255,7 @@ class MainWindow(QMainWindow):
     def apply_theme(self) -> None:
         pal = PALETTES.get(self.settings.theme, PALETTES["dark"])
         set_viz_palette(pal)
-        QApplication.instance().setStyleSheet(stylesheet(pal))
+        QApplication.instance().setStyleSheet(stylesheet(pal, self._compact))
         for chart in self.findChildren(TrendChart):
             chart.apply_palette()
         for page in getattr(self, "pages", {}).values():
@@ -297,6 +277,16 @@ class MainWindow(QMainWindow):
         for page in self.pages.values():
             if hasattr(page, "retranslate"):
                 page.retranslate()
+
+    COMPACT_BELOW = 1450      # logical px; 1920x1080 at 150 % gives ~1280
+
+    def resizeEvent(self, event) -> None:  # noqa: N802 - Qt API
+        super().resizeEvent(event)
+        compact = self.width() < self.COMPACT_BELOW
+        if compact != self._compact:
+            self._compact = compact
+            self.side.setFixedWidth(190 if compact else 232)
+            self.apply_theme()
 
     def closeEvent(self, event) -> None:  # noqa: N802 - Qt API
         self.backend.shutdown()

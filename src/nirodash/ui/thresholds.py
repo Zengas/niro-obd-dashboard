@@ -1,21 +1,24 @@
 """Status thresholds (normal / warn / crit). Documented in README section "Thresholds".
 
 Each entry: key -> (warn_low, crit_low, warn_high, crit_high); None = no limit.
+The user can override values in Settings (stored in settings.extra["thresholds"]).
 """
 
 from __future__ import annotations
 
-THRESHOLDS: dict[str, tuple[float | None, float | None, float | None, float | None]] = {
+DEFAULTS: dict[str, tuple[float | None, float | None, float | None, float | None]] = {
     "soc_display":   (15, 7, None, None),
     "soc_bms":       (15, 7, None, None),
     "soh":           (80, 70, None, None),
     "aux_v":         (12.2, 11.8, 15.0, 15.5),     # 12 V battery (adapter / BMS)
     "batt_t":        (0, -10, 40, 50),            # pack temperatures (°C)
     "cell_delta_mv": (None, None, 40, 80),        # cell imbalance
-    "cell_v":        (3.3, 3.0, 4.2, 4.25),
+    "cell_v":        (3.3, 3.0, 4.30, 4.35),      # regen spikes reach 4.28 V at ~87 % SOC (drive 2026-12-09)
     "isolation_kohm": (500, 100, None, None),
     "tyre_bar":      (2.0, 1.7, 3.0, 3.3),
 }
+
+THRESHOLDS: dict[str, tuple[float | None, float | None, float | None, float | None]] = dict(DEFAULTS)
 
 
 def status(kind: str, value) -> str:

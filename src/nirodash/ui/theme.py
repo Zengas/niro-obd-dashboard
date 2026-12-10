@@ -46,7 +46,23 @@ def rgba(hex_color: str, alpha: int) -> str:
     return f"rgba({int(h[0:2], 16)}, {int(h[2:4], 16)}, {int(h[4:6], 16)}, {alpha})"
 
 
-def stylesheet(p: Palette) -> str:
+def stylesheet(p: Palette, compact: bool = False) -> str:
+    return _base(p) + (_compact() if compact else "")
+
+
+def _compact() -> str:
+    """Smaller type and padding for narrow windows (e.g. 1920x1080 at 150 % scaling)."""
+    return """
+QLabel[cls="bigValue"] { font-size: 19pt; }
+QLabel[cls="heroValue"] { font-size: 30pt; }
+QLabel[cls="unit"] { font-size: 9.5pt; }
+QLabel#pageTitle { font-size: 14pt; }
+QListWidget#nav::item { padding: 7px 10px; }
+QPushButton { padding: 6px 10px; }
+"""
+
+
+def _base(p: Palette) -> str:
     return f"""
 * {{ font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; font-size: 10pt; color: {p.text}; }}
 QMainWindow, QWidget#root {{ background: {p.bg}; }}

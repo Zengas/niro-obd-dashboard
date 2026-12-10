@@ -1,0 +1,6 @@
+# Keep source files LF in the repository; Windows checkouts may convert.
+* text=auto
+*.png binary
+*.ico binary
+*.pdf binary
+*.jsonl text eol=lf

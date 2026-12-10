@@ -17,6 +17,7 @@ from pathlib import Path
 from PySide6.QtCore import QObject, Signal
 
 from nirodash.elm.session import Elm327Session, SessionError
+from nirodash.i18n import tr
 from nirodash.obd.pids import load_all
 from nirodash.poller import DTC_REQUEST_ID, PollConfig, Poller, Snapshot
 from nirodash.obd.uds import Negative, Positive
@@ -256,14 +257,14 @@ class Backend(QObject):
         s = self._require()
         await self._stop_polling()
         self.diag_running.emit(True)
-        self._emit_log("Diagnóstico iniciado (" + ("varrimento completo" if full else "rápido") + ")")
+        self._emit_log(tr("log.diag_start", mode=tr("rep.scan." + ("full" if full else "quick"))))
         try:
             vin, _src = await s.read_vin()
             odo = self.last_snapshot.values.get("odometer_km") if self.last_snapshot else None
             self._diag = Diagnostics(s, progress=self.diag_progress.emit)
             rep = await self._diag.full_report(full, vin, odo)
             n = len(rep.all_dtcs())
-            self._emit_log(f"Diagnóstico concluído: {len(rep.ecus)} ECUs, {n} código(s)")
+            self._emit_log(tr("log.diag_done", ecus=len(rep.ecus), n=n))
             if self._capture:
                 self._capture.event("diagnostics", ecus=[e.tx for e in rep.ecus], dtcs=n)
             self.diag_report.emit(rep)
@@ -379,7 +380,7 @@ class Backend(QObject):
                 done += 1
                 self.sweep_progress.emit(done, total)
         self._capture.event("sweep_end", answered=answered, total=len(SWEEP))
-        self._emit_log(f"Recolha concluída: {answered}/{len(SWEEP)} pedidos com resposta")
+        self._emit_log(tr("log.sweep_done", a=answered, t=len(SWEEP)))
         self.latency.emit(s.last_latency_ms)
         if started_here:
             await self._stop_capture()
@@ -387,7 +388,7 @@ class Backend(QObject):
         from nirodash.transport import ble  # lazy: keeps bleak off the import path in tests
 
         self.state_changed.emit("scanning")
-        self._emit_log(f"A procurar dispositivos BLE ({timeout:.0f} s)…")
+        self._emit_log(tr("log.scan", s=f"{timeout:.0f}"))
         try:
             results = await ble.scan(timeout)
         finally:
@@ -396,7 +397,7 @@ class Backend(QObject):
         self.scan_results.emit([
             {"name": r.name, "address": r.address, "rssi": r.rssi, "likely": r.likely_adapter} for r in results
         ])
-        self._emit_log(f"{len(results)} dispositivo(s) encontrado(s)")
+        self._emit_log(tr("log.scan_done", n=len(results)))
 
     def _make_transport(self, target: tuple[str, object]) -> Transport:
         kind, arg = target
@@ -418,7 +419,7 @@ class Backend(QObject):
             lambda: asyncio.ensure_future(self._on_lost())
         )
         session = Elm327Session(transport, capture=self._capture, on_log=self._emit_log)
-        self._emit_log(f"A ligar a {transport.description}…")
+        self._emit_log(tr("log.connecting", t=transport.description))
         try:
             info = await session.connect()
         except BaseException:
@@ -449,7 +450,7 @@ class Backend(QObject):
         s, self._session = self._session, None
         if s is not None:
             await s.close()
-            self._emit_log("Desligado")
+            self._emit_log(tr("state.disconnected"))
         self.state_changed.emit("disconnected")
 
     async def _on_lost(self) -> None:
@@ -464,7 +465,7 @@ class Backend(QObject):
         for attempt in range(1, 6):
             delay = min(30, 2 ** attempt)
             self.state_changed.emit("reconnecting")
-            self._emit_log(f"Ligação perdida - nova tentativa {attempt}/5 em {delay} s")
+            self._emit_log(tr("log.lost", n=attempt, d=delay))
             await asyncio.sleep(delay)
             if self._user_disconnect:
                 return
@@ -472,7 +473,7 @@ class Backend(QObject):
                 await self._connect(self._last_target)
                 return
             except (TransportError, SessionError) as exc:
-                self._emit_log(f"Falhou: {exc}")
+                self._emit_log(tr("log.failed", e=exc))
         self.state_changed.emit("disconnected")
 
     def _require(self) -> Elm327Session:
@@ -485,7 +486,7 @@ class Backend(QObject):
         vin, src = await s.read_vin()
         self.latency.emit(s.last_latency_ms)
         if vin:
-            self._emit_log(f"VIN lido via {src}")
+            self._emit_log(tr("log.vin", src=src))
             self.vin_read.emit(vin, src)
         else:
             self._emit_error("err.vin_unavailable", "")
@@ -504,7 +505,7 @@ class Backend(QObject):
         self._capture = CaptureWriter(path, desc, mask_vin=self.mask_vin)
         if self._session:
             self._session.capture = self._capture
-        self._emit_log(f"Captura iniciada: {path}")
+        self._emit_log(tr("log.cap_start", p=path))
         self.capture_changed.emit(True, str(path))
 
     async def _stop_capture(self) -> None:
@@ -514,7 +515,7 @@ class Backend(QObject):
         if self._session:
             self._session.capture = None
         cap.close()
-        self._emit_log(f"Captura terminada ({cap.count} trocas): {cap.path}")
+        self._emit_log(tr("log.cap_end", n=cap.count, p=cap.path))
         self.capture_changed.emit(False, str(cap.path))
 
     async def _console(self, cmd: str, header: str | None) -> None:

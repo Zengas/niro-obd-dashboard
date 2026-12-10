@@ -40,6 +40,7 @@ class StatTile(QFrame):
         lay.setSpacing(2)
         top = QHBoxLayout()
         self.title = styled(QLabel(title), "key")
+        self.title.setWordWrap(True)
         self.marker = styled(QLabel(""), "key")
         top.addWidget(self.title)
         top.addStretch(1)

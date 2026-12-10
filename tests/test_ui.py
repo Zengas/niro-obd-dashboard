@@ -43,6 +43,9 @@ def test_every_literal_key_used_in_code_exists():
 
     used |= {f"key.{k}" for k in LOG_KEYS}
     used |= {f"chg.kind.{k}" for k in ("ac", "dc", "plugged", "none")} | {f"tyr.{w}" for w in ("fl", "fr", "rl", "rr")}
+    from nirodash.ui.pages.settings import THRESHOLD_EDITABLE
+
+    used |= {f"thr.{k}" for k in THRESHOLD_EDITABLE} | {f"thr.{k}" for k in ("warn_low", "crit_low", "warn_high", "crit_high")}
     used = {k for k in used if not k.endswith(".")}   # prefixes such as tr("rep.col." + c)
     missing = sorted(k for k in used if k not in pt or k not in en)
     assert not missing, missing

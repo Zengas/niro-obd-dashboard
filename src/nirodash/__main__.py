@@ -17,6 +17,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--lang", choices=["pt_PT", "en"], help="UI language (overrides settings)")
     p.add_argument("--theme", choices=["dark", "light"], help="UI theme (overrides settings)")
     p.add_argument("--debug", action="store_true", help="verbose logging")
+    p.add_argument("--selftest", action="store_true", help="start, connect to the simulator, poll, then exit (packaging check)")
     p.add_argument("--version", action="version", version=f"NiroDash {__version__}")
     return p.parse_args(argv)
 
@@ -42,8 +43,22 @@ def main(argv: list[str] | None = None) -> int:
         settings.theme = args.theme
     tr.set_language(settings.language)
 
+    if sys.platform == "win32":
+        import ctypes
+
+        try:  # own taskbar identity, so Windows shows the NiroDash icon instead of Python's
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("NiroDash.Dashboard")
+        except (AttributeError, OSError):
+            pass
     app = QApplication(sys.argv)
     app.setApplicationName("NiroDash")
+    from importlib import resources
+
+    from PySide6.QtGui import QIcon
+
+    icon_path = resources.files("nirodash").joinpath("assets/nirodash.ico")
+    if icon_path.is_file():
+        app.setWindowIcon(QIcon(str(icon_path)))
     app.setApplicationVersion(__version__)
 
     backend = Backend()
@@ -53,12 +68,30 @@ def main(argv: list[str] | None = None) -> int:
     backend.db_path = settings.documents_dir / "nirodash.db"
 
     win = MainWindow(backend, settings)
+    win.apply_runtime_settings()
     win.show()
 
     if args.replay:
         backend.connect_replay(args.replay)
     elif args.mock:
         backend.connect_simulator(args.mock_state)
+
+    if args.selftest:
+        from PySide6.QtCore import QTimer
+
+        result = {"ok": False}
+
+        def check():
+            snap = backend.last_snapshot
+            result["ok"] = bool(snap and snap.values.get("soc_bms"))
+            logging.getLogger(__name__).info("SELFTEST %s", "OK" if result["ok"] else "FAILED")
+            win.close()
+            app.quit()
+
+        backend.connect_simulator("ready")
+        QTimer.singleShot(8000, check)
+        app.exec()
+        return 0 if result["ok"] else 1
 
     return app.exec()
 

@@ -19,6 +19,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from nirodash.elm.session import Elm327Session
+from nirodash.i18n import tr
 from nirodash.obd.carstate import CarState, classify
 from nirodash.obd.derived import derive
 from nirodash.obd.pids import EcuFile, Request, decode
@@ -118,9 +119,9 @@ class Poller:
             if idle:
                 if self._idle_since is None:
                     self._idle_since = wall
-                    self.on_log(f"Carro {self._state.value}: leituras reduzidas (uma a cada {self.config.idle_probe_s:.0f} s)")
+                    self.on_log(tr("log.idle", state=tr(f"carstate.{self._state.value}"), s=f"{self.config.idle_probe_s:.0f}"))
                 elif wall - self._idle_since >= self.config.sleep_stop_s:
-                    self.on_log("Carro inativo há demasiado tempo: leituras paradas para poupar a bateria de 12 V")
+                    self.on_log(tr("polling.stopped_sleep"))
                     self.stopped_for_sleep = True
                     self._running = False
                     break
@@ -232,7 +233,7 @@ class Poller:
         if new != self._state:
             self._state = new
             self.snapshot.state = new.value
-            self.on_log(f"Estado do carro: {new.value}")
+            self.on_log(tr("log.state", state=tr(f"carstate.{new.value}")))
             self.on_state(new.value)
             self._publish({"state"})
 

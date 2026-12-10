@@ -1,124 +1,181 @@
 # NiroDash: read-only diagnostic dashboard for the Kia Niro EV (2023–2024)
 
-A Windows 11 application that connects over **Bluetooth Low Energy** to a **Vgate iCar Pro BLE 4.0** OBD-II adapter. It shows high-voltage battery data, fault codes (DTCs) and other information from your Kia Niro EV.
+NiroDash is a Windows 11 application that connects over **Bluetooth Low Energy** to a **Vgate iCar Pro BLE 4.0** OBD-II adapter. It shows the high-voltage battery (all 96 cells), charging, driving, tyres, climate and **fault codes from every module** of a second-generation Kia Niro EV (SG2, 64.8 kWh). It also logs sessions to a local database.
 
-> ⚠️ **Read-only and use at your own risk.** NiroDash only *reads* data. It cannot clear fault codes, reset ECUs, write parameters or activate anything. This is enforced in code by an allow-list with automated tests (see "Safety").
-> This software is not affiliated with Kia or Vgate. Using diagnostic tools is your own responsibility and can have consequences for your warranty. **Use it only while parked or as a passenger**: never operate the dashboard while driving.
+The interface is in **European Portuguese** by default; English can be selected in *Definições*.
 
-**Status:** milestone 3: connection, sample read and capture, live **Overview** and **Battery** tabs with automatic polling and car-state detection. Battery data is verified on a real 2024 Niro EV (SG2). Milestone 5 adds Charging, Drive & motor, Tyres, Climate, History (SQLite) and Explorer. Milestone 4 added **Diagnostics**: ECU discovery, fault codes from every module (UDS) and standard OBD, and a PDF/HTML/CSV report.
+> ⚠️ **Read-only, use at your own risk.**
+> - NiroDash only **reads** data. It cannot clear fault codes, reset modules, change settings or activate anything. This is enforced in code by an allow-list that more than 800 automated tests check (see §8).
+> - It is a personal project, not affiliated with Kia, Hyundai or Vgate.
+> - Using third-party diagnostic tools is your responsibility and may matter for warranty discussions.
+> - **Use it only while parked, or as a passenger.** Never operate the dashboard while driving.
 
 ---
 
-## 1. Requirements
-- Windows 11 with Bluetooth that supports BLE. Almost every recent laptop does: in *Device Manager → Bluetooth* you should see "Microsoft Bluetooth LE Enumerator".
-- Adapter: Vgate iCar Pro **BLE 4.0**. It is **not** a "classic" Bluetooth model, so it does not show up as a COM port.
-- For development or building: Python 3.12 and Git (already installed on this computer).
+## 1. Quick start (portable app)
 
-## 2. Running (development)
-In PowerShell, inside the project folder:
-```powershell
-.\.venv\Scripts\python.exe -m nirodash            # normal mode (real adapter)
-.\.venv\Scripts\python.exe -m nirodash --mock     # simulator, no car needed
-.\.venv\Scripts\python.exe -m nirodash --mock-state charging   # simulator in "charging" state
-.\.venv\Scripts\python.exe -m nirodash --replay C:\path\capture-....jsonl   # replay a capture
-```
+1. Unzip `NiroDash-portable-<version>.zip` anywhere (for example `C:\Programs\NiroDash`). Keep the whole `NiroDash` folder together.
+2. Run `NiroDash.exe`.
+3. The first time, Windows SmartScreen may say *"Windows protected your PC"*. Click **More info → Run anyway**. This happens because the app isn't code-signed, which costs a few hundred euros a year. The app makes no network connections.
+4. Optional: *Definições → Criar atalhos* creates Desktop and Start-menu shortcuts.
 
-To set up the environment from scratch (on another computer):
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
-```
+Requirements:
+- Windows 11 with a Bluetooth radio that supports BLE. Almost all recent laptops do: *Device Manager → Bluetooth* lists "Microsoft Bluetooth LE Enumerator".
+- A Vgate iCar Pro **BLE 4.0**. The BLE model does not appear as a COM port; the app talks to it directly over Bluetooth LE.
 
-## 3. Connecting to the car: step by step
-1. **Close Car Scanner, Torque, etc. on your phone, or turn off its Bluetooth.** The adapter only accepts *one* BLE connection at a time.
-2. **Do not pair the adapter in Windows Settings.** BLE GATT access works without pairing, and pairing can get in the way. If you already paired it: *Settings → Bluetooth & devices → (adapter) → Remove device*.
-3. Plug the adapter into the OBD port (under the dashboard, on the driver's side).
-4. Put the car in **READY** (brake pedal + START button). With the car OFF, most ECUs do not answer.
-5. In NiroDash: **Connection** tab → **Search for adapters** → select the adapter (usually "IOS-Vlink" or "Android-Vlink"; likely adapters are highlighted) → **Connect**.
+## 2. Connecting to the car
 
-## 4. Capture mode (to help fix the data for your car)
-Most published PIDs are for the first-generation e-Niro (2019–2022). To confirm them on your car (2023–24), use **Connection → Record raw session**. This creates a `capture-YYYYMMDD-HHMMSS.jsonl` file in `Documents\NiroDash\captures`, containing every request and response with timestamps.
-- "Mask VIN" is on by default: the last 6 characters of the VIN are replaced with zeros.
-- Send me that file together with the application log (see "Troubleshooting").
+1. **Close Car Scanner, Torque or similar on your phone**, or turn the phone's Bluetooth off. The adapter accepts only one connection at a time.
+2. **Don't pair the adapter in Windows Settings.** It isn't needed and can get in the way. If it is already paired: *Settings → Bluetooth & devices → (adapter) → Remove device*.
+3. Plug the adapter into the OBD port, under the dashboard on the driver's side.
+4. Put the car in **READY** (brake pedal + START).
+5. In **Ligação**: *Procurar adaptadores* → select **IOS-Vlink** (marked "★ provável adaptador") → **Ligar**.
 
-## 5. Safety (read-only): how it is guaranteed
-- **Single choke-point.** Every byte sent to the adapter passes through `SafeCommandGuard`, which uses an **allow-list**.
-- **Allowed:**
-  - OBD modes 01, 02, 03, 06, 07, 09 and 0A.
-  - UDS 0x22 (read identifier).
-  - UDS 0x19 (read DTCs, with read-only sub-functions).
-  - Adapter configuration commands that write nothing to permanent memory.
-- **Impossible to send:**
-  - Mode 04 (clear codes).
-  - UDS 10, 11, 14, 27, 28, 2E, 2F, 31, 34–37, 3D and 85.
-  - `ATPP` and `AT@3` (adapter memory writes).
-  - Any other command.
-- **No bypass.** There is no "advanced mode", flag or environment variable that turns the guard off. The Explorer and raw console also go through it.
-- **Tested.** More than 800 automated tests prove the rules, including random fuzzing. Run them with `.\.venv\Scripts\python.exe -m pytest`.
+The app then reads the car by itself, polling only what the visible tab needs. The top bar shows the car state (READY / A carregar / Desligado / A dormir), the 12 V voltage and the connection.
 
-## 6. Data and privacy
-- Nothing leaves your computer. No telemetry and no internet.
-- Data, captures and exports go in `Documents\NiroDash\`. Settings and logs go in `%LOCALAPPDATA%\NiroDash\`.
+**What the car answers in each state** (measured on a 2024 Niro EV):
 
-## 7. Car battery (12 V)
-- Don't leave the adapter plugged in for long periods with the car parked, because it drains the 12 V battery.
-- The application stops polling when the car falls asleep.
-
-## 7a. What the app reads in each car state (measured on a 2024 Niro EV)
 | State | 12 V at adapter | What answers | Polling |
 |---|---|---|---|
-| READY | ≈ 13.1 V | everything (BMS, motor, VCU, charger, HVAC, TPMS, ABS…) | normal rates |
-| Charging (AC) | ≈ 13.1 V, battery current negative | everything, incl. instrument cluster (odometer) | normal rates |
-| Switched off | ≈ 11.9 V, current 0 | BMS, VCU, TPMS, ABS, IGPM only | one check every 30 s, stops after 10 min |
-| Asleep | — | nothing | stopped (press "Resume polling" after switching to READY) |
+| READY / driving | ≈ 13.0–13.7 V | everything | normal rates |
+| Charging (AC) | ≈ 13.1 V, battery current negative, motor stopped | everything, including the instrument cluster | normal rates |
+| Switched off | ≈ 11.9–12.6 V | battery, VCU, tyres, ABS, IGPM only | one check every 30 s, stops after 10 min |
+| Asleep | — | nothing | stopped. Switch to READY, then press "Retomar leituras" |
 
-The instrument cluster (odometer) did not always answer in READY; the app retries with a longer timeout and keeps the last value.
+## 3. The tabs
 
-## 7b. Status thresholds (colours)
+| Tab | What it shows |
+|---|---|
+| **Ligação** | Adapter search and connection, adapter information, VIN, 12 V, session recording (capture), a "sample read" for verification, a read-only console, and the connection log. |
+| **Visão geral** | SOC (dashboard and BMS), battery power (+ discharge / − charge), car state, 12 V, pack voltage and current, SOH, battery temperatures, odometer, OBD fault-code count, and a 10-minute power chart. |
+| **Bateria** | All **96 cell voltages** as a heat-map (▲ highest, ▼ lowest, hover for the value), imbalance (delta) and its trend, 16 temperature sensors, lifetime energy and charge counters, operating time and isolation resistance. |
+| **Carregamento** | AC/DC charging state, power into the battery, energy added, time to 80 %/100 % (estimate), charger power, AC current, the station's limit (J1772 pilot), inlet temperatures, the power-vs-SOC curve, and lifetime charge counts and hours. |
+| **Condução e motor** | Speed, power ("A regenerar" during regen), motor rpm and accelerator. The **trip computer** (distance, energy used and regenerated, consumption, peak power) counts from the moment you connect; *Repor* resets it. |
+| **Pneus** | Pressure and temperature per wheel on a car outline. |
+| **Climatização** | Cabin, outside and vent temperatures, and the heater loop. |
+| **Diagnóstico** | **Analisar (rápido)** checks the 28 modules found on this car, about 30 s. **Varrimento completo** checks every address 700–7F7, about 2 min. It reads each module's part numbers and fault codes (with status flags) plus the standard OBD codes and freeze frame, and exports a **PDF / HTML / CSV** report. |
+| **Histórico e registos** | Every connection is logged locally (about one value per second). Choose a session, chart any value, export **CSV / Excel**, delete a session, or replay a capture file. |
+| **Explorador** | Advanced and read-only: send an allowed read request to a module and see the raw reply with numbered bytes and known values, or scan a range of identifiers (UDS 22) to discover data. Write and clear requests are blocked here as well. |
+| **Definições** | Language, theme, polling rates, auto-stop, reconnection, logging, data folder, alert thresholds, shortcuts, and the About section. |
+
+A hollow circle **○** next to a value means it is decoded with a definition borrowed from the first-generation e-Niro and **not yet confirmed on your car**.
+
+## 4. What has been verified on a real 2024 Niro EV
+
+| Verified (captures + cross-checks + your confirmation) | Decoded, plausible, not yet confirmed (○) |
+|---|---|
+| Pack voltage (= sum of 96 cells), current and sign, power, BMS SOC, dashboard SOC (91.5 % vs 91 % shown), SOH (= Car Scanner and dealer), 96 cell voltages, min/max cell, 16 temperatures, 12 V (BMS), lifetime kWh/Ah counters (match the energy integrated over an 8 km drive), operating time, odometer (= dashboard), tyre pressures (= cluster), VCMS SOC, fault codes per module | Speed, accelerator, motor rpm, climate temperatures, charging state / AC current / charger power / pilot signal, charge counters, tyre temperatures, isolation resistance, the 4 extra temperature sensors |
+
+Values that do not match this car are **not shown**: available charge/discharge power, "inlet temperature", and the first-generation motor/inverter temperature blocks.
+
+## 5. Recording a session (to improve the app)
+
+- **Ligação → Iniciar gravação** records every request and reply with timestamps to `Documents\NiroDash\captures\capture-….jsonl`.
+- **Recolha de amostra** records a fixed set of ~50 read-only requests in about 30 s.
+- "Ocultar parte do VIN" is on by default: the last 6 characters are replaced with zeros.
+
+## 6. Data and privacy
+
+- **Nothing leaves your computer.** No internet, no telemetry, no accounts.
+- Sessions (`nirodash.db`), captures, reports and exports are stored in `Documents\NiroDash\`. The folder can be changed in Definições.
+- Settings and the rotating application log (5 × 2 MB) are in `%LOCALAPPDATA%\NiroDash\`.
+- Delete a session in *Histórico*, or delete the folder to remove everything.
+
+## 7. Car 12 V battery and the adapter
+
+- **Unplug the adapter when you park for long periods.** It keeps drawing power, and while the app is connected, several modules stay awake.
+- With the car off, the app reads once every 30 s and **stops after 10 minutes** (configurable). It then shows "Retomar leituras".
+- 12 V readings taken while the car is off are **under load**, not resting voltages. A healthy battery rests at 12.4–12.7 V after sleeping.
+
+## 8. Safety: how "read-only" is guaranteed
+
+- **Single choke-point.** Every byte sent to the adapter goes through `SafeCommandGuard`, which only lets through items on an **allow-list**:
+  - OBD modes 01, 02, 03, 06, 07, 09 and 0A
+  - UDS 0x22 (read identifier)
+  - UDS 0x19 (read fault codes; read sub-functions only)
+  - adapter configuration commands that write nothing permanent
+- **Impossible to send:**
+  - OBD mode 04 (clear codes)
+  - UDS 10, 11, 14, 27, 28, 2E, 2F, 31, 34–37, 3D and 85
+  - `ATPP` and `AT@3` (adapter memory writes)
+  - any command not on the list
+- **No bypass.** There is no "advanced mode", flag, environment variable or setting that switches the guard off. The console and the Explorer go through it too.
+- **Double-checked.** The transport re-checks every command right before sending it.
+- **Tested.** Tests try all 256 service bytes, tricky spellings and random input (fuzzing). Coverage of the safety code is 100 %.
+- **No "clear codes" button.** Diagnostics deliberately cannot clear codes; use the dealer if a code must be cleared.
+
+## 9. Alert thresholds (colours)
+
+These are the defaults; they can be changed in Definições.
+
 | Value | Warning | Critical |
 |---|---|---|
 | SOC | ≤ 15 % | ≤ 7 % |
 | SOH | ≤ 80 % | ≤ 70 % |
-| 12 V battery | ≤ 12.2 V or ≥ 15.0 V | ≤ 11.8 V or ≥ 15.5 V |
+| 12 V battery | ≤ 12.2 V or ≥ 15.0 V | ≤ 11.8 V or ≥ 15.5 V (shown as a warning only, when the car is off and the reading is above 11.4 V) |
 | Battery temperature | ≤ 0 °C or ≥ 40 °C | ≤ −10 °C or ≥ 50 °C |
-| Cell imbalance (delta) | ≥ 40 mV | ≥ 80 mV |
+| Cell imbalance | ≥ 40 mV | ≥ 80 mV |
 | Tyre pressure | ≤ 2.0 or ≥ 3.0 bar | ≤ 1.7 or ≥ 3.3 bar |
 
-A hollow circle "○" next to a value means it is decoded with a borrowed definition and not yet confirmed on your car.
-## 7c. Diagnostics (fault codes)
-- **Analisar (rápido):** probes the known Kia/Hyundai module addresses (about 30), reads each module's identification and fault codes (UDS 0x19), plus the standard OBD codes (stored/pending/permanent) and freeze frame. About 20–40 s.
-- **Varrimento completo:** probes every address 700–7F7 to find modules not on the list. About 1–2 min.
-- Read-only: nothing is cleared. There is deliberately **no "clear codes" button**; use the dealer or a separate tool if you ever need to clear codes.
-- Code descriptions: generic codes use the OBDex table (English). Kia-specific codes show "manufacturer-specific – description not available" because no reliable public source exists.
-- The report (PDF/HTML/CSV) is saved in `Documents\NiroDash\reports`. "Hide part of the VIN" is on by default.
-- Polling pauses during a scan and resumes afterwards.
-## 7d. The other tabs (milestone 5)
-- **Carregamento:** charging state (AC/DC/plugged), power into the battery, energy added in this session, time to 100 % (estimate), charger power, AC current, station limit from the pilot signal (J1772), inlet temperatures, power-vs-SOC curve, lifetime charge counts and hours.
-- **Condução e motor:** speed (VCU), battery power (regen shown as "A regenerar"), motor rpm, accelerator, and a trip computer since connecting: distance, energy used/regenerated, consumption, peak power. "Repor" resets the trip.
-- **Pneus:** pressures (confirmed against the car) and temperatures (unverified) on a car outline.
-- **Climatização:** cabin, outside and vent temperatures, heater loop.
-- **Histórico e registos:** every connection is logged to `Documents\NiroDash\nirodash.db` (about one value per second per signal). Pick a session, chart any value, export CSV/Excel, delete a session, or replay a capture file.
-- **Explorador:** send any allowed read request to a module and see the raw reply with numbered bytes and known values; scan a range of identifiers (UDS 22, max 256) to discover data. Everything passes the safety guard; write/clear requests are blocked.
-## 8. Troubleshooting
+## 10. Troubleshooting
+
 | Symptom | Likely cause / fix |
 |---|---|
-| "Bluetooth is turned off" | Turn on Bluetooth in Windows quick settings. |
-| Adapter does not appear in the search | It's in use by the phone (close the app or turn off Bluetooth), it isn't powered (check its LED), or it's paired in Windows (remove it). Try again. |
-| Connects but "the adapter did not answer" | Unplug and replug the adapter, wait 5 s, try again. |
-| "NO DATA" / car does not answer | Car not in READY, or asleep. Switch to READY. |
-| Values marked "unverified" | PID borrowed from the first-generation e-Niro, not yet confirmed on the 2023+ model. Send a capture. |
+| "O Bluetooth está desligado" | Turn on Bluetooth in Windows quick settings. |
+| Adapter not in the list | The phone is connected to it (close the app or turn off Bluetooth), the adapter is asleep or unpowered (unplug, wait 5 s, plug back in), or it's paired in Windows (remove it). Search again. |
+| Connects but "o adaptador não respondeu" | Unplug and replug the adapter, wait 5 s, try again. |
+| "Device … was not found" after a long pause | The adapter went into power saving. Replug it. |
+| Values show "—" | That module is asleep (car off) or the tab hasn't been read yet. Switch the car to READY. |
+| Odometer missing in READY | The instrument cluster sometimes answers late; the app retries and keeps the last value. |
+| Diagnostics: "não legível em modo só de leitura" | That module (e.g. airbags) only reports codes in a special session that the app will never open. |
+| SmartScreen warning | Click *More info → Run anyway* (see §1). |
+| Text too large or cut | Compact mode switches on automatically below ~1450 px width (e.g. 1920×1080 at 150 %). Maximise the window. |
 
-Application log: `%LOCALAPPDATA%\NiroDash\Logs\nirodash.log` (rotating, 5 × 2 MB).
+Application log: *Definições → Abrir registos da aplicação*, or `%LOCALAPPDATA%\NiroDash\Logs\nirodash.log`.
 
-## 9. Build (portable executable)
-Arrives in milestone 6: `.\scripts\build.ps1` creates `dist\NiroDash-portable-x.y.z.zip`.
-- The executable is not code-signed, so Windows SmartScreen will show "Windows protected your PC". Click **More info → Run anyway**.
-- Signing would need a paid code-signing certificate.
+## 11. Run and build from source (developers)
 
-## 10. PID sources (credits)
-- OBDb/Kia-Niro-EV and OBDb/Kia-Niro (CC BY-SA 4.0): https://github.com/OBDb
-- JejuSoul/OBD-PIDs-for-HKMC-EVs: https://github.com/JejuSoul/OBD-PIDs-for-HKMC-EVs
-- meatpiHQ/wican-fw vehicle profiles: https://github.com/meatpiHQ/wican-fw
-- OBDex generic DTC titles (data CC0-1.0): https://github.com/foerbsnavi/OBDex. Rebuilt with `scripts/build_dtc_table.py`.
+```powershell
+# one-time setup (Python 3.12)
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 
-Each PID in `src/nirodash/data/pids/*.yaml` records its source and whether it has been verified on a 2023–24 Niro EV.
+.\.venv\Scripts\python.exe -m nirodash                    # real adapter
+.\.venv\Scripts\python.exe -m nirodash --mock             # simulator (real captured messages)
+.\.venv\Scripts\python.exe -m nirodash --mock-state charging   # also: off, asleep
+.\.venv\Scripts\python.exe -m nirodash --replay path\to\capture.jsonl
+.\.venv\Scripts\python.exe -m pytest                      # tests
+
+.\scripts\build.ps1        # tests -> icon -> PyInstaller -> self-test of the exe -> dist\NiroDash-portable-<version>.zip
+```
+
+Helper scripts:
+- `scripts\make_icon.py` generates the icon.
+- `scripts\make_sim_templates.py` builds the simulator data from the test captures.
+- `scripts\build_dtc_table.py` rebuilds the generic fault-code descriptions from OBDex.
+
+Project rules (safety, verification of PIDs, privacy) are in `CLAUDE.md`. PID definitions are YAML files in `src\nirodash\data\pids\`; each signal records its source and whether it is verified.
+
+## 12. Credits and licences
+
+- **PID data:**
+  - [OBDb](https://github.com/OBDb) (Kia-Niro-EV, Kia-Niro), CC BY-SA 4.0. The definitions in `src/nirodash/data/pids/` are adapted from OBDb and verified/corrected against captures of a 2024 Niro EV. As derived data they are shared under **CC BY-SA 4.0**.
+  - [JejuSoul/OBD-PIDs-for-HKMC-EVs](https://github.com/JejuSoul/OBD-PIDs-for-HKMC-EVs) and [meatpiHQ/wican-fw](https://github.com/meatpiHQ/wican-fw) were used for cross-checking.
+- **Fault-code descriptions:** [OBDex](https://github.com/foerbsnavi/OBDex), data CC0-1.0, independently written (not SAE J2012 text). Descriptions are in English; Kia-specific codes have none.
+- **Libraries:**
+  - PySide6 / Qt (LGPL-3.0, used as unmodified shared libraries)
+  - bleak (MIT)
+  - pyqtgraph (MIT)
+  - NumPy (BSD)
+  - PyYAML (MIT)
+  - pydantic (MIT)
+  - openpyxl (MIT)
+  - platformdirs (MIT)
+- **Packaging:** PyInstaller (GPL-2.0 with bootloader exception).
+
+## 13. Known limitations
+
+- **DC charging** has not been captured yet. DC-specific values (DC state, available power) remain unverified or hidden.
+- **Motor and inverter temperatures** are not available yet; the first-generation definitions don't match. The Explorer scan of module 7E3 can find them.
+- The **time-to-charge** estimate assumes 64.8 kWh usable and the current power.
+- **Generic code descriptions** are in English only.

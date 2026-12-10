@@ -55,6 +55,10 @@ The app must **never change anything in the car or in the adapter's non-volatile
 - **Commits:** commit at each milestone. Run tests with `.\.venv\Scripts\python.exe -m pytest`.
 - **Changing an external library API:** check current docs (Context7) first. bleak is v3.x.
 
+## Build
+- Portable build: `.\scripts\build.ps1` runs the tests, generates the icon and simulator templates, runs PyInstaller (`packaging\nirodash.spec`), self-tests the exe (`--selftest`) and writes `dist\NiroDash-portable-<version>.zip`.
+- When you bump the version, update it in `src\nirodash\__init__.py`, `pyproject.toml` and `packaging\version_info.txt`.
+
 ## Layout
 - `src/nirodash/safety/`: guard and allow-list. **Security-critical.**
 - `src/nirodash/transport/`: `base`, `ble`, `mock`, `capture`.
