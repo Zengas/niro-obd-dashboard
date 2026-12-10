@@ -207,3 +207,9 @@ async def test_asleep_needs_two_silent_polls():
     await p._execute("bms_0101")
     assert not p._bms_answered and p.state is CarState.ASLEEP
     await s.close()
+
+
+def test_charge_sessions_and_equivalent_cycles():
+    d = derive({"cum_charge_kwh": 2902.2, "ac_charge_count": 84, "dc_charge_count": 53}, {})
+    assert d["charge_count_total"] == 137
+    assert d["equivalent_full_cycles"] == 44.8          # 2902.2 kWh / 64.8 kWh

@@ -256,7 +256,7 @@
   "chg.kv.cp_val": "{v} V · duty {d} %",
   "chg.kv.relay": "Battery main relay",
   "chg.kv.plug": "Plug connected",
-  "chg.kv.counts": "Charges (lifetime)",
+  "chg.kv.counts": "Charging sessions (lifetime)",
   "chg.kv.counts_val": "AC {ac} · DC {dc}",
   "chg.kv.hours": "Charging hours (lifetime)",
   "chg.kv.hours_val": "AC {ac} h · DC {dc} h",
@@ -414,5 +414,11 @@
   "set.about": "About",
   "set.shortcut": "Create shortcuts (Desktop and Start menu)",
   "set.shortcut_done": "Shortcuts created: {paths}",
-  "set.about_text": "<b>NiroDash {version}</b> — <b>read-only</b> diagnostic dashboard for the Kia Niro EV (2023–24).<br>Every command passes a safety filter: clearing codes, resetting modules or writing values is impossible.<br>Use at your own risk; only while parked or as a passenger.<br><br>PID data: <a href='https://github.com/OBDb'>OBDb</a> (CC BY-SA 4.0) and <a href='https://github.com/JejuSoul/OBD-PIDs-for-HKMC-EVs'>JejuSoul</a>; code descriptions: <a href='https://github.com/foerbsnavi/OBDex'>OBDex</a> (CC0). Verified with captures from a 2024 Niro EV."
+  "set.about_text": "<b>NiroDash {version}</b> — <b>read-only</b> diagnostic dashboard for the Kia Niro EV (2023–24).<br>Every command passes a safety filter: clearing codes, resetting modules or writing values is impossible.<br>Use at your own risk; only while parked or as a passenger.<br><br>PID data: <a href='https://github.com/OBDb'>OBDb</a> (CC BY-SA 4.0) and <a href='https://github.com/JejuSoul/OBD-PIDs-for-HKMC-EVs'>JejuSoul</a>; code descriptions: <a href='https://github.com/foerbsnavi/OBDex'>OBDex</a> (CC0). Verified with captures from a 2024 Niro EV.",
+  "bat.life.charges": "Charging sessions (total)",
+  "bat.life.charges_ac": "AC sessions",
+  "bat.life.charges_dc": "DC sessions",
+  "bat.life.charges_val": "{n} · {h} h charging",
+  "bat.life.cycles": "Equivalent full cycles",
+  "bat.life.cycles_val": "{n} (energy charged ÷ 64.8 kWh, includes regen)"
 }

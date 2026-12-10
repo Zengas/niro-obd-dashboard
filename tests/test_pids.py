@@ -74,6 +74,7 @@ def test_user_confirmed_signals_are_verified(files):
     idx = signal_index(files)
     for key in ("soc_display", "soh", "odometer_km", "tp_fl", "tp_fr", "tp_rl", "tp_rr", "hv_voltage", "cell_v"):
         assert idx[key][2].verified, key
+    assert idx["ambient_t"][2].verified                 # dashboard 10 °C vs 9.5 °C, 2026-12-10
     for key in ("inlet_t", "avail_charge_kw", "avail_discharge_kw", "tt_fl"):
         assert not idx[key][2].verified, key
 

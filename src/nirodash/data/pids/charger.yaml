@@ -46,7 +46,7 @@ requests:
          source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_SOC_VCMS, bix 120)",
          notes: "CAP-AC 91.5 % = BMS soc_display 91.5 % (dashboard 91 %, user confirmed 2026-12-09)."}
       - {key: ac_charge_count, byte: 30, length: 2, min: 0, max: 65535, decimals: 0, verified: true,
-         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_AC_CHARGING_COUNTER, bix 240)", notes: "CAP-AC 83. 83 on 2026-12-09, 84 after one more AC charge (CAP-AC24 2026-12-10)."}
+         source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_AC_CHARGING_COUNTER, bix 240)", notes: "CAP-AC 83. Counts charging SESSIONS (each plug-in/start), not full charges: 83 on 2026-12-09, 84 after a few-minute AC session (CAP-AC24 2026-12-10)."}
       - {key: dc_charge_count, byte: 32, length: 2, min: 0, max: 65535, decimals: 0, verified: false,
          source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_HVBAT_CHRG_CNT, bix 256)", notes: "CAP-AC 53"}
       - {key: ac_charge_hours, byte: 34, length: 2, unit: h, min: 0, max: 65535, decimals: 0, verified: false,

@@ -33,7 +33,7 @@ log = logging.getLogger(__name__)
 ESSENTIALS = {"bms_0101", "bms_0105", "clu_b002", DTC_REQUEST_ID}   # clu_b002 is slow (60 s)
 TAB_REQUESTS: dict[str, set[str]] = {
     "overview": {"bcm_c00b"},
-    "battery": {"bms_0102", "bms_0103", "bms_0104"},
+    "battery": {"bms_0102", "bms_0103", "bms_0104", "chg_e003"},   # chg_e003: lifetime charge counters
     "charging": {"chg_e001", "chg_e003", "chg_e004"},
     "drive": {"vcu_e004"},
     "tyres": {"bcm_c00b"},

@@ -64,7 +64,8 @@ class BatteryPage(LivePage):
         # Lifetime
         self.life_card = Card()
         self.life_kv = KeyValueGrid()
-        for k in ("cec", "ced", "cac", "cad", "optime", "kwh100", "eff", "isolation", "aux"):
+        for k in ("charges", "charges_ac", "charges_dc", "cycles", "cec", "ced", "cac", "cad", "optime", "kwh100", "eff",
+                  "isolation", "aux"):
             self.life_kv.add(k, "")
         self.life_card.body.addWidget(self.life_kv)
         g.addWidget(self.life_card, 3, 0, 1, 6)
@@ -138,6 +139,12 @@ class BatteryPage(LivePage):
         self.life_kv.set("optime", fmt.hours(v.get("op_time_h")))
         self.life_kv.set("kwh100", f"{fmt.num(d.get('lifetime_kwh_100km'), 1)} kWh/100 km")
         self.life_kv.set("eff", f"{fmt.num(d.get('lifetime_efficiency_pct'), 1)} %")
+        self.life_kv.set("charges", fmt.num(d.get("charge_count_total"), 0))
+        self.life_kv.set("charges_ac", tr("bat.life.charges_val", n=fmt.num(v.get("ac_charge_count"), 0),
+                                          h=fmt.num(v.get("ac_charge_hours"), 0)))
+        self.life_kv.set("charges_dc", tr("bat.life.charges_val", n=fmt.num(v.get("dc_charge_count"), 0),
+                                          h=fmt.num(v.get("dc_charge_hours"), 0)))
+        self.life_kv.set("cycles", tr("bat.life.cycles_val", n=fmt.num(d.get("equivalent_full_cycles"), 1)))
         iso = v.get("isolation_kohm")
         self.life_kv.set("isolation", f"{fmt.num(iso, 0)} kΩ  ○ {tr('val.unverified_short')}")
         self.life_kv.set("aux", f"{fmt.num(v.get('aux_v_bms'), 1)} V")

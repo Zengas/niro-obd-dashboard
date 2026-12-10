@@ -14,9 +14,9 @@ requests:
       - {key: cabin_t, byte: 5, scale: 0.5, offset: -40, unit: "°C", min: -40, max: 80, decimals: 1, verified: false,
          source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_TEMP_INT, bix 40)",
          notes: "CAP-ON 22.0 °C, CAP-AC 21.5 °C (cabin heated)."}
-      - {key: ambient_t, byte: 6, scale: 0.5, offset: -40, unit: "°C", min: -40, max: 80, decimals: 1, verified: false,
+      - {key: ambient_t, byte: 6, scale: 0.5, offset: -40, unit: "°C", min: -40, max: 80, decimals: 1, verified: true,
          source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_TEMP_EXT, bix 48)",
-         notes: "CAP-ON 14.0 °C, CAP-AC 14.5 °C (battery 13-14 °C, December evening)."}
+         notes: "CAP-ON 14.0 °C, CAP-AC 14.5 °C. 2026-12-10 drive (CAP-DRIVE2): 9.5 °C, dashboard showed 10 °C (integer display) - user confirmed."}
       - {key: hvac_speed_kmh, byte: 29, unit: "km/h", min: 0, max: 255, decimals: 0, verified: false,
          source: "https://github.com/OBDb/Kia-Niro-EV (NIROEV_VSS_7B3, bix 232)", notes: "0 when parked."}
   - id: hvac_0101
