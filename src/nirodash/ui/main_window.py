@@ -22,6 +22,7 @@ from nirodash.ui.pages.connection import ConnectionPage
 from nirodash.ui.pages.diagnostics import DiagnosticsPage
 from nirodash.ui.pages.overview import OverviewPage
 from nirodash.ui.icons import nav_icon
+from nirodash.ui.thresholds import aux_status
 from nirodash.ui.theme import PALETTES, stylesheet
 from nirodash.ui.viz import TrendChart, set_viz_palette
 from nirodash.ui.widgets import Card, pill, set_status, styled
@@ -222,7 +223,7 @@ class MainWindow(QMainWindow):
 
     def _on_voltage(self, v: float) -> None:
         self.pill_volt.setText(f"12 V  {v:.1f} V")
-        set_status(self.pill_volt, "crit" if v < 11.8 else "warn" if v < 12.2 else "ok")
+        set_status(self.pill_volt, aux_status(v, getattr(self, "_car_state", None)) or "ok")
 
     def apply_runtime_settings(self) -> None:
         """Push Settings into the backend (polling rates, logging, paths) and restart polling if connected."""

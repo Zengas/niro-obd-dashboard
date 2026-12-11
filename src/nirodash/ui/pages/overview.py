@@ -7,7 +7,7 @@ from PySide6.QtWidgets import QLabel
 from nirodash.i18n import tr
 from nirodash.ui import fmt
 from nirodash.ui.pages.base import LivePage
-from nirodash.ui.thresholds import status
+from nirodash.ui.thresholds import aux_status, status
 from nirodash.ui.viz import RingCard, StatTile, TrendChart, palette
 from nirodash.ui.widgets import Card, styled
 
@@ -77,10 +77,8 @@ class OverviewPage(LivePage):
         av = v.get("adapter_v")
         under_load = st in ("off", "asleep")
         aux_sub = tr("ov.aux_sub_off") if under_load else tr("ov.aux_sub", bms=fmt.num(v.get("aux_v_bms"), 1))
-        aux_status = status("aux_v", av)
-        if under_load and aux_status == "crit" and isinstance(av, (int, float)) and av > 11.4:
-            aux_status = "warn"   # measured with ECUs awake (under load) - not a resting voltage
-        self.t_aux.set(fmt.num(av, 1), "V", aux_sub, aux_status)
+        aux_st = aux_status(av, st)
+        self.t_aux.set(fmt.num(av, 1), "V", aux_sub, aux_st)
         stored, pending = v.get("dtc_stored_count"), v.get("dtc_pending_count")
         self.t_dtc.set(fmt.num(stored, 0), "", tr("ov.dtc_sub", pending=fmt.num(pending, 0)),
                        "warn" if isinstance(stored, int) and stored > 0 else ("ok" if stored == 0 else ""))

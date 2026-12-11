@@ -19,7 +19,7 @@ from nirodash.logging_setup import log_dir
 from nirodash.ui.thresholds import DEFAULTS, THRESHOLDS
 from nirodash.ui.widgets import Card, equalize_columns, styled
 
-THRESHOLD_EDITABLE = ("aux_v", "cell_delta_mv", "batt_t", "soc_display", "soh", "tyre_bar")
+THRESHOLD_EDITABLE = ("aux_v", "aux_v_rest", "cell_delta_mv", "batt_t", "soc_display", "soh", "tyre_bar")
 
 
 def _spin(lo: float, hi: float, step: float, decimals: int) -> QDoubleSpinBox:

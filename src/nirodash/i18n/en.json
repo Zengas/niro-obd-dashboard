@@ -404,7 +404,7 @@
   "thr.crit_low": "Critical ↓",
   "thr.warn_high": "Warn ↑",
   "thr.crit_high": "Critical ↑",
-  "thr.aux_v": "12 V battery (V)",
+  "thr.aux_v": "12 V – car on (V)",
   "thr.cell_delta_mv": "Imbalance (mV)",
   "thr.batt_t": "Battery temp. (°C)",
   "thr.soc_display": "SOC (%)",
@@ -461,5 +461,6 @@
   "clm.unverified_hint": "○ = unverified",
   "clm.heating": "Heating",
   "clm.ext_sub": "confirmed against the dashboard",
-  "clm.battery_floor": "Battery (under the floor)"
+  "clm.battery_floor": "Battery (under the floor)",
+  "thr.aux_v_rest": "12 V – off/asleep (V)"
 }

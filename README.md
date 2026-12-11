@@ -125,7 +125,10 @@ These are the defaults; they can be changed in Definições.
 |---|---|---|
 | SOC | ≤ 15 % | ≤ 7 % |
 | SOH | ≤ 80 % | ≤ 70 % |
-| 12 V battery | ≤ 12.2 V or ≥ 15.0 V | ≤ 11.8 V or ≥ 15.5 V (shown as a warning only, when the car is off and the reading is above 11.4 V) |
+| 12 V battery, car READY or charging | ≤ 12.2 V or ≥ 15.0 V | ≤ 11.8 V or ≥ 15.5 V |
+| 12 V battery, car off or asleep | ≤ 11.8 V or ≥ 15.0 V | ≤ 11.4 V or ≥ 15.5 V |
+
+The 12 V value comes from the adapter, which reads about 0.4 V below the battery terminals. A car that is off or asleep has no DC-DC converter charging the 12 V battery, so its normal voltage is lower; that is why it has its own limits. If the reading at rest stays in the warning or critical range, measure the battery with a multimeter.
 | Battery temperature | ≤ 0 °C or ≥ 40 °C | ≤ −10 °C or ≥ 50 °C |
 | Cell imbalance | ≥ 40 mV | ≥ 80 mV |
 | Tyre pressure | ≤ 2.0 or ≥ 3.0 bar | ≤ 1.7 or ≥ 3.3 bar |
