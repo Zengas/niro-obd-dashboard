@@ -10,6 +10,19 @@ The interface is in **European Portuguese** by default; English can be selected 
 > - Using third-party diagnostic tools is your responsibility and may matter for warranty discussions.
 > - **Use it only while parked, or as a passenger.** Never operate the dashboard while driving.
 
+### Screenshots
+
+*Taken with the built-in simulator (no real car data), version 1.0.2.*
+
+![Visão geral: car state, 12 V battery, fault codes, state-of-charge ring with power, power chart and key values](docs/screenshots/overview.png)
+
+| | |
+|---|---|
+| **Bateria**: 96 cell voltages, temperature sensors, lifetime counters<br>![Bateria](docs/screenshots/battery.png) | **Carregamento**: charge ring, power-vs-SOC curve, charger and session details<br>![Carregamento](docs/screenshots/charging.png) |
+| **Condução e motor**: speedometer, speed and power charts, trip computer<br>![Condução e motor](docs/screenshots/drive.png) | **Pneus**: pressure and temperature per wheel, outside temperature<br>![Pneus](docs/screenshots/tyres.png) |
+| **Climatização**: cabin, outside and heating temperatures on a car drawing<br>![Climatização](docs/screenshots/climate.png) | **Diagnóstico**: read-only fault-code scan of every module, with report export<br>![Diagnóstico](docs/screenshots/diagnostics.png) |
+| **Light theme** (*Definições → Tema*)<br>![Visão geral, light theme](docs/screenshots/overview_light.png) | |
+
 ---
 
 ## 1. Quick start (portable app)
